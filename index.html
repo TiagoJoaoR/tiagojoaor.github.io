@@ -131,11 +131,21 @@
       font-size: 0.7rem; font-weight: 700; padding: 3px 8px;
       background: var(--bg); border: 1px solid var(--line); color: var(--muted);
     }
+    .card-links-row {
+      display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    }
     .card-link {
-      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); align-self: flex-start;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px;
     }
     .card-link:hover { color: var(--crimson); border-color: var(--crimson); }
+    .card-link.primary {
+      color: var(--crimson); border-bottom-color: var(--crimson);
+    }
+    .card-link.primary:hover { color: var(--ink); border-color: var(--ink); }
+    .top-stripe { display: flex; height: 4px; width: 100%; }
+    .top-stripe-dark { flex: 0 0 78%; background: var(--ink); }
+    .top-stripe-red { flex: 1; background: var(--crimson); }
 
     /* PERCURSO & FORMAÇÃO */
     .timeline {
@@ -159,6 +169,7 @@
   </style>
 </head>
 <body>
+  <div class="top-stripe"><div class="top-stripe-dark"></div><div class="top-stripe-red"></div></div>
   <nav class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand-bar">
@@ -219,7 +230,10 @@
             <div class="card-meta">
               <span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">INE / BPstat</span>
             </div>
-            <span class="card-link" style="border-bottom:none; color:var(--muted);" data-pt="Em preparação para publicação" data-en="Preparing for public release">Em preparação para publicação</span>
+            <div class="card-links-row">
+              <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener" class="card-link primary" data-pt="Experimentar App ↗" data-en="Launch App ↗">Experimentar App ↗</a>
+              <a href="https://github.com/TiagoJoaoR/habistats-pt" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
@@ -236,7 +250,10 @@
             <div class="card-meta">
               <span class="pill">BIM / IFC</span><span class="pill">Look-Ahead 4D</span><span class="pill">GenAI</span>
             </div>
-            <a href="https://github.com/TiagoJoaoR/PREVIA" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            <div class="card-links-row">
+              <a href="https://tiagojoaor.github.io/PREVIA/" target="_blank" rel="noopener" class="card-link primary" data-pt="Experimentar Demo ↗" data-en="Interactive Demo ↗">Experimentar Demo ↗</a>
+              <a href="https://github.com/TiagoJoaoR/PREVIA" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
@@ -244,16 +261,19 @@
           <div>
             <div class="card-tag" data-pt="Visão Computacional em Obra" data-en="Site Computer Vision">Visão Computacional em Obra</div>
             <h3>Obralapse</h3>
-            <p data-pt="Monitorização automática de estaleiro cruzando câmara de obra, deteção de efetivos (YOLO11) e dados históricos de meteorologia para gerar diários de obra e relatórios executivos em PDF."
-               data-en="Automated site monitoring combining jobsite cameras, workforce detection (YOLO11), and historical weather data to generate AI site diaries and executive PDF reports.">
-              Monitorização automática de estaleiro cruzando câmara de obra, deteção de efetivos (YOLO11) e dados históricos de meteorologia para gerar diários de obra e relatórios executivos em PDF.
+            <p data-pt="Monitorização automática de estaleiro cruzando câmara de obra, deteção de efetivos (YOLO11), anonimização RGPD e dados históricos de meteorologia para controlo de betonagens e relatórios executivos."
+               data-en="Automated site monitoring combining jobsite cameras, workforce detection (YOLO11), GDPR anonymization, and historical weather data for concrete curing audits and executive reports.">
+              Monitorização automática de estaleiro cruzando câmara de obra, deteção de efetivos (YOLO11), anonimização RGPD e dados históricos de meteorologia para controlo de betonagens e relatórios executivos.
             </p>
           </div>
           <div>
             <div class="card-meta">
-              <span class="pill">YOLO11</span><span class="pill">Open-Meteo</span><span class="pill">PDF Report</span>
+              <span class="pill">YOLO11</span><span class="pill">Open-Meteo</span><span class="pill">RGPD / PDF</span>
             </div>
-            <span class="card-link" style="border-bottom:none; color:var(--muted);" data-pt="Projeto interno / Piloto" data-en="Internal / Pilot">Projeto interno / Piloto</span>
+            <div class="card-links-row">
+              <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener" class="card-link primary" data-pt="Experimentar Lab ↗" data-en="Launch Lab ↗">Experimentar Lab ↗</a>
+              <a href="https://github.com/TiagoJoaoR/obralapse-cv" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
@@ -261,33 +281,39 @@
           <div>
             <div class="card-tag" data-pt="3D, Fotogrametria &amp; MCP" data-en="3D, Photogrammetry &amp; MCP">3D, Fotogrametria &amp; MCP</div>
             <h3 data-pt="Engenharia Reversa de Estruturas" data-en="Structural Reverse Engineering">Engenharia Reversa de Estruturas</h3>
-            <p data-pt="Pipeline de levantamento com DJI Mini 3 + Insta360 360°, extração automática de frames em Python, nuvem de pontos no RealityScan e integração assistida por IA/MCP em Revit, Rhino e Grasshopper."
-               data-en="Reality capture pipeline using DJI Mini 3 + Insta360 360°, Python frame extraction, RealityScan point clouds, and AI/MCP-assisted modeling in Revit, Rhino, and Grasshopper.">
-              Pipeline de levantamento com DJI Mini 3 + Insta360 360°, extração automática de frames em Python, nuvem de pontos no RealityScan e integração assistida por IA/MCP em Revit, Rhino e Grasshopper.
+            <p data-pt="Pipeline de levantamento com DJI Mini 3 + Insta360 360°, extração automática de frames nítidos em Python, nuvem de pontos no RealityScan e integração assistida por IA/MCP em Revit, Rhino e Grasshopper."
+               data-en="Reality capture pipeline using DJI Mini 3 + Insta360 360°, Python sharp-frame extraction, RealityScan point clouds, and AI/MCP-assisted modeling in Revit, Rhino, and Grasshopper.">
+              Pipeline de levantamento com DJI Mini 3 + Insta360 360°, extração automática de frames nítidos em Python, nuvem de pontos no RealityScan e integração assistida por IA/MCP em Revit, Rhino e Grasshopper.
             </p>
           </div>
           <div>
             <div class="card-meta">
               <span class="pill">RealityScan</span><span class="pill">Revit / Rhino</span><span class="pill">MCP</span>
             </div>
-            <span class="card-link" style="border-bottom:none; color:var(--muted);" data-pt="Caso de estudo em curso" data-en="Ongoing case study">Caso de estudo em curso</span>
+            <div class="card-links-row">
+              <a href="https://tiagojoaor.github.io/reality-capture-360/" target="_blank" rel="noopener" class="card-link primary" data-pt="Experimentar Ferramenta ↗" data-en="Launch Tool ↗">Experimentar Ferramenta ↗</a>
+              <a href="https://github.com/TiagoJoaoR/reality-capture-360" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
         <article class="card">
           <div>
             <div class="card-tag" data-pt="Orçamentação &amp; Custos" data-en="Budgeting &amp; Cost Engineering">Orçamentação &amp; Custos</div>
-            <h3 data-pt="Motor de Preços &amp; Índices INE" data-en="Cost Database &amp; INE API">Motor de Preços &amp; Índices INE</h3>
-            <p data-pt="Base de dados offline com mais de 9.600 artigos compostos, importação FIEBDC (.BC3), calibração regional de preços e atualização automática através da API oficial do INE (ICCHN)."
-               data-en="Offline database with 9,600+ composite cost items, FIEBDC (.BC3) import, regional price calibration, and automated updates via the official INE (ICCHN) API.">
-              Base de dados offline com mais de 9.600 artigos compostos, importação FIEBDC (.BC3), calibração regional de preços e atualização automática através da API oficial do INE (ICCHN).
+            <h3 data-pt="Motor de Preços &amp; Índices INE" data-en="Cost Engine &amp; INE API">Motor de Preços &amp; Índices INE</h3>
+            <p data-pt="Motor BYOD de engenharia de custos em SQLite WAL/FTS5 com importação FIEBDC-3 (.BC3), auditoria de preços locais de fornecedor e atualização inflacionária automática via API oficial do INE (ICCHN)."
+               data-en="BYOD cost engineering engine in SQLite WAL/FTS5 with FIEBDC-3 (.BC3) import, audited local supplier pricing, and automated inflation updates via the official INE (ICCHN) API.">
+              Motor BYOD de engenharia de custos em SQLite WAL/FTS5 com importação FIEBDC-3 (.BC3), auditoria de preços locais de fornecedor e atualização inflacionária automática via API oficial do INE (ICCHN).
             </p>
           </div>
           <div>
             <div class="card-meta">
               <span class="pill">SQLite</span><span class="pill">.BC3</span><span class="pill">API INE</span>
             </div>
-            <span class="card-link" style="border-bottom:none; color:var(--muted);" data-pt="Ferramenta interna" data-en="Internal tool">Ferramenta interna</span>
+            <div class="card-links-row">
+              <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener" class="card-link primary" data-pt="Experimentar Motor ↗" data-en="Launch Engine ↗">Experimentar Motor ↗</a>
+              <a href="https://github.com/TiagoJoaoR/aec-cost-engine" target="_blank" rel="noopener" class="card-link">GitHub ↗</a>
+            </div>
           </div>
         </article>
 
