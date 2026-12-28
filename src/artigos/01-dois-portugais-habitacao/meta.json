@@ -1,0 +1,75 @@
+{
+  "order": 1,
+  "slug": "dois-portugais-habitacao-custos-construcao",
+  "date_iso": "2026-12-28",
+  "badge_pt": "Artigo #01",
+  "badge_en": "Article #01",
+  "eyebrow_pt": "Artigo #01 · Habitação, Território & Custos AEC",
+  "eyebrow_en": "Article #01 · Housing, Territory & AEC Costs",
+  "page_title": "Os Dois Portugais da Habitação | Tiago Rodrigues",
+  "page_title_en": "The Two Portugals of Housing | Tiago Rodrigues",
+  "title_plain_pt": "Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra",
+  "title_plain_en": "The Two Portugals of Housing: 5 official sources, 308 municipalities, and real construction costs",
+  "title_html_pt": "Os <span class='accent'>Dois Portugais</span> da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra",
+  "title_html_en": "The <span class='accent'>Two Portugals</span> of Housing: 5 official sources, 308 municipalities, and real construction costs",
+  "lead_pt": "Cruzei dados oficiais de vendas, rendas, rendimentos fiscais, taxas de juro e alojamento local nos 308 municípios portugueses com um modelo paramétrico de custos de construção. O resultado aponta para dois problemas territoriais distintos, ambos limitados pela falta de mão de obra em estaleiro.",
+  "lead_en": "I cross-referenced official sales prices, rents, tax incomes, mortgage rates, and short-term rentals across all 308 Portuguese municipalities with a parametric construction cost model. The numbers point to two distinct territorial problems, both constrained by labor shortages on site.",
+  "summary_pt": "Cruzamento de INE, Eurostat, Banco de Portugal (BPstat), RNAL e um modelo paramétrico de obra nova (+151 mil observações, zero imputação silenciosa). No litoral o rendimento mediano já não cobre a renda; em quase metade dos concelhos construir novo custa mais do que o preço de venda.",
+  "summary_en": "Cross-referencing INE, Eurostat, Banco de Portugal (BPstat), RNAL, and a parametric new-build cost model (151k+ observations, zero silent imputation). Along the coast, median household income no longer covers rent; across nearly half of municipalities, new construction costs more than market sale prices.",
+  "date_read_pt": "28 de Dezembro de 2026 · 8 min de leitura",
+  "date_read_en": "December 28, 2026 · 8 min read",
+  "short_meta_pt": "Dez 2026 · 8 min · PT / EN",
+  "short_meta_en": "Dec 2026 · 8 min · PT / EN",
+  "og_title": "Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra",
+  "og_description": "46,7% dos concelhos com valor residual de solo negativo, renda em Lisboa nos 104,3% do rendimento mediano IRS e 32% da mão de obra de construção com >=55 anos.",
+  "og_image": "assets/og-artigo-01-habitacao.png",
+  "tags": [
+    {"pt": "HabiStats PT", "en": "HabiStats PT"},
+    {"pt": "308 Municípios", "en": "308 Municipalities"},
+    {"pt": "INE · Eurostat · BPstat · RNAL", "en": "INE · Eurostat · BPstat · RNAL"}
+  ],
+  "kpis": [
+    {
+      "accent": true,
+      "value_pt": "46,7%",
+      "value_en": "46.7%",
+      "label_pt": "143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)",
+      "label_en": "143 of 306 municipalities with negative residual land value vs. new-build cost ex-VAT (2025)"
+    },
+    {
+      "accent": false,
+      "value_pt": "104,3%",
+      "value_en": "104.3%",
+      "label_pt": "Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS",
+      "label_en": "Rent effort for a 90 m² 2-bed flat in Lisbon vs. median net household IRS income"
+    },
+    {
+      "accent": true,
+      "value_pt": "32,0%",
+      "value_en": "32.0%",
+      "label_pt": "Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)",
+      "label_en": "Construction workers in Portugal aged 55+ (aging index 605 vs. 286 in EU-27)"
+    }
+  ],
+  "cta": {
+    "title_pt": "Explora o teu concelho diretamente nos dados",
+    "title_en": "Explore any Portuguese municipality directly in the data",
+    "desc_pt": "Os 308 municípios, rankings, gráficos 2016-2025, confronto direto (VS) e simulador rápido de viabilidade estão disponíveis no navegador.",
+    "desc_en": "All 308 municipalities, sortable rankings, 2016-2025 charts, head-to-head comparisons (VS), and a quick feasibility simulator are live in the browser.",
+    "primary_pt": "Abrir HabiStats PT ↗",
+    "primary_en": "Launch HabiStats PT ↗",
+    "primary_url": "https://tiagojoaor.github.io/habistats-pt/",
+    "secondary": [
+      {
+        "pt": "Código ETL & Dicionário ↗",
+        "en": "ETL Code & Data Dictionary ↗",
+        "url": "https://github.com/TiagoJoaoR/habistats-pt"
+      },
+      {
+        "pt": "Discutir no LinkedIn ↗",
+        "en": "Discuss on LinkedIn ↗",
+        "url": "https://www.linkedin.com/in/tiagojoaoar/"
+      }
+    ]
+  }
+}

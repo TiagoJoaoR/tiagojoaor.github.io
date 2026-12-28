@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Os Dois Portugais da Habitação | Tiago Rodrigues</title>
+  <meta name="description" content="46,7% dos concelhos com valor residual de solo negativo, renda em Lisboa nos 104,3% do rendimento mediano IRS e 32% da mão de obra de construção com &gt;=55 anos." />
+  <meta name="author" content="Tiago Rodrigues" />
+
+  <!-- OpenGraph / LinkedIn Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra" />
+  <meta property="og:description" content="46,7% dos concelhos com valor residual de solo negativo, renda em Lisboa nos 104,3% do rendimento mediano IRS e 32% da mão de obra de construção com &gt;=55 anos." />
+  <meta property="og:url" content="https://tiagojoaor.github.io/artigos/dois-portugais-habitacao-custos-construcao.html" />
+  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-01-habitacao.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:author" content="https://www.linkedin.com/in/tiagojoaoar/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra" />
+  <meta name="twitter:description" content="46,7% dos concelhos com valor residual de solo negativo, renda em Lisboa nos 104,3% do rendimento mediano IRS e 32% da mão de obra de construção com &gt;=55 anos." />
+  <meta name="twitter:image" content="https://tiagojoaor.github.io/assets/og-artigo-01-habitacao.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --surface2: #f1f2f4;
+      --ink: #0a0a0a;
+      --ink2: #1f2937;
+      --muted: #5b6472;
+      --line: #e4e6ea;
+      --crimson: #e13b47;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--crimson); z-index: 100; transition: width 0.08s linear;
+    }
+    .top-stripe { display: flex; height: 4px; width: 100%; }
+    .top-stripe-dark { flex: 0 0 78%; background: var(--ink); }
+    .top-stripe-red { flex: 1; background: var(--crimson); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 24px;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-bar { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    .brand-sep { width: 1px; height: 18px; background: var(--line); }
+    .brand-portal { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--ink2); text-decoration: none;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 8px; border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+    .lang-btn {
+      background: transparent; color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 5px 10px; margin-left: 8px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: 0.15s;
+    }
+    .lang-btn:hover { background: var(--crimson); color: #fff; }
+
+    .article-shell { max-width: 820px; margin: 0 auto; padding: 34px 24px 80px; }
+
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.73rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 22px;
+    }
+    .breadcrumb a { color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .breadcrumb a:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    header.art-header {
+      padding-bottom: 28px; border-bottom: 2px solid var(--ink); margin-bottom: 30px;
+    }
+    .art-eyebrow {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .art-eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--crimson); }
+    .art-header h1 {
+      margin: 0 0 18px; font-size: clamp(1.78rem, 4vw, 2.7rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.035em; color: var(--ink);
+    }
+    .art-header h1 .accent { color: var(--crimson); }
+    .art-lead {
+      margin: 0 0 22px; font-size: 1.04rem; color: var(--ink2); line-height: 1.66;
+      padding-left: 16px; border-left: 3px solid var(--crimson);
+    }
+    .art-byline {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .art-byline strong { color: var(--ink); }
+    .art-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 34px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+    }
+    .kpi-card.red { border-top-color: var(--crimson); }
+    .kpi-num { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .kpi-card.red .kpi-num { color: var(--crimson); }
+    .kpi-txt { font-size: 0.78rem; color: var(--ink2); margin-top: 5px; line-height: 1.4; }
+
+    .lang-view { display: none; }
+    .lang-view.active { display: block; }
+
+    .prose h2 {
+      margin: 42px 0 14px; font-size: 1.36rem; font-weight: 900; letter-spacing: -0.025em;
+      line-height: 1.24; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .prose h3 {
+      margin: 26px 0 10px; font-size: 1.04rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .prose p { margin: 0 0 16px; font-size: 0.98rem; color: var(--ink2); }
+    .prose strong { color: var(--ink); }
+    .prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; color: var(--ink2); font-size: 0.97rem; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--crimson); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(225, 59, 71, 0.35); }
+    .prose a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em; background: var(--surface); border: 1px solid var(--line);
+      padding: 1px 5px; color: var(--ink);
+    }
+
+    .callout {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ink);
+      padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--ink2); line-height: 1.62;
+    }
+    .callout.red { border-left-color: var(--crimson); }
+    .callout p:last-child, .callout ol:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout-title {
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto; margin: 24px 0 10px;
+      border: 1px solid var(--line); background: var(--bg);
+    }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 620px;
+    }
+    thead th {
+      background: var(--ink); color: #fff; text-align: right;
+      padding: 10px 11px; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    thead th:first-child { text-align: left; }
+    tbody td {
+      padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: right;
+      color: var(--ink2); font-variant-numeric: tabular-nums;
+    }
+    tbody td:first-child { text-align: left; font-weight: 800; color: var(--ink); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    .num-red { color: var(--crimson); font-weight: 900; }
+    .table-note { font-size: 0.76rem; color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+
+    figure.chart-fig {
+      margin: 28px 0; padding: 20px 22px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    figure.chart-fig.red { border-top-color: var(--crimson); }
+    .fig-kicker {
+      font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 4px;
+    }
+    .fig-title { font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+    .fig-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .fig-grid-2 { grid-template-columns: 1fr; } }
+    .mini-lbl {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    figcaption {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 0.76rem; color: var(--muted); line-height: 1.5;
+    }
+    .lbl-halo { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+
+    /* INTERACTIVE SWISS EDITORIAL CONTROLS */
+    .ix-panel {
+      margin: 26px 0 28px; padding: 18px 20px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    .ix-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .ix-reset {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: 4px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; transition: 0.15s;
+    }
+    .ix-reset:hover { border-color: var(--ink); color: var(--ink); }
+    .ix-controls {
+      display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end;
+      background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; margin-top: 10px;
+    }
+    .ix-ctrl {
+      display: flex; flex-direction: column; gap: 5px; min-width: 155px; flex: 1 1 165px;
+      font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .ix-ctrl strong { color: var(--ink); font-weight: 900; }
+    .ix-ctrl input[type="range"] {
+      width: 100%; accent-color: var(--crimson); cursor: pointer; height: 18px; margin: 0;
+    }
+    .ix-ctrl-seg { flex: 0 0 auto; min-width: max-content; }
+    .ix-ctrl-sm { flex: 0 0 120px; min-width: 112px; }
+    .ix-ctrl-search { flex: 1 1 210px; min-width: 210px; }
+    .ix-num, .ix-search {
+      width: 100%; padding: 6px 9px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--ink); font-family: inherit; font-size: 0.79rem; font-weight: 600; outline: none;
+    }
+    .ix-num:focus, .ix-search:focus { border-color: var(--ink); }
+    .ix-seg { display: inline-flex; width: max-content; border: 1px solid var(--line); background: var(--bg); }
+    .ix-seg button {
+      border: none; border-right: 1px solid var(--line); background: transparent; color: var(--ink2);
+      padding: 6px 9px; font-family: inherit; font-size: 0.69rem; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: 0.12s; white-space: nowrap;
+    }
+    .ix-seg button:last-child { border-right: none; }
+    .ix-seg button.active { background: var(--ink); color: #fff; }
+    .ix-seg button:hover:not(.active) { background: var(--surface); color: var(--crimson); }
+    .ix-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .ix-presets button {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 2px 7px; font-family: inherit; font-size: 0.65rem; font-weight: 700;
+      cursor: pointer; transition: 0.12s;
+    }
+    .ix-presets button.active { border-color: var(--crimson); color: var(--crimson); background: #fff; }
+    .ix-presets button:hover { border-color: var(--ink); color: var(--ink); }
+
+    .ix-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .ix-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--crimson); color: var(--crimson);
+    }
+    .ix-chip button, .rm-mun {
+      border: none; background: transparent; color: var(--crimson); font-weight: 900;
+      cursor: pointer; padding: 0 2px; font-size: 0.85rem; line-height: 1;
+    }
+    .ix-live-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 10px;
+    }
+    @media (max-width: 640px) { .ix-live-stats { grid-template-columns: 1fr; } }
+    .ix-stat {
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ink);
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ix-stat.red { border-left-color: var(--crimson); }
+    .ix-stat span {
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+    }
+    .ix-stat strong { font-size: 1.02rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ix-stat.red strong { color: var(--crimson); }
+
+    .ix-readout {
+      font-size: 0.79rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 10px; line-height: 1.45;
+    }
+    .ix-readout-sm {
+      font-size: 0.73rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 6px 9px; margin: 6px 0 8px;
+      line-height: 1.4; min-height: 32px; font-variant-numeric: tabular-nums;
+    }
+    .ix-toggles { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ix-tog {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 3px 8px; font-family: inherit; font-size: 0.67rem; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer; transition: 0.12s;
+    }
+    .ix-tog.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ix-tog.active.red { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .dot-red, .dot-ink, .dot-grey, .dot-mid {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px;
+    }
+    .dot-red { background: var(--crimson); }
+    .dot-ink { background: var(--ink); }
+    .dot-grey { background: #6b7280; }
+    .dot-mid { background: #9ca3af; }
+
+    th.sortable { cursor: pointer; user-select: none; transition: background 0.12s; }
+    th.sortable:hover { background: #1f2937; }
+    th.sortable.sorted { box-shadow: inset 0 -3px 0 var(--crimson); }
+    tr.custom-row td:first-child { box-shadow: inset 3px 0 0 var(--crimson); }
+
+    .cta-box {
+      margin-top: 40px; padding: 26px 28px;
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--crimson);
+    }
+    .cta-box h3 {
+      margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .cta-box p { margin: 0 0 18px; font-size: 0.9rem; color: var(--ink2); }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-ink {
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      padding: 11px 18px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-ink:hover { background: var(--crimson); border-color: var(--crimson); }
+    .btn-link-dark {
+      color: var(--ink); text-decoration: none; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.09em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+      transition: 0.15s;
+    }
+    .btn-link-dark:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    footer {
+      margin-top: 52px; border-top: 2px solid var(--ink); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <div class="top-stripe"><div class="top-stripe-dark"></div><div class="top-stripe-red"></div></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-bar">
+        <span class="brand-name">Tiago Rodrigues</span>
+        <span class="brand-sep"></span>
+        <span class="brand-portal">Civil · Data &amp; AI for AEC</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#ecossistema" data-pt="Ecossistema" data-en="Ecosystem">Ecossistema</a>
+        <a href="../index.html#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+        <a href="./index.html" class="active" data-pt="Artigos" data-en="Articles">Artigos</a>
+        <a href="../index.html#metodologia" data-pt="Transparência" data-en="Transparency">Transparência</a>
+        <a href="../index.html#percurso" data-pt="Percurso" data-en="Experience">Percurso</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <article class="article-shell">
+    <div class="breadcrumb">
+      <a href="../index.html" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      <span>/</span>
+      <a href="./index.html" data-pt="Artigos" data-en="Articles">Artigos</a>
+      <span>/</span>
+      <span data-pt="Artigo #01" data-en="Article #01">Artigo #01</span>
+    </div>
+
+    <header class="art-header">
+      <div class="art-eyebrow" data-pt="Artigo #01 · Habitação, Território &amp; Custos AEC" data-en="Article #01 · Housing, Territory &amp; AEC Costs">
+        Artigo #01 · Habitação, Território &amp; Custos AEC
+      </div>
+      <h1 data-pt="Os &lt;span class=&#x27;accent&#x27;&gt;Dois Portugais&lt;/span&gt; da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra" data-en="The &lt;span class=&#x27;accent&#x27;&gt;Two Portugals&lt;/span&gt; of Housing: 5 official sources, 308 municipalities, and real construction costs">
+        Os <span class='accent'>Dois Portugais</span> da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra
+      </h1>
+      <p class="art-lead" data-pt="Cruzei dados oficiais de vendas, rendas, rendimentos fiscais, taxas de juro e alojamento local nos 308 municípios portugueses com um modelo paramétrico de custos de construção. O resultado aponta para dois problemas territoriais distintos, ambos limitados pela falta de mão de obra em estaleiro." data-en="I cross-referenced official sales prices, rents, tax incomes, mortgage rates, and short-term rentals across all 308 Portuguese municipalities with a parametric construction cost model. The numbers point to two distinct territorial problems, both constrained by labor shortages on site.">
+        Cruzei dados oficiais de vendas, rendas, rendimentos fiscais, taxas de juro e alojamento local nos 308 municípios portugueses com um modelo paramétrico de custos de construção. O resultado aponta para dois problemas territoriais distintos, ambos limitados pela falta de mão de obra em estaleiro.
+      </p>
+      <div class="art-byline">
+        <div>
+          <strong>Tiago Rodrigues</strong> ·
+          <span data-pt="28 de Dezembro de 2026 · 8 min de leitura" data-en="December 28, 2026 · 8 min read">28 de Dezembro de 2026 · 8 min de leitura</span>
+        </div>
+        <div class="art-tags">
+          <span class="pill" data-pt="HabiStats PT" data-en="HabiStats PT">HabiStats PT</span>
+            <span class="pill" data-pt="308 Municípios" data-en="308 Municipalities">308 Municípios</span>
+            <span class="pill" data-pt="INE · Eurostat · BPstat · RNAL" data-en="INE · Eurostat · BPstat · RNAL">INE · Eurostat · BPstat · RNAL</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi-card red"><div class="kpi-num" data-pt="46,7%" data-en="46.7%">46,7%</div><div class="kpi-txt" data-pt="143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)" data-en="143 of 306 municipalities with negative residual land value vs. new-build cost ex-VAT (2025)">143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)</div></div>
+      <div class="kpi-card"><div class="kpi-num" data-pt="104,3%" data-en="104.3%">104,3%</div><div class="kpi-txt" data-pt="Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS" data-en="Rent effort for a 90 m² 2-bed flat in Lisbon vs. median net household IRS income">Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS</div></div>
+      <div class="kpi-card red"><div class="kpi-num" data-pt="32,0%" data-en="32.0%">32,0%</div><div class="kpi-txt" data-pt="Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)" data-en="Construction workers in Portugal aged 55+ (aging index 605 vs. 286 in EU-27)">Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)</div></div>
+    </div>
+
+    <div class="prose lang-view active" id="view-pt">
+      <h2>Porque juntei os dados numa base única</h2>
+      <p>Quem acompanha obras e controlo de custos ouve frequentemente explicações simples para a falta de habitação em Portugal: a culpa é do Alojamento Local, do IVA a 23%, da burocracia ou das margens dos promotores.</p>
+      <p>Quando tentei validar estas ideias para a minha dissertação de Mestrado em Análise de Dados (ISCAC), encontrei o mesmo obstáculo que já sentia em obra. Os dados oficiais estão espalhados por cinco organismos distintos, com periodicidades diferentes, códigos territoriais que mudaram com a passagem de NUTS 2013 para NUTS 2024 e sem qualquer ligação ao custo técnico real de construir um metro quadrado.</p>
+      <p>Para cruzar tudo com consistência construí o <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener">HabiStats PT</a>. Trata-se de um pipeline em Python e SQLite que consolida <strong>67 indicadores oficiais</strong> do <strong>INE</strong>, <strong>Eurostat</strong>, <strong>Banco de Portugal (BPstat)</strong>, <strong>Turismo de Portugal (RNAL)</strong> e <strong>IMPIC</strong> para os <strong>308 municípios</strong> portugueses (usando o código canónico DGT <code>DTMN</code>). A base atual soma <strong>151.175 observações municipais</strong>, <strong>12.677 séries macro</strong> e <strong>24.268 métricas derivadas</strong>.</p>
+      <div class="callout"><div class="callout-title">Regra base do pipeline · Zero imputação silenciosa</div><p>Sempre que o INE omite um município por segredo estatístico (vendas de habitação nova existem em <strong>180/308</strong> concelhos e rendas de novos contratos em <strong>223/308</strong>), o registo mantém-se explicitamente nulo e auditado. Nenhum valor em falta é preenchido com médias regionais escondidas.</p></div>
+      <p>Ao ligar estas séries oficiais a um modelo paramétrico de custos de obra nova, os números dividem o país em duas realidades quase opostas, condicionadas pelo mesmo problema de capacidade em estaleiro.</p>
+      <h2>1. Litoral e metrópoles: onde o rendimento local deixou de acompanhar</h2>
+      <p>Nos dados do Eurostat (<code>prc_hpi_q</code>, base 2015 = 100), o Índice de Preços da Habitação em Portugal chegou a <strong>301,4</strong> no 2.º trimestre de 2026. Os preços mais do que triplicaram desde 2015 (<strong>327,5</strong> em usados e <strong>235,2</strong> em obra nova). No mesmo período, Espanha atingiu <strong>200,6</strong> e a média da <strong>UE-27</strong> ficou em <strong>168,6</strong>.</p>
+      <p>Para comparar os 308 municípios de forma homogénea, padronizei o cálculo para um <strong>T2 de referência com 90 m²</strong>. A prestação resulta de um crédito a 30 anos com financiamento de 80% (LTV) a uma taxa de juro de referência de 3,0%, comparada com o rendimento líquido anual mediano por agregado fiscal (IRS) de cada concelho. Na tabela abaixo podes ajustar a área, a taxa de juro, testar o teu rendimento mensal ou adicionar qualquer dos 308 concelhos portugueses.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="pt"></div>
+      <p>Olhando para os valores de referência, três pontos destacam-se:</p>
+      <ol><li><strong>O arrendamento pesa mais do que o crédito à habitação.</strong> Em <strong>142 dos 223 municípios</strong> com dados de rendas, arrendar um T2 de 90 m² ultrapassa 35% do rendimento líquido mediano do agregado fiscal. Em <strong>Lisboa</strong> chega a <strong>104,3%</strong>, em <strong>Cascais</strong> a <strong>97,2%</strong>, no <strong>Porto</strong> a <strong>92,4%</strong> e em <strong>Albufeira</strong> a <strong>90,6%</strong>.</li><li><strong>A entrada inicial tornou-se o principal filtro de acesso.</strong> Para reunir 20% de capitais próprios mais cerca de 3% em IMT, imposto do selo e escritura, o agregado mediano precisa de <strong>65 meses (cerca de 5,4 anos)</strong> de rendimento líquido integral em <strong>Lisboa</strong> ou <strong>Lagos</strong>, e de <strong>50 meses</strong> no <strong>Porto</strong>. Segundo o Eurostat (<code>yth_demo_030</code>), a idade média de saída de casa dos pais em Portugal permanece nos <strong>28,8 anos</strong> (2025).</li><li><strong>O peso do Alojamento Local varia drasticamente por região.</strong> No Algarve, o impacto sobre o parque habitacional é muito elevado: <strong>Aljezur (23,5%)</strong>, <strong>Albufeira (23,2%, com 10.469 registos)</strong>, <strong>Vila do Bispo (19,7%)</strong> e <strong>Lagos (17,3%)</strong>. Já em <strong>Lisboa (3,7% do total municipal)</strong> ou <strong>Cascais (1,7%)</strong>, os preços atingiram máximos mesmo com uma percentagem municipal de AL bastante menor, ainda que exista forte concentração nas freguesias históricas.</li></ol>
+      <h2>2. Interior e baixa densidade: quase metade dos concelhos abaixo do custo de construir</h2>
+      <p>Entre 2019 e 2025, a mediana municipal do preço de venda em Portugal subiu <strong>67%</strong>, passando de <strong>662 €/m²</strong> para <strong>1.108 €/m²</strong>. O número impressiona quando olhado isoladamente, mas muda de significado assim que entra o custo de obra na conta.</p>
+      <p>Para ter uma referência auditável, montei um <strong>custo técnico paramétrico de obra nova</strong> a partir de artigos compostos reais (fundações, estrutura em betão armado, envolvente ETICS, divisórias, cobertura, vãos, revestimentos e instalações técnicas, acrescidos de 26% para estaleiro, segurança, resíduos e custos indiretos). Este valor <strong>exclui terreno, projetos, taxas camarárias, custos financeiros e IVA</strong>, sendo indexado historicamente ao ICCHN do INE:</p>
+      <ul><li><strong>Referência 2025:</strong> <strong>1.135 €/m² s/IVA</strong> (<strong>1.396 €/m²</strong> com IVA a 23%)</li><li><strong>Referência outubro de 2026</strong> (ICCHN = 136,16): <strong>1.234 €/m² s/IVA</strong> (<strong>1.518 €/m²</strong> com IVA a 23%)</li></ul>
+      <p>Subtraindo a referência de 2025 (s/IVA) ao preço mediano de venda de habitação nova (ou à venda total nos concelhos omitidos pelo INE), obtém-se o <strong>Valor Residual Implícito do Solo e Margem</strong>:</p>
+      <ul><li>Em <strong>143 de 306 municípios (46,7%)</strong>, este valor residual é <strong>negativo</strong>, antes sequer de somar IVA, compra do lote, licenciamento, projetos ou margem do promotor.</li><li>Se compararmos a mediana geral de venda de 2025 com o custo técnico já com <strong>IVA a 23% (1.396 €/m²)</strong>, <strong>196 em 306 municípios (64%)</strong> transacionam abaixo desse patamar.</li></ul>
+      <div class="ix-host" data-widget="fig1" data-wlang="pt"></div>
+      <p>Esta disparidade ajuda a enquadrar o debate sobre a descida do <strong>IVA de 23% para 6%</strong>. Num T2 de 90 m², a redução representa uma poupança técnica estimada de cerca de <strong>17.400 €</strong> a custos de 2025 (ou <strong>18.900 €</strong> na base de outubro de 2026). Em capitais de distrito intermédias como <strong>Viseu</strong>, <strong>Vila Real</strong>, <strong>Beja</strong> ou <strong>Bragança</strong>, esta diferença pode viabilizar operações que hoje ficam paradas. Em mercados como <strong>Lisboa</strong> ou <strong>Cascais</strong>, onde solo, risco de licenciamento e margem absorvem entre 3.900 e 4.750 €/m², mexer apenas no IVA dificilmente baixa o preço final sem aumento efetivo de solo disponível e previsibilidade nos prazos camarários.</p>
+      <h2>3. O limite físico em estaleiro: produção, salários e envelhecimento</h2>
+      <p>Mesmo com terrenos disponíveis e licenciamento rápido, a capacidade física do setor impõe um travão próprio.</p>
+      <h3>Uma década com produção residual</h3>
+      <p>Somando os 308 municípios no INE, Portugal passou de <strong>26.382 fogos novos concluídos em 2011</strong> para apenas <strong>7.148 em 2015</strong>. Só em <strong>2025</strong> voltou a ultrapassar o volume de 2011, com <strong>27.301 fogos concluídos</strong> face a <strong>42.066 licenciados</strong>. A diferença entre licenciamentos e conclusões mostra o atraso acumulado na conversão de projetos em obra acabada.</p>
+      <h3>A inflação passou dos materiais para a mão de obra</h3>
+      <p>No <strong>ICCHN do INE</strong> (<code>0011748</code>, base 2021 = 100), o índice global subiu de <strong>85,3 (2015)</strong> para <strong>136,2 (outubro de 2026)</strong>, um aumento acumulado de <strong>59,6%</strong>. Em 2022, a pressão veio sobretudo dos materiais (116,7 contra 106,3 na mão de obra). Em outubro de 2026 o cenário inverteu-se: os materiais situam-se em <strong>127,7</strong>, enquanto a <strong>mão de obra subiu para 147,1</strong> (+47% face a 2021 e +80% face a 2015).</p>
+      <p>Os dados demográficos do <strong>Eurostat (<code>lfsa_egan2</code>, setor Construção NACE F)</strong> explicam esta pressão salarial.</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="pt"></div>
+      <div class="table-wrap"><table><thead><tr><th>Indicador (Construção · NACE F)</th><th>Portugal 2008</th><th>Portugal 2025</th><th>Espanha 2025</th><th>UE-27 2025</th></tr></thead><tbody><tr><td>Trabalhadores com ≥55 anos (%)</td><td>10,3%</td><td class="num-red">32,0%</td><td>22,3%</td><td>23,1%</td></tr><tr><td>Trabalhadores jovens (15-24 anos) (%)</td><td>9,3%</td><td>5,3%</td><td>4,3%</td><td>8,1%</td></tr><tr><td>Índice de Envelhecimento (≥55 / 15-24 × 100)</td><td>111</td><td class="num-red">605</td><td>519</td><td>286</td></tr><tr><td>Rácio Emprego Construção / Turismo (F / I)</td><td>1,74</td><td>1,10</td><td>0,84</td><td>1,41</td></tr></tbody></table></div>
+      <p class="table-note">Fonte: Eurostat (<code>lfsa_egan2</code>), métricas derivadas no Observatório da Habitação e Construção.</p>
+      <p>Em 2008 havia quase um trabalhador jovem (15-24 anos) por cada trabalhador com 55 ou mais anos na construção em Portugal (índice 111). Em 2025 existem <strong>6 trabalhadores acima dos 55 anos por cada jovem</strong> (índice <strong>605</strong>), mais do dobro da média europeia (<strong>286</strong>). Quase um terço das pessoas em obra (<strong>32,0%</strong>) aproxima-se da reforma, ao mesmo tempo que o setor perdeu atratividade relativa face ao alojamento e restauração (o rácio de emprego Construção/Turismo desceu de <strong>1,74</strong> para <strong>1,10</strong>).</p>
+      <p>No terreno, isto traduz-se na perda progressiva de ofícios especializados: carpinteiros de cofragem, armadores de ferro, pedreiros, canalizadores e encarregados. Aumentar a oferta de habitação sem investir em industrialização, pré-fabricação, reabilitação apoiada em dados e melhor organização de obra esbarra rapidamente neste teto demográfico.</p>
+      <h2>Notas metodológicas e limitações</h2>
+      <div class="callout red"><div class="callout-title">O que estes números medem e onde estão os limites</div><ol><li><strong>Rendimento líquido mediano IRS por agregado fiscal:</strong> inclui agregados de uma pessoa e reformados. Retrata a realidade do agregado mediano do município. Um casal jovem com dois salários acima da mediana terá uma taxa de esforço inferior, enquanto quem compra ou arrenda sozinho em início de carreira enfrentará esforço superior.</li><li><strong>Custo paramétrico de referência:</strong> os valores de <code>1.135 €/m²</code> (2025) e <code>1.234 €/m²</code> (out. 2026) s/IVA representam uma tipologia padrão (T2 de 90 m², sem terreno, projetos, taxas nem lucro). Intervenções em centros históricos, contenções periféricas complexas ou gama alta ficam acima deste valor; construção repetitiva em escala ou pré-fabricada pode reduzi-lo.</li><li><strong>Escala municipal (<code>DTMN</code>):</strong> as fontes oficiais publicam a maioria das séries ao nível do concelho. Em cidades como Lisboa e Porto, os valores por freguesia (tanto de venda como de pressão de AL) apresentam extremos mais marcados do que a mediana municipal.</li><li><strong>Autoria e ferramentas:</strong> a definição do problema, o modelo económico-construtivo, a normalização territorial e a auditoria de qualidade são da minha autoria, usando Python, SQLite e agentes de IA para acelerar a escrita do pipeline ETL e da interface web.</li></ol></div>
+    </div>
+
+    <div class="prose lang-view" id="view-en">
+      <h2>Why I built a single database instead of relying on headlines</h2>
+      <p>Anyone working in construction supervision and cost control hears simple explanations for Portugal&#x27;s housing crisis every week: short-term rentals, the 23% VAT rate, permitting delays, or developer margins.</p>
+      <p>When I tried to test those claims rigorously for my MSc dissertation in Data Analysis (ISCAC), I ran into the same friction I had seen on jobsites. Official data is fragmented across five institutions, with mismatched reporting periods, territorial codes broken by Portugal&#x27;s NUTS 2013 to NUTS 2024 transition, and zero link to what it actually costs to build one square meter of reinforced concrete, masonry, insulation, and MEP systems.</p>
+      <p>To bridge that gap I built <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener">HabiStats PT</a>. It is a Python and SQLite pipeline consolidating <strong>67 official indicators</strong> from <strong>INE</strong> (Statistics Portugal), <strong>Eurostat</strong>, <strong>Banco de Portugal (BPstat)</strong>, <strong>Turismo de Portugal (RNAL)</strong>, and <strong>IMPIC</strong> across all <strong>308 Portuguese municipalities</strong> (normalized via the canonical 4-digit DGT <code>DTMN</code> key). The audited database currently holds <strong>151,175 municipal observations</strong>, <strong>12,677 macro series</strong>, and <strong>24,268 derived metrics</strong>.</p>
+      <div class="callout"><div class="callout-title">Core engineering rule · Zero silent imputation</div><p>Whenever INE suppresses a municipality due to statistical confidentiality (new-build sales are published for <strong>180/308</strong> municipalities and new rental contracts for <strong>223/308</strong>), the record stays explicitly null and logged in the quality audit. Missing values are never quietly filled with regional averages.</p></div>
+      <p>Once these five official layers are crossed with a transparent parametric construction cost baseline, the country splits into two distinct housing realities, both constrained by the same jobsite capacity bottleneck.</p>
+      <h2>1. Coastal cities and metros: local incomes no longer cover housing</h2>
+      <p>Eurostat&#x27;s House Price Index (<code>prc_hpi_q</code>, base 2015 = 100) puts Portugal&#x27;s divergence in context. By <strong>Q2 2026</strong>, Portugal reached <strong>301.4</strong>, meaning prices more than tripled since 2015 (<strong>327.5</strong> for existing dwellings and <strong>235.2</strong> for new builds). Over the same span, Spain reached <strong>200.6</strong> and the <strong>EU-27</strong> average stood at <strong>168.6</strong>.</p>
+      <p>To compare affordability consistently across all 308 municipalities, I standardized a reference <strong>90 m² two-bedroom apartment (T2)</strong>. Monthly mortgage payments assume a 30-year loan at 80% LTV with a 3.0% benchmark interest rate, measured against each municipality&#x27;s median annual net household tax income (IRS). Use the table below to adjust floor area, interest rate, test your own monthly income, or add any of Portugal&#x27;s 308 municipalities.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="en"></div>
+      <p>Three takeaways stand out from the baseline figures:</p>
+      <ol><li><strong>Renting is now heavier than mortgage payments.</strong> Across <strong>142 of the 223 municipalities</strong> with rental data, a 90 m² apartment requires more than 35% of median net household income. In <strong>Lisbon</strong> it reaches <strong>104.3%</strong>, followed by <strong>Cascais (97.2%)</strong>, <strong>Porto (92.4%)</strong>, and <strong>Albufeira (90.6%)</strong>.</li><li><strong>Upfront equity is the real barrier to entry.</strong> Saving a 20% down payment plus roughly 3% in property transfer taxes and closing costs takes <strong>65 months (about 5.4 years)</strong> of total net household income in <strong>Lisbon</strong> or <strong>Lagos</strong>, and <strong>50 months</strong> in <strong>Porto</strong>. According to Eurostat (<code>yth_demo_030</code>), young adults in Portugal still leave their parental home at an average age of <strong>28.8 years</strong> (2025).</li><li><strong>Short-term rental (STR) pressure is highly localized.</strong> In the Algarve, RNAL registrations account for a substantial share of the entire housing stock: <strong>Aljezur (23.5%)</strong>, <strong>Albufeira (23.2%, 10,469 listings)</strong>, <strong>Vila do Bispo (19.7%)</strong>, and <strong>Lagos (17.3%)</strong>. In <strong>Lisbon (3.7% municipal share)</strong> or <strong>Cascais (1.7%)</strong>, severe price inflation occurs despite a much smaller municipal share of STRs, even though historic downtown parishes remain heavily concentrated.</li></ol>
+      <h2>2. Inland and low-density areas: nearly half of municipalities sit below build cost</h2>
+      <p>Between 2019 and 2025, the municipal median sale price in Portugal rose <strong>67%</strong>, from <strong>€662/m²</strong> to <strong>€1,108/m²</strong>. That looks steep on its own, until you put real construction costs beside it.</p>
+      <p>To create a reproducible benchmark, I built a <strong>parametric technical construction cost baseline</strong> from composite unit prices (earthworks, foundations, concrete frame, ETICS facade, partitions, roofing, glazing, finishes, and MEP systems, plus 26% for site overhead, safety, waste management, and indirect contractor costs). This figure <strong>excludes land, architecture and engineering design, municipal permit fees, financing, and VAT</strong>, and is indexed historically via INE&#x27;s Construction Cost Index (ICCHN):</p>
+      <ul><li><strong>2025 baseline:</strong> <strong>€1,135/m² ex-VAT</strong> (<strong>€1,396/m²</strong> with 23% VAT)</li><li><strong>October 2026 baseline</strong> (ICCHN = 136.16): <strong>€1,234/m² ex-VAT</strong> (<strong>€1,518/m²</strong> with 23% VAT)</li></ul>
+      <p>Subtracting the 2025 ex-VAT construction baseline from median new-build sale prices (or overall median sales where INE suppresses new builds for confidentiality) yields the <strong>Implied Residual Land and Margin Value</strong>:</p>
+      <ul><li>In <strong>143 of 306 municipalities (46.7%)</strong>, residual value is <strong>negative</strong> even before adding VAT, land acquisition, design fees, permits, or developer margin.</li><li>Comparing overall 2025 median sale prices against the technical build cost <strong>including 23% VAT (€1,396/m²)</strong>, <strong>196 of 306 municipalities (64%)</strong> trade below replacement cost.</li></ul>
+      <div class="ix-host" data-widget="fig1" data-wlang="en"></div>
+      <p>This gap puts the debate around cutting <strong>construction VAT from 23% to 6%</strong> into perspective. For a 90 m² apartment, the tax cut translates into roughly <strong>€17,400</strong> in direct construction savings at 2025 costs (around <strong>€18,900</strong> on the October 2026 baseline). In secondary district capitals like <strong>Viseu</strong>, <strong>Vila Real</strong>, <strong>Beja</strong>, or <strong>Bragança</strong>, that margin can determine whether a residential project pencils out. In <strong>Lisbon</strong> or <strong>Cascais</strong>, where land, permitting risk, and developer margin absorb €3,900 to €4,750/m², cutting VAT alone is unlikely to lower final prices without expanding developable land supply and speeding up approvals.</p>
+      <h2>3. The physical limit on site: output, labor costs, and workforce aging</h2>
+      <p>Even with available land and fast permitting, physical construction capacity sets a hard ceiling.</p>
+      <h3>A lost decade of residential output</h3>
+      <p>Aggregating INE&#x27;s 308 municipal series shows how deeply the prior downturn hollowed out supply. Portugal completed <strong>26,382 new dwellings in 2011</strong>, fell to a trough of <strong>7,148 in 2015</strong>, and only surpassed 2011 levels in <strong>2025</strong> with <strong>27,301 completions</strong> against <strong>42,066 licensed units</strong>. The persistent gap between permits and completions highlights the execution lag on the ground.</p>
+      <h3>Cost inflation shifted from materials to labor</h3>
+      <p>INE&#x27;s Construction Cost Index (<code>0011748</code>, base 2021 = 100) rose from <strong>85.3 in 2015</strong> to <strong>136.2 in October 2026</strong> (+59.6%). In 2022, materials drove the surge (116.7 vs. 106.3 for labor). By October 2026 the driver had completely flipped: materials moderated to <strong>127.7</strong>, while <strong>labor jumped to 147.1</strong> (+47% since 2021 and +80% since 2015).</p>
+      <p>Eurostat&#x27;s demographic labor survey (<strong><code>lfsa_egan2</code>, Construction NACE F</strong>) explains why wage pressure keeps climbing.</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="en"></div>
+      <div class="table-wrap"><table><thead><tr><th>Indicator (Construction · NACE F)</th><th>Portugal 2008</th><th>Portugal 2025</th><th>Spain 2025</th><th>EU-27 2025</th></tr></thead><tbody><tr><td>Workers aged 55+ (%)</td><td>10.3%</td><td class="num-red">32.0%</td><td>22.3%</td><td>23.1%</td></tr><tr><td>Young workers aged 15-24 (%)</td><td>9.3%</td><td>5.3%</td><td>4.3%</td><td>8.1%</td></tr><tr><td>Workforce Aging Index (55+ / 15-24 × 100)</td><td>111</td><td class="num-red">605</td><td>519</td><td>286</td></tr><tr><td>Employment Ratio Construction / Hospitality (F / I)</td><td>1.74</td><td>1.10</td><td>0.84</td><td>1.41</td></tr></tbody></table></div>
+      <p class="table-note">Source: Eurostat (<code>lfsa_egan2</code>), derived metrics computed in the Housing and Construction Observatory.</p>
+      <p>In 2008, Portugal&#x27;s construction sector had nearly one young worker (15-24) for every worker aged 55+ (aging index 111). By 2025, the ratio reached <strong>6 workers aged 55+ for every young worker</strong> (index <strong>605</strong>), more than double the <strong>EU-27 average (286)</strong>. Almost one third of the entire construction workforce (<strong>32.0%</strong>) is approaching retirement, while construction lost relative employment share to accommodation and food services (the Construction/Hospitality ratio dropped from <strong>1.74</strong> to <strong>1.10</strong>).</p>
+      <p>On site, those statistics show up as an acute shortage of skilled trades: formwork carpenters, steel fixers, masons, plumbers, and experienced foremen. Scaling up housing supply without industrialization, prefabrication, data-driven renovation, and tighter jobsite planning runs straight into this demographic ceiling.</p>
+      <h2>Methodological notes and limitations</h2>
+      <div class="callout red"><div class="callout-title">What these figures measure and where their limits lie</div><ol><li><strong>Median net household tax income (IRS):</strong> includes single-person and retired households, capturing the true median tax unit in each municipality. A dual-income young couple earning above the median faces a lower effort ratio, whereas a single early-career buyer or renter faces a steeper burden.</li><li><strong>Parametric cost baseline:</strong> the <code>€1,135/m²</code> (2025) and <code>€1,234/m²</code> (Oct 2026) ex-VAT benchmarks model a standard 90 m² T2 build excluding land, design, municipal fees, and developer profit. Historic city-center sites, deep earth retention, or high-end finishes sit above this level, while repetitive industrialized builds can optimize it.</li><li><strong>Municipal resolution (<code>DTMN</code>):</strong> official datasets publish most indicators at the municipality level. In Lisbon and Porto, parish-level extremes in both pricing and STR density are significantly sharper than municipal medians.</li><li><strong>Ownership and tooling:</strong> I own the problem framing, engineering cost model, territorial normalization, and data quality audits, using Python, SQLite, and AI coding agents to accelerate ETL development and web UI delivery.</li></ol></div>
+    </div>
+
+    <section class="cta-box">
+      <h3 data-pt="Explora o teu concelho diretamente nos dados" data-en="Explore any Portuguese municipality directly in the data">
+        Explora o teu concelho diretamente nos dados
+      </h3>
+      <p data-pt="Os 308 municípios, rankings, gráficos 2016-2025, confronto direto (VS) e simulador rápido de viabilidade estão disponíveis no navegador." data-en="All 308 municipalities, sortable rankings, 2016-2025 charts, head-to-head comparisons (VS), and a quick feasibility simulator are live in the browser.">
+        Os 308 municípios, rankings, gráficos 2016-2025, confronto direto (VS) e simulador rápido de viabilidade estão disponíveis no navegador.
+      </p>
+      <div class="cta-actions">
+        <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener" class="btn-ink" data-pt="Abrir HabiStats PT ↗" data-en="Launch HabiStats PT ↗">Abrir HabiStats PT ↗</a>
+        <a href="https://github.com/TiagoJoaoR/habistats-pt" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Código ETL &amp; Dicionário ↗" data-en="ETL Code &amp; Data Dictionary ↗">Código ETL & Dicionário ↗</a>
+        <a href="https://www.linkedin.com/in/tiagojoaoar/" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Discutir no LinkedIn ↗" data-en="Discuss on LinkedIn ↗">Discutir no LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Tiago Rodrigues · Viseu, Portugal · Civil Engineer | Data &amp; AI Engineer for AEC</div>
+      <div class="footer-links">
+        <a href="./index.html" class="btn-link-dark" data-pt="← Todos os Artigos" data-en="← All Articles">← Todos os Artigos</a>
+        <a href="../index.html" class="btn-link-dark" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    let currentLang = 'pt';
+    const pageTitlePt = "Os Dois Portugais da Habitação | Tiago Rodrigues";
+    const pageTitleEn = "The Two Portugals of Housing | Tiago Rodrigues";
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      document.getElementById('langToggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-PT' : 'en';
+      document.title = currentLang === 'pt' ? pageTitlePt : pageTitleEn;
+      document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+      document.getElementById('view-pt').classList.toggle('active', currentLang === 'pt');
+      document.getElementById('view-en').classList.toggle('active', currentLang === 'en');
+      try { localStorage.setItem('site_lang', currentLang); } catch (e) {}
+    }
+
+    function toggleLang() {
+      applyLang(currentLang === 'pt' ? 'en' : 'pt');
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+      if (qLang === 'en' || qLang === 'pt') applyLang(qLang);
+      else if (saved === 'en') applyLang('en');
+    })();
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const denom = Math.max(1, h.scrollHeight - h.clientHeight);
+      const pct = (h.scrollTop / denom) * 100;
+      document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+  </script>
+  <script>window.__ARTICLE_DATA__ = {"muns":[["0101","Águeda",1250.0,1224.0,990.0,5.21,15014.0,0.2,1224.0],["0102","Albergaria-a-Velha",1322.0,1350.0,1184.0,5.55,15353.0,0.4,1350.0],["0103","Anadia",856.0,1224.0,776.0,5.22,14628.0,0.5,1224.0],["0104","Arouca",1057.0,1486.0,1017.0,5.03,13822.0,1.4,1057.0],["0105","Aveiro",2343.0,3118.0,2096.0,8.18,16877.0,1.7,3118.0],["0106","Castelo de Paiva",962.0,918.0,886.0,3.51,12988.0,1.3,962.0],["0107","Espinho",2703.0,3088.0,2382.0,8.04,15134.0,1.0,3088.0],["0108","Estarreja",1296.0,1345.0,1071.0,5.66,15139.0,0.2,1345.0],["0109","Santa Maria da Feira",1636.0,1740.0,1327.0,5.86,14881.0,0.2,1740.0],["0110","Ílhavo",2188.0,2731.0,1706.0,7.07,16025.0,1.4,2731.0],["0111","Mealhada",1133.0,1434.0,984.0,4.97,15869.0,0.3,1434.0],["0112","Murtosa",1355.0,1659.0,1117.0,5.17,14103.0,1.5,1659.0],["0113","Oliveira de Azeméis",1333.0,1431.0,1111.0,4.88,15266.0,0.1,1431.0],["0114","Oliveira do Bairro",1337.0,1343.0,1130.0,5.33,15141.0,0.1,1343.0],["0115","Ovar",1713.0,1832.0,1515.0,6.19,15626.0,1.2,1832.0],["0116","São João da Madeira",1678.0,2049.0,1288.0,6.38,14750.0,0.2,2049.0],["0117","Sever do Vouga",769.0,null,703.0,3.85,14601.0,1.0,769.0],["0118","Vagos",1684.0,2201.0,1399.0,5.97,14307.0,0.5,2201.0],["0119","Vale de Cambra",1250.0,1365.0,1101.0,4.65,15445.0,0.6,1250.0],["0201","Aljustrel",833.0,null,619.0,5.56,16103.0,0.4,833.0],["0202","Almodôvar",950.0,null,618.0,4.88,14305.0,0.5,950.0],["0203","Alvito",920.0,null,764.0,null,null,1.4,920.0],["0204","Barrancos",499.0,null,null,null,null,0.4,499.0],["0205","Beja",1195.0,1446.0,935.0,6.15,14730.0,0.5,1446.0],["0206","Castro Verde",810.0,null,819.0,5.0,17522.0,0.7,810.0],["0207","Cuba",657.0,null,643.0,null,14273.0,0.8,657.0],["0208","Ferreira do Alentejo",776.0,null,539.0,4.29,11684.0,0.3,776.0],["0209","Mértola",704.0,null,500.0,null,13350.0,1.3,704.0],["0210","Moura",686.0,null,535.0,4.0,13403.0,0.4,686.0],["0211","Odemira",1708.0,2023.0,1379.0,6.17,10479.0,4.0,2023.0],["0212","Ourique",911.0,null,601.0,null,13724.0,1.3,911.0],["0213","Serpa",691.0,null,677.0,null,13204.0,0.5,691.0],["0214","Vidigueira",700.0,null,576.0,null,13873.0,1.2,700.0],["0301","Amares",1392.0,1444.0,1118.0,4.47,14076.0,1.2,1444.0],["0302","Barcelos",1571.0,1809.0,1347.0,5.42,14144.0,0.3,1809.0],["0303","Braga",1996.0,2247.0,1671.0,7.69,16339.0,0.8,2247.0],["0304","Cabeceiras de Basto",880.0,1040.0,750.0,4.23,12659.0,1.5,880.0],["0305","Celorico de Basto",813.0,1181.0,669.0,3.58,12226.0,1.5,813.0],["0306","Esposende",2118.0,2520.0,1986.0,7.37,14736.0,2.2,2520.0],["0307","Fafe",1263.0,1291.0,1078.0,4.12,13332.0,0.2,1291.0],["0308","Guimarães",1607.0,1695.0,1358.0,5.75,14895.0,0.5,1695.0],["0309","Póvoa de Lanhoso",1308.0,1306.0,997.0,4.68,13401.0,0.8,1306.0],["0310","Terras de Bouro",1042.0,1399.0,763.0,null,12889.0,10.8,1399.0],["0311","Vieira do Minho",1070.0,1298.0,669.0,3.91,12749.0,4.7,1298.0],["0312","Vila Nova de Famalicão",1747.0,1827.0,1402.0,5.71,15471.0,0.3,1827.0],["0313","Vila Verde",1456.0,1481.0,1219.0,5.0,13408.0,0.3,1481.0],["0314","Vizela",1423.0,1454.0,1089.0,4.83,14473.0,0.2,1454.0],["0401","Alfândega da Fé",418.0,null,417.0,null,12921.0,0.7,418.0],["0402","Bragança",1134.0,1371.0,932.0,3.23,15179.0,1.1,1371.0],["0403","Carrazeda de Ansiães",308.0,null,448.0,null,12390.0,0.5,308.0],["0404","Freixo de Espada à Cinta",271.0,null,364.0,null,13001.0,0.9,271.0],["0405","Macedo de Cavaleiros",797.0,950.0,624.0,3.07,12700.0,0.7,950.0],["0406","Miranda do Douro",547.0,null,471.0,2.97,14180.0,0.4,547.0],["0407","Mirandela",973.0,1228.0,805.0,2.78,13837.0,0.2,1228.0],["0408","Mogadouro",342.0,null,391.0,2.78,13074.0,0.8,342.0],["0409","Torre de Moncorvo",338.0,null,313.0,null,12786.0,1.0,338.0],["0410","Vila Flor",476.0,null,383.0,2.5,12823.0,0.3,476.0],["0411","Vimioso",430.0,null,316.0,null,12600.0,0.5,430.0],["0412","Vinhais",323.0,null,391.0,null,12509.0,0.5,323.0],["0501","Belmonte",619.0,null,556.0,3.22,13695.0,1.0,619.0],["0502","Castelo Branco",966.0,1421.0,743.0,4.54,15406.0,0.2,1421.0],["0503","Covilhã",1114.0,1547.0,870.0,5.0,14352.0,0.8,1547.0],["0504","Fundão",774.0,1465.0,742.0,4.5,14083.0,0.7,1465.0],["0505","Idanha-a-Nova",412.0,null,274.0,null,12992.0,0.6,412.0],["0506","Oleiros",487.0,null,460.0,null,12974.0,0.5,487.0],["0507","Penamacor",408.0,null,300.0,null,13284.0,0.8,408.0],["0508","Proença-a-Nova",569.0,null,627.0,4.26,13705.0,1.1,569.0],["0509","Sertã",852.0,1203.0,857.0,4.17,13071.0,0.6,852.0],["0510","Vila de Rei",609.0,null,433.0,null,14146.0,1.3,609.0],["0511","Vila Velha de Ródão",446.0,null,325.0,null,15588.0,0.4,446.0],["0601","Arganil",680.0,685.0,557.0,4.66,13530.0,1.5,685.0],["0602","Cantanhede",1108.0,1483.0,1000.0,4.76,14415.0,0.2,1483.0],["0603","Coimbra",2095.0,2914.0,1791.0,7.76,17936.0,0.6,2914.0],["0604","Condeixa-a-Nova",1524.0,1959.0,1366.0,5.51,18187.0,0.4,1959.0],["0605","Figueira da Foz",1718.0,2063.0,1534.0,7.14,16118.0,1.2,2063.0],["0606","Góis",614.0,null,453.0,null,13598.0,1.3,614.0],["0607","Lousã",1333.0,1399.0,1012.0,4.78,15659.0,1.7,1399.0],["0608","Mira",1472.0,1620.0,1344.0,4.58,14194.0,1.6,1620.0],["0609","Miranda do Corvo",887.0,1005.0,733.0,5.22,15046.0,1.1,1005.0],["0610","Montemor-o-Velho",1109.0,1402.0,955.0,4.98,16281.0,0.3,1402.0],["0611","Oliveira do Hospital",729.0,647.0,682.0,3.81,13707.0,0.9,647.0],["0612","Pampilhosa da Serra",324.0,null,274.0,null,14013.0,0.6,324.0],["0613","Penacova",594.0,null,590.0,3.72,14361.0,0.9,594.0],["0614","Penela",759.0,null,828.0,null,13530.0,1.4,759.0],["0615","Soure",852.0,null,723.0,4.41,15963.0,0.2,852.0],["0616","Tábua",751.0,844.0,606.0,3.85,13019.0,1.0,844.0],["0617","Vila Nova de Poiares",945.0,1026.0,714.0,3.77,13967.0,0.5,1026.0],["0701","Alandroal",717.0,null,711.0,null,13811.0,1.3,717.0],["0702","Arraiolos",1195.0,null,820.0,4.2,15567.0,1.1,1195.0],["0703","Borba",818.0,null,657.0,3.11,14797.0,0.7,818.0],["0704","Estremoz",846.0,835.0,808.0,4.25,14945.0,0.8,846.0],["0705","Évora",2140.0,1893.0,1882.0,7.31,16923.0,1.5,1893.0],["0706","Montemor-o-Novo",1429.0,1589.0,1140.0,5.0,14798.0,1.0,1589.0],["0707","Mora",994.0,null,833.0,null,14999.0,0.7,994.0],["0708","Mourão",585.0,null,711.0,null,null,3.8,585.0],["0709","Portel",785.0,null,509.0,null,13526.0,1.3,785.0],["0710","Redondo",899.0,null,692.0,5.08,13815.0,1.4,899.0],["0711","Reguengos de Monsaraz",1094.0,967.0,868.0,4.14,14690.0,4.3,1094.0],["0712","Vendas Novas",1533.0,null,1308.0,5.64,14801.0,0.3,1533.0],["0713","Viana do Alentejo",903.0,null,713.0,null,14880.0,0.5,903.0],["0714","Vila Viçosa",825.0,null,588.0,3.6,15483.0,0.8,825.0],["0801","Albufeira",3285.0,3469.0,2941.0,10.31,12296.0,23.2,3469.0],["0802","Alcoutim",951.0,null,769.0,null,null,1.5,951.0],["0803","Aljezur",3288.0,3026.0,3059.0,7.56,11847.0,23.5,3288.0],["0804","Castro Marim",2406.0,2670.0,2078.0,7.51,13130.0,5.9,2670.0],["0805","Faro",2985.0,3730.0,2504.0,8.33,14426.0,3.3,3730.0],["0806","Lagoa",3107.0,3124.0,2762.0,8.75,13501.0,15.5,3124.0],["0807","Lagos",3801.0,4067.0,3452.0,10.11,13063.0,17.3,4067.0],["0808","Loulé",3993.0,5223.0,3333.0,10.81,13311.0,11.0,5223.0],["0809","Monchique",1636.0,null,1250.0,4.29,12491.0,2.2,1636.0],["0810","Olhão",2614.0,3335.0,2250.0,8.09,13603.0,6.2,3335.0],["0811","Portimão",2953.0,3124.0,2578.0,10.42,13085.0,11.4,3124.0],["0812","São Brás de Alportel",2301.0,2299.0,1997.0,6.03,14476.0,2.5,2299.0],["0813","Silves",2746.0,2933.0,2464.0,8.59,13157.0,8.2,2933.0],["0814","Tavira",3103.0,3285.0,2853.0,9.61,12589.0,11.7,3285.0],["0815","Vila do Bispo",3189.0,2784.0,3030.0,8.02,12271.0,19.7,2784.0],["0816","Vila Real de Santo António",2914.0,3390.0,2548.0,8.91,13219.0,6.1,3390.0],["0901","Aguiar da Beira",410.0,null,438.0,null,13275.0,0.3,410.0],["0902","Almeida",321.0,null,335.0,null,14439.0,0.5,321.0],["0903","Celorico da Beira",494.0,null,363.0,null,13561.0,0.5,494.0],["0904","Figueira de Castelo Rodrigo",263.0,null,240.0,null,13079.0,0.5,263.0],["0905","Fornos de Algodres",464.0,null,291.0,null,13134.0,1.0,464.0],["0906","Gouveia",500.0,null,418.0,2.99,13670.0,0.9,500.0],["0907","Guarda",950.0,950.0,835.0,4.17,16769.0,0.4,950.0],["0908","Manteigas",397.0,null,389.0,null,13558.0,2.5,397.0],["0909","Mêda",411.0,null,416.0,null,12833.0,0.5,411.0],["0910","Pinhel",476.0,null,360.0,null,13214.0,0.3,476.0],["0911","Sabugal",402.0,null,289.0,3.52,13753.0,0.5,402.0],["0912","Seia",699.0,929.0,517.0,3.85,13759.0,1.8,929.0],["0913","Trancoso",469.0,null,417.0,2.41,13330.0,0.6,469.0],["0914","Vila Nova de Foz Côa",467.0,null,414.0,2.57,13019.0,0.8,467.0],["1001","Alcobaça",1750.0,2144.0,1339.0,6.2,14481.0,2.9,2144.0],["1002","Alvaiázere",644.0,null,573.0,3.1,13092.0,1.1,644.0],["1003","Ansião",701.0,779.0,562.0,3.65,13862.0,1.1,779.0],["1004","Batalha",1366.0,1667.0,950.0,6.05,15626.0,0.9,1667.0],["1005","Bombarral",1548.0,1620.0,1311.0,5.8,13855.0,1.0,1620.0],["1006","Caldas da Rainha",1962.0,2250.0,1662.0,7.04,14168.0,2.2,2250.0],["1007","Castanheira de Pêra",659.0,null,430.0,null,12893.0,2.0,659.0],["1008","Figueiró dos Vinhos",639.0,null,595.0,null,13297.0,1.1,639.0],["1009","Leiria",1814.0,2092.0,1486.0,6.42,16366.0,0.4,2092.0],["1010","Marinha Grande",1435.0,1559.0,1186.0,5.68,15760.0,0.8,1559.0],["1011","Nazaré",2332.0,2905.0,2559.0,7.86,13791.0,10.0,2905.0],["1012","Óbidos",2160.0,2571.0,1914.0,6.61,14402.0,7.4,2571.0],["1013","Pedrógão Grande",616.0,null,582.0,null,12989.0,0.9,616.0],["1014","Peniche",2082.0,2130.0,1810.0,6.64,13970.0,6.2,2130.0],["1015","Pombal",1136.0,1396.0,1031.0,4.76,15003.0,0.5,1396.0],["1016","Porto de Mós",1156.0,1102.0,833.0,4.22,15071.0,0.9,1102.0],["1101","Alenquer",1798.0,1437.0,1534.0,7.82,15416.0,0.5,1437.0],["1102","Arruda dos Vinhos",2070.0,2502.0,1780.0,6.75,17141.0,0.2,2502.0],["1103","Azambuja",1650.0,2021.0,1329.0,6.24,15207.0,0.3,2021.0],["1104","Cadaval",1398.0,1400.0,1080.0,4.9,14098.0,0.6,1400.0],["1105","Cascais",4550.0,5121.0,4053.0,15.31,17017.0,1.7,5121.0],["1106","Lisboa",4875.0,5890.0,4340.0,15.93,16500.0,3.7,5890.0],["1107","Loures",3057.0,3293.0,2609.0,10.56,14846.0,0.2,3293.0],["1108","Lourinhã",1979.0,2082.0,1642.0,6.21,14067.0,3.3,2082.0],["1109","Mafra",2860.0,3016.0,2410.0,9.49,16931.0,2.5,3016.0],["1110","Oeiras",4187.0,4621.0,3471.0,13.8,19942.0,0.7,4621.0],["1111","Sintra",2733.0,3026.0,2226.0,10.2,14538.0,0.7,3026.0],["1112","Sobral de Monte Agraço",1860.0,962.0,1313.0,5.29,14954.0,0.4,1860.0],["1113","Torres Vedras",2150.0,2277.0,1784.0,8.09,14238.0,0.7,2277.0],["1114","Vila Franca de Xira",2605.0,2685.0,2102.0,9.76,17001.0,0.1,2685.0],["1115","Amadora",2986.0,2756.0,2481.0,11.8,13728.0,0.2,2756.0],["1116","Odivelas",3282.0,3516.0,2765.0,11.41,14121.0,0.2,3516.0],["1201","Alter do Chão",432.0,null,456.0,null,14224.0,0.6,432.0],["1202","Arronches",726.0,null,616.0,null,14151.0,0.8,726.0],["1203","Avis",755.0,null,567.0,null,13988.0,1.6,755.0],["1204","Campo Maior",691.0,null,556.0,2.97,15248.0,0.3,691.0],["1205","Castelo de Vide",705.0,null,583.0,null,15125.0,2.7,705.0],["1206","Crato",504.0,null,313.0,null,14292.0,0.9,504.0],["1207","Elvas",923.0,1138.0,777.0,4.78,14164.0,1.0,1138.0],["1208","Fronteira",564.0,null,565.0,null,14364.0,1.2,564.0],["1209","Gavião",529.0,null,333.0,null,14533.0,0.5,529.0],["1210","Marvão",639.0,null,540.0,null,13555.0,3.0,639.0],["1211","Monforte",499.0,null,440.0,null,13525.0,0.5,499.0],["1212","Nisa",500.0,null,395.0,null,14130.0,0.7,500.0],["1213","Ponte de Sor",902.0,1170.0,812.0,4.68,13311.0,1.3,1170.0],["1214","Portalegre",1037.0,1102.0,780.0,3.78,15773.0,0.6,1102.0],["1215","Sousel",695.0,null,543.0,null,13348.0,0.8,695.0],["1301","Amarante",1176.0,1409.0,962.0,4.17,12827.0,0.8,1409.0],["1302","Baião",778.0,null,599.0,3.43,12855.0,1.3,778.0],["1303","Felgueiras",1094.0,1188.0,970.0,3.45,12981.0,0.2,1188.0],["1304","Gondomar",2138.0,2274.0,1746.0,7.56,15032.0,0.2,2274.0],["1305","Lousada",1294.0,1425.0,1117.0,4.24,13152.0,0.2,1425.0],["1306","Maia",2370.0,2566.0,2046.0,8.57,17524.0,0.1,2566.0],["1307","Marco de Canaveses",1271.0,1453.0,991.0,4.07,12490.0,1.1,1453.0],["1308","Matosinhos",3004.0,3514.0,2583.0,11.11,16667.0,0.8,3514.0],["1309","Paços de Ferreira",1461.0,1536.0,1167.0,4.59,13242.0,0.1,1536.0],["1310","Paredes",1568.0,1644.0,1311.0,5.19,13171.0,0.1,1644.0],["1311","Penafiel",1422.0,1583.0,1124.0,4.74,13556.0,0.4,1583.0],["1312","Porto",3347.0,3796.0,2984.0,12.58,14705.0,7.5,3796.0],["1313","Póvoa de Varzim",2271.0,2281.0,1921.0,8.15,14359.0,1.0,2281.0],["1314","Santo Tirso",1651.0,2192.0,1197.0,5.15,15056.0,0.2,2192.0],["1315","Valongo",2079.0,2115.0,1742.0,7.75,15590.0,0.1,2115.0],["1316","Vila do Conde",2163.0,2097.0,1911.0,7.19,15483.0,1.1,2097.0],["1317","Vila Nova de Gaia",2474.0,2895.0,2128.0,9.39,15543.0,1.2,2895.0],["1318","Trofa",1792.0,1875.0,1479.0,6.8,15043.0,0.1,1875.0],["1401","Abrantes",908.0,874.0,715.0,5.26,14599.0,0.5,874.0],["1402","Alcanena",820.0,996.0,690.0,4.6,13948.0,0.2,996.0],["1403","Almeirim",1463.0,1596.0,1117.0,5.86,14225.0,0.2,1596.0],["1404","Alpiarça",1250.0,null,977.0,null,14121.0,0.5,1250.0],["1405","Benavente",1941.0,1870.0,1538.0,7.1,15236.0,0.2,1870.0],["1406","Cartaxo",1486.0,1506.0,1172.0,5.16,15701.0,0.4,1506.0],["1407","Chamusca",833.0,null,712.0,3.74,14041.0,0.4,833.0],["1408","Constância",851.0,null,938.0,null,17082.0,1.4,851.0],["1409","Coruche",1326.0,1396.0,1171.0,5.57,14583.0,0.5,1396.0],["1410","Entroncamento",1536.0,1737.0,1227.0,6.79,16299.0,0.0,1737.0],["1411","Ferreira do Zêzere",803.0,750.0,843.0,4.37,13820.0,1.4,750.0],["1412","Golegã",1108.0,null,851.0,4.74,14913.0,1.3,1108.0],["1413","Mação",348.0,340.0,273.0,3.33,13584.0,0.8,340.0],["1414","Rio Maior",1233.0,1156.0,1041.0,4.53,13536.0,0.5,1156.0],["1415","Salvaterra de Magos",1712.0,1819.0,1435.0,6.13,14863.0,0.4,1819.0],["1416","Santarém",1391.0,1394.0,1194.0,6.67,14456.0,0.5,1394.0],["1417","Sardoal",634.0,null,561.0,null,13481.0,0.9,634.0],["1418","Tomar",1217.0,1554.0,943.0,6.0,14707.0,1.1,1554.0],["1419","Torres Novas",1058.0,928.0,889.0,6.0,15754.0,0.2,928.0],["1420","Vila Nova da Barquinha",1312.0,1312.0,1097.0,4.28,17706.0,0.5,1312.0],["1421","Ourém",1283.0,1517.0,1000.0,5.7,14192.0,1.0,1517.0],["1501","Alcácer do Sal",1796.0,1938.0,1475.0,7.26,14085.0,3.6,1938.0],["1502","Alcochete",2765.0,2965.0,2106.0,9.24,18152.0,0.7,2965.0],["1503","Almada",3160.0,3496.0,2644.0,11.76,15442.0,1.8,3496.0],["1504","Barreiro",2508.0,2804.0,1942.0,10.04,15209.0,0.3,2804.0],["1505","Grândola",2426.0,2188.0,1877.0,9.11,13761.0,6.1,2188.0],["1506","Moita",2226.0,2506.0,1713.0,9.1,14287.0,0.2,2506.0],["1507","Montijo",2472.0,2757.0,2040.0,9.12,14269.0,0.4,2757.0],["1508","Palmela",2263.0,2193.0,1921.0,8.3,16311.0,0.7,2193.0],["1509","Santiago do Cacém",1935.0,1294.0,1751.0,8.59,16057.0,1.8,1294.0],["1510","Seixal",2654.0,2844.0,2171.0,9.94,15912.0,0.5,2844.0],["1511","Sesimbra",2765.0,2972.0,2295.0,9.07,17063.0,2.9,2972.0],["1512","Setúbal",2468.0,3089.0,2036.0,9.65,16016.0,1.7,3089.0],["1513","Sines",2340.0,2210.0,2035.0,11.45,15467.0,1.8,2340.0],["1601","Arcos de Valdevez",943.0,1506.0,958.0,4.64,12583.0,1.8,1506.0],["1602","Caminha",1606.0,1672.0,1425.0,5.83,14031.0,5.1,1672.0],["1603","Melgaço",710.0,null,400.0,3.29,12834.0,0.5,710.0],["1604","Monção",1200.0,1629.0,1205.0,6.58,13225.0,0.8,1629.0],["1605","Paredes de Coura",842.0,null,708.0,3.84,13350.0,2.7,842.0],["1606","Ponte da Barca",1173.0,1364.0,952.0,3.64,12546.0,1.4,1364.0],["1607","Ponte de Lima",1282.0,1580.0,1246.0,5.32,13674.0,1.9,1580.0],["1608","Valença",1012.0,1248.0,893.0,4.79,13123.0,1.3,1012.0],["1609","Viana do Castelo",1810.0,2033.0,1591.0,6.99,15548.0,1.1,2033.0],["1610","Vila Nova de Cerveira",1037.0,null,883.0,4.55,13461.0,2.2,1037.0],["1701","Alijó",492.0,null,460.0,null,12200.0,1.1,492.0],["1702","Boticas",631.0,null,542.0,null,12037.0,0.3,631.0],["1703","Chaves",1151.0,1255.0,1000.0,4.84,13701.0,0.5,1255.0],["1704","Mesão Frio",536.0,null,500.0,null,12676.0,2.4,536.0],["1705","Mondim de Basto",852.0,null,662.0,null,11930.0,2.2,852.0],["1706","Montalegre",607.0,null,487.0,null,12060.0,1.6,607.0],["1707","Murça",585.0,null,324.0,null,12745.0,0.3,585.0],["1708","Peso da Régua",1080.0,1398.0,642.0,4.38,13368.0,2.0,1398.0],["1709","Ribeira de Pena",385.0,null,758.0,null,12359.0,1.0,385.0],["1710","Sabrosa",825.0,null,558.0,null,13189.0,0.9,825.0],["1711","Santa Marta de Penaguião",544.0,null,458.0,null,12085.0,0.6,544.0],["1712","Valpaços",650.0,853.0,564.0,3.08,12075.0,0.2,853.0],["1713","Vila Pouca de Aguiar",736.0,null,767.0,3.59,12550.0,0.1,736.0],["1714","Vila Real",1519.0,1845.0,1335.0,4.96,15736.0,0.6,1845.0],["1801","Armamar",471.0,null,208.0,null,12039.0,1.9,471.0],["1802","Carregal do Sal",674.0,826.0,528.0,3.79,14130.0,0.2,674.0],["1803","Castro Daire",669.0,null,506.0,3.4,12845.0,0.9,669.0],["1804","Cinfães",500.0,702.0,336.0,3.72,11819.0,0.4,702.0],["1805","Lamego",914.0,1129.0,730.0,3.77,13401.0,0.8,1129.0],["1806","Mangualde",694.0,1166.0,559.0,4.29,14990.0,0.2,1166.0],["1807","Moimenta da Beira",588.0,null,465.0,3.03,13018.0,0.1,588.0],["1808","Mortágua",736.0,null,675.0,3.46,14333.0,0.5,736.0],["1809","Nelas",807.0,857.0,690.0,3.91,14787.0,0.5,857.0],["1810","Oliveira de Frades",975.0,null,847.0,4.2,14375.0,0.9,975.0],["1811","Penalva do Castelo",400.0,null,422.0,3.23,13920.0,0.3,400.0],["1812","Penedono",318.0,null,null,null,null,0.3,318.0],["1813","Resende",647.0,null,550.0,3.09,11826.0,1.2,647.0],["1814","Santa Comba Dão",720.0,1751.0,763.0,4.01,13960.0,0.4,720.0],["1815","São João da Pesqueira",491.0,null,420.0,null,12174.0,1.1,491.0],["1816","São Pedro do Sul",909.0,null,784.0,5.27,13336.0,1.2,909.0],["1817","Sátão",703.0,null,593.0,2.79,13870.0,0.2,703.0],["1818","Sernancelhe",245.0,null,287.0,null,12701.0,0.8,245.0],["1819","Tabuaço",589.0,null,334.0,null,12537.0,1.0,589.0],["1820","Tarouca",707.0,null,700.0,null,13128.0,0.7,707.0],["1821","Tondela",771.0,1131.0,616.0,5.0,14721.0,0.3,1131.0],["1822","Vila Nova de Paiva",374.0,null,477.0,null,13293.0,0.3,374.0],["1823","Viseu",1553.0,1848.0,1273.0,5.72,16336.0,0.3,1848.0],["1824","Vouzela",680.0,null,516.0,3.44,14131.0,1.0,680.0],["3101","Calheta (R.A.M.)",1637.0,3013.0,1293.0,5.59,12821.0,0.0,3013.0],["3102","Câmara de Lobos",2484.0,2707.0,2237.0,6.78,13268.0,0.0,2707.0],["3103","Funchal",3100.0,3555.0,3061.0,11.51,15774.0,0.0,3555.0],["3104","Machico",1904.0,2836.0,1908.0,5.98,14193.0,0.0,1904.0],["3105","Ponta do Sol",1797.0,null,1429.0,null,12991.0,0.0,1797.0],["3106","Porto Moniz",1412.0,null,1028.0,null,null,0.0,1412.0],["3107","Ribeira Brava",1589.0,null,1467.0,4.36,13287.0,0.0,1589.0],["3108","Santa Cruz",2500.0,2214.0,2269.0,9.02,16647.0,0.0,2214.0],["3109","Santana",1333.0,null,1023.0,null,13169.0,0.0,1333.0],["3110","São Vicente",1289.0,null,1050.0,null,12749.0,0.0,1289.0],["3201","Porto Santo",2409.0,null,1873.0,null,17007.0,0.0,2409.0],["4101","Vila do Porto",1383.0,null,1188.0,null,16278.0,0.0,1383.0],["4201","Lagoa (R.A.A.)",1696.0,1760.0,1419.0,4.62,14263.0,0.0,1760.0],["4202","Nordeste",1098.0,null,866.0,null,12887.0,0.0,1098.0],["4203","Ponta Delgada",1912.0,2397.0,1667.0,6.08,16648.0,0.0,2397.0],["4204","Povoação",1277.0,null,1164.0,null,12640.0,0.0,1277.0],["4205","Ribeira Grande",1425.0,1400.0,849.0,4.41,13903.0,0.0,1400.0],["4206","Vila Franca do Campo",1500.0,null,1154.0,null,12757.0,0.0,1500.0],["4301","Angra do Heroísmo",1251.0,1672.0,1070.0,4.95,15626.0,0.0,1672.0],["4302","Vila da Praia da Vitória",1332.0,1241.0,1046.0,5.45,15765.0,0.0,1241.0],["4401","Santa Cruz da Graciosa",428.0,null,369.0,null,14476.0,0.0,428.0],["4501","Calheta (R.A.A.)",680.0,null,691.0,null,13434.0,0.0,680.0],["4502","Velas",895.0,null,750.0,4.06,13851.0,0.0,895.0],["4601","Lajes do Pico",1079.0,null,994.0,null,14547.0,0.0,1079.0],["4602","Madalena",1025.0,null,1220.0,4.29,14919.0,0.0,1025.0],["4603","São Roque do Pico",1568.0,null,1116.0,null,14512.0,0.0,1568.0],["4701","Horta",1252.0,1400.0,1069.0,4.15,16058.0,0.0,1252.0],["4801","Lajes das Flores",549.0,null,null,null,null,0.0,628.0],["4802","Santa Cruz das Flores",null,null,null,null,null,0.0,null],["4901","Corvo",null,null,null,null,null,0.0,null]],"anchors":["1106","1105","0807","1312","0801","0603","1823","0402","0907"],"bar_anchors":["1106","1105","1312","0801","0603","1823","0402","0907"],"aging":{"years":["2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"pt55":[10.3,10.3,12.2,12.3,11.1,14.5,13.0,13.7,17.3,20.0,21.8,22.8,22.9,27.4,29.3,27.8,27.9,32.0],"es55":[9.5,10.9,11.4,11.5,13.0,12.7,12.1,13.5,15.0,15.8,16.1,16.5,18.0,19.3,19.9,20.1,22.1,22.3],"eu55":[11.0,11.8,12.4,13.1,13.8,14.4,15.1,16.0,16.6,17.2,18.1,18.7,19.1,20.1,20.8,21.4,22.1,23.1],"pt15":[9.3,8.4,6.8,6.1,4.5,3.3,3.1,3.0,3.7,3.6,4.0,3.6,3.6,3.2,4.7,5.0,4.5,5.3],"ptIdx":[111,122,180,202,249,445,413,451,463,557,541,640,638,868,628,553,618,605]},"icchn":{"labels_pt":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","Out.26"],"labels_en":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","Oct.26"],"total":[85.3,86.3,87.9,89.9,92.0,93.9,100.0,112.2,116.5,120.4,125.2,136.2],"mat":[87.7,88.7,89.8,91.0,91.8,92.9,100.0,116.7,117.8,117.4,118.5,127.7],"mo":[81.7,82.9,85.0,88.2,92.1,95.1,100.0,106.3,114.9,124.3,133.8,147.1]}};</script>
+  <script>
+(function () {
+  const DATA = window.__ARTICLE_DATA__;
+  if (!DATA) return;
+
+  // Tuple indices in DATA.muns:
+  // 0: dtmn, 1: nome, 2: v25, 3: n25, 4: v24, 5: r24, 6: irs24, 7: alPct, 8: refRes25
+  const byCode = Object.create(null);
+  const byNameNorm = Object.create(null);
+  const norm = (s) =>
+    String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+  DATA.muns.forEach((m) => {
+    byCode[m[0]] = m;
+    byNameNorm[norm(m[1])] = m[0];
+  });
+
+  const munLabel = (name, lang) => (lang === "en" && name === "Lisboa" ? "Lisbon" : name);
+
+  const fmtInt = (v, lang) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "-";
+    const s = Math.round(v).toString();
+    const sep = lang === "en" ? "," : ".";
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  };
+  const fmtDec = (v, dec, lang) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "-";
+    const s = Number(v).toFixed(dec);
+    return lang === "en" ? s : s.replace(".", ",");
+  };
+  const fmtEurM2 = (v, lang, signed = false) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "-";
+    const sign = signed ? (v > 0 ? "+" : v < 0 ? "-" : "") : v < 0 ? "-" : "";
+    const absStr = fmtInt(Math.abs(v), lang);
+    return lang === "en" ? `${sign}€${absStr}/m²` : `${sign}${absStr} €/m²`;
+  };
+  const fmtEur = (v, lang) => {
+    const s = fmtInt(v, lang);
+    return lang === "en" ? `€${s}` : `${s} €`;
+  };
+
+  function monthlyAnnuity(principal, annualRatePct, years = 30) {
+    const r = annualRatePct / 100 / 12;
+    const n = years * 12;
+    if (r <= 0) return principal / n;
+    const f = Math.pow(1 + r, n);
+    return (principal * (r * f)) / (f - 1);
+  }
+
+  const state = {
+    area: 90,
+    rate: 3.0,
+    incomeMode: "irs",
+    customIncome: 2200,
+    sortCol: "v25",
+    sortDir: -1,
+    tableCodes: DATA.anchors.slice(),
+    customTableCodes: new Set(),
+
+    costBase: 1135.24,
+    vat: 0,
+    barCodes: DATA.bar_anchors.slice(),
+    customBarCodes: new Set(),
+    hoveredBarCode: null,
+
+    showSeries: { pt55: true, eu55: true, es55: false, pt15: true },
+    agingHoverIdx: DATA.aging.years.length - 1,
+
+    icchnMode: "index",
+    showIcchnTotal: false,
+    icchnHoverIdx: DATA.icchn.total.length - 1,
+  };
+
+  function ensureDatalist() {
+    if (document.getElementById("muns-308-list")) return;
+    const dl = document.createElement("datalist");
+    dl.id = "muns-308-list";
+    DATA.muns
+      .slice()
+      .sort((a, b) => a[1].localeCompare(b[1], "pt"))
+      .forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m[1];
+        dl.appendChild(opt);
+      });
+    document.body.appendChild(dl);
+  }
+
+  const I18N = {
+    pt: {
+      tKicker: "Tabela Interativa · Simulador 308 Municípios",
+      tArea: "Área",
+      tRate: "Juro (30a · 80% LTV)",
+      tInc: "Rendimento",
+      tIncIrs: "Mediana IRS",
+      tIncCustom: "Personalizado",
+      tMonthly: "€/mês líq.",
+      tAddPh: "+ Adicionar concelho (308)...",
+      tReset: "Repor",
+      cols: [
+        { k: "nome", l: "Município" },
+        { k: "v25", l: "Venda 2025 (€/m²)" },
+        { k: "n25", l: "Novo 2025 (€/m²)" },
+        { k: "r24", l: "Renda 2024 (€/m²)" },
+        { k: "esfC", l: "Esforço Compra" },
+        { k: "esfR", l: "Esforço Renda" },
+        { k: "ent", l: "Entrada (meses)" },
+        { k: "al", l: "Pressão AL" },
+      ],
+      moShort: "m",
+      tNoteIrs: (a, r) =>
+        `Fontes: INE (vendas 2024/2025, rendas e IRS líquido 2024, Censos 2021), BPstat e RNAL (2026). Simulação ativa: ${a} m², crédito 30 anos (80% LTV) a ${fmtDec(r, 1, "pt")}%, sobre o par auditado Vendas/IRS 2024. Clique nos cabeçalhos para ordenar.`,
+      tNoteCustom: (a, r, inc) =>
+        `Simulação personalizada: ${a} m², crédito 30 anos (80% LTV) a ${fmtDec(r, 1, "pt")}%, sobre vendas de 2025 e rendimento líquido de ${fmtEur(inc, "pt")}/mês. Clique nos cabeçalhos para ordenar.`,
+
+      f1Kicker: "Figura 01 · Simulador da Equação de Obra Nova (306 Municípios)",
+      f1Title: "Valor Residual Implícito do Solo + Licenças + Margem",
+      f1Cost: "Custo técnico s/IVA",
+      f1Vat: "IVA construção",
+      f1Vat0: "0% (s/IVA)",
+      f1Vat6: "6% (Reduzido)",
+      f1Vat23: "23% (Normal)",
+      f1P25: "Base 2025",
+      f1P26: "Out. 2026",
+      f1PCpx: "Complexa",
+      f1AddPh: "+ Comparar concelho...",
+      f1StatEff: "Custo obra efetivo",
+      f1StatNeg: "Concelhos c/ valor residual < 0",
+      f1StatVatSave: "Poupança IVA 23%→6% (T2 90 m²)",
+      f1NegTag: "negativo",
+      f1TightTag: "folga curta",
+      f1HoverHint: "Passe o rato ou toque numa barra para ver o detalhe de cálculo.",
+      f1HoverTpl: (name, sale, eff, res) =>
+        `<strong>${name}</strong>: venda de referência ${fmtEurM2(sale, "pt")} − custo obra ${fmtEurM2(eff, "pt")} = <strong>${fmtEurM2(res, "pt", true)}</strong> para solo, projetos, licenças e margem.`,
+      f1Cap:
+        "Cálculo sobre os 306 municípios com vendas INE 2025 (habitação nova quando disponível, venda total onde omitida por segredo estatístico) menos o custo de obra selecionado acima.",
+
+      f2Kicker: "Figura 02 · Exploração Interativa do Gargalo de Estaleiro",
+      f2Title: "Envelhecimento da Mão de Obra (2008-2025) & Inversão do ICCHN (2015-Out. 2026)",
+      f2LeftTitle: "Trabalhadores na Construção por Escalão (%)",
+      f2RightTitle: "ICCHN INE: Mão de Obra vs. Materiais",
+      f2S_pt55: "PT ≥55",
+      f2S_eu55: "UE-27 ≥55",
+      f2S_es55: "ES ≥55",
+      f2S_pt15: "PT 15-24",
+      f2ModeIdx: "Índice (2021=100)",
+      f2ModePct: "Var. desde 2015 (%)",
+      f2ShowTot: "+ Total",
+      f2IdxWord: "Índice PT",
+      f2Mo: "Mão de Obra",
+      f2Mat: "Materiais",
+      f2Tot: "Total",
+      f2Cap:
+        "Mova o cursor ou toque sobre qualquer ano para inspecionar os valores exatos. Fontes: Eurostat lfsa_egan2 (NACE F, 2008-2025) e INE ICCHN 0011748 (médias anuais 2015-2025 e outubro de 2026).",
+    },
+    en: {
+      tKicker: "Interactive Table · 308 Municipalities Simulator",
+      tArea: "Floor area",
+      tRate: "Rate (30y · 80% LTV)",
+      tInc: "Income",
+      tIncIrs: "Median IRS",
+      tIncCustom: "Custom",
+      tMonthly: "€/mo net",
+      tAddPh: "+ Add municipality (308)...",
+      tReset: "Reset",
+      cols: [
+        { k: "nome", l: "Municipality" },
+        { k: "v25", l: "Sale 2025 (€/m²)" },
+        { k: "n25", l: "New 2025 (€/m²)" },
+        { k: "r24", l: "Rent 2024 (€/m²)" },
+        { k: "esfC", l: "Buy Effort" },
+        { k: "esfR", l: "Rent Effort" },
+        { k: "ent", l: "Down Pmt (mo)" },
+        { k: "al", l: "STR Share" },
+      ],
+      moShort: "mo",
+      tNoteIrs: (a, r) =>
+        `Sources: INE (2024/2025 sales, 2024 rents & net IRS income, 2021 Census), BPstat, and RNAL (2026). Active setup: ${a} m², 30-year mortgage (80% LTV) at ${fmtDec(r, 1, "en")}%, paired 2024 sales/IRS baseline. Click column headers to sort.`,
+      tNoteCustom: (a, r, inc) =>
+        `Custom scenario: ${a} m², 30-year mortgage (80% LTV) at ${fmtDec(r, 1, "en")}%, using 2025 sales and custom net income of ${fmtEur(inc, "en")}/month. Click column headers to sort.`,
+
+      f1Kicker: "Figure 01 · New-Build Economics Simulator (306 Municipalities)",
+      f1Title: "Implied Residual Value for Land, Permits & Margin",
+      f1Cost: "Build cost ex-VAT",
+      f1Vat: "Construction VAT",
+      f1Vat0: "0% (ex-VAT)",
+      f1Vat6: "6% (Reduced)",
+      f1Vat23: "23% (Standard)",
+      f1P25: "2025 Base",
+      f1P26: "Oct 2026",
+      f1PCpx: "Complex",
+      f1AddPh: "+ Compare municipality...",
+      f1StatEff: "Effective build cost",
+      f1StatNeg: "Municipalities w/ residual < 0",
+      f1StatVatSave: "VAT 23%→6% savings (90 m² T2)",
+      f1NegTag: "negative",
+      f1TightTag: "tight margin",
+      f1HoverHint: "Hover or tap any bar to inspect the exact calculation.",
+      f1HoverTpl: (name, sale, eff, res) =>
+        `<strong>${name}</strong>: benchmark sale ${fmtEurM2(sale, "en")} − build cost ${fmtEurM2(eff, "en")} = <strong>${fmtEurM2(res, "en", true)}</strong> left for land, design, permits, and margin.`,
+      f1Cap:
+        "Computed across all 306 municipalities with INE 2025 sales (new builds where published, total sales where suppressed for confidentiality) minus the active build cost above.",
+
+      f2Kicker: "Figure 02 · Interactive Jobsite Bottleneck Explorer",
+      f2Title: "Workforce Aging (2008-2025) & Cost Index Inversion (2015-Oct 2026)",
+      f2LeftTitle: "Construction Workers by Age Group (%)",
+      f2RightTitle: "INE ICCHN: Labor vs. Materials",
+      f2S_pt55: "PT 55+",
+      f2S_eu55: "EU-27 55+",
+      f2S_es55: "ES 55+",
+      f2S_pt15: "PT 15-24",
+      f2ModeIdx: "Index (2021=100)",
+      f2ModePct: "Change vs 2015 (%)",
+      f2ShowTot: "+ Total",
+      f2IdxWord: "PT Aging Index",
+      f2Mo: "Labor",
+      f2Mat: "Materials",
+      f2Tot: "Total",
+      f2Cap:
+        "Hover or tap any year to inspect exact values. Sources: Eurostat lfsa_egan2 (NACE F, 2008-2025) and INE ICCHN 0011748 (annual averages 2015-2025 plus October 2026).",
+    },
+  };
+
+  // ==================== WIDGET 1: INTERACTIVE TABLE ====================
+  function computeRow(m) {
+    const saleForCalc = state.incomeMode === "custom" ? (m[2] ?? m[4]) : (m[4] ?? m[2]);
+    const monthlyInc =
+      state.incomeMode === "custom"
+        ? Math.max(100, state.customIncome)
+        : m[6]
+          ? m[6] / 12
+          : null;
+
+    let esfC = null;
+    let ent = null;
+    if (saleForCalc && monthlyInc) {
+      const price = saleForCalc * state.area;
+      const pmt = monthlyAnnuity(price * 0.8, state.rate, 30);
+      esfC = (pmt / monthlyInc) * 100;
+      ent = (price * 0.23) / monthlyInc;
+    }
+    let esfR = null;
+    if (m[5] && monthlyInc) {
+      esfR = ((m[5] * state.area) / monthlyInc) * 100;
+    }
+    return {
+      code: m[0],
+      nome: m[1],
+      v25: m[2],
+      n25: m[3],
+      r24: m[5],
+      esfC,
+      esfR,
+      ent,
+      al: m[7],
+      isCustom: state.customTableCodes.has(m[0]),
+    };
+  }
+
+  function mountTableWidget(host) {
+    const lang = host.getAttribute("data-wlang") || "pt";
+    const T = I18N[lang];
+    host.innerHTML = `
+      <div class="ix-panel">
+        <div class="ix-head">
+          <span class="fig-kicker">${T.tKicker}</span>
+          <button type="button" class="ix-reset" data-act="reset-table">${T.tReset}</button>
+        </div>
+        <div class="ix-controls">
+          <label class="ix-ctrl">
+            <span>${T.tArea}: <strong data-lbl="area">${state.area} m²</strong></span>
+            <input type="range" min="45" max="150" step="5" value="${state.area}" data-bind="area" />
+          </label>
+          <label class="ix-ctrl">
+            <span>${T.tRate}: <strong data-lbl="rate">${fmtDec(state.rate, 1, lang)}%</strong></span>
+            <input type="range" min="2.0" max="6.0" step="0.1" value="${state.rate.toFixed(1)}" data-bind="rate" />
+          </label>
+          <div class="ix-ctrl ix-ctrl-seg">
+            <span>${T.tInc}</span>
+            <div class="ix-seg">
+              <button type="button" data-inc="irs">${T.tIncIrs}</button>
+              <button type="button" data-inc="custom">${T.tIncCustom}</button>
+            </div>
+          </div>
+          <label class="ix-ctrl ix-ctrl-sm" data-inc-box style="display:none;">
+            <span>${T.tMonthly}</span>
+            <input type="number" min="500" max="20000" step="100" value="${state.customIncome}" data-bind="customIncome" class="ix-num" />
+          </label>
+          <div class="ix-ctrl ix-ctrl-search">
+            <span>&nbsp;</span>
+            <input type="text" list="muns-308-list" placeholder="${T.tAddPh}" class="ix-search" data-add="table" />
+          </div>
+        </div>
+        <div data-t-output></div>
+      </div>
+    `;
+
+    host.querySelectorAll("input[data-bind]").forEach((inp) => {
+      const k = inp.getAttribute("data-bind");
+      inp.addEventListener("input", (e) => {
+        const val = parseFloat(e.target.value);
+        if (!Number.isNaN(val)) {
+          state[k] = val;
+          syncAllTables(inp);
+        }
+      });
+    });
+
+    host.querySelectorAll("button[data-inc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.incomeMode = btn.getAttribute("data-inc");
+        syncAllTables(null);
+      });
+    });
+
+    const addInp = host.querySelector('input[data-add="table"]');
+    if (addInp) {
+      const tryAdd = () => {
+        const code = byNameNorm[norm(addInp.value)];
+        if (code) {
+          if (!state.tableCodes.includes(code)) {
+            state.tableCodes.push(code);
+            state.customTableCodes.add(code);
+          }
+          addInp.value = "";
+          syncAllTables(null);
+        }
+      };
+      addInp.addEventListener("change", tryAdd);
+      addInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          tryAdd();
+        }
+      });
+    }
+
+    host.querySelector('[data-act="reset-table"]').addEventListener("click", () => {
+      state.area = 90;
+      state.rate = 3.0;
+      state.incomeMode = "irs";
+      state.customIncome = 2200;
+      state.sortCol = "v25";
+      state.sortDir = -1;
+      state.tableCodes = DATA.anchors.slice();
+      state.customTableCodes.clear();
+      syncAllTables(null);
+    });
+  }
+
+  function updateTableView(host, activeInput) {
+    const lang = host.getAttribute("data-wlang") || "pt";
+    const T = I18N[lang];
+
+    host.querySelector('[data-lbl="area"]').textContent = `${state.area} m²`;
+    host.querySelector('[data-lbl="rate"]').textContent = `${fmtDec(state.rate, 1, lang)}%`;
+    const areaInp = host.querySelector('input[data-bind="area"]');
+    const rateInp = host.querySelector('input[data-bind="rate"]');
+    const incInp = host.querySelector('input[data-bind="customIncome"]');
+    if (areaInp && areaInp !== activeInput) areaInp.value = state.area;
+    if (rateInp && rateInp !== activeInput) rateInp.value = state.rate.toFixed(1);
+    if (incInp && incInp !== activeInput) incInp.value = state.customIncome;
+
+    host.querySelectorAll("button[data-inc]").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-inc") === state.incomeMode);
+    });
+    const incBox = host.querySelector("[data-inc-box]");
+    if (incBox) incBox.style.display = state.incomeMode === "custom" ? "flex" : "none";
+
+    const rows = state.tableCodes
+      .map((c) => byCode[c])
+      .filter(Boolean)
+      .map(computeRow);
+
+    rows.sort((a, b) => {
+      const k = state.sortCol;
+      const va = a[k];
+      const vb = b[k];
+      if (k === "nome") return munLabel(va, lang).localeCompare(munLabel(vb, lang), lang) * state.sortDir;
+      if (va === null && vb === null) return 0;
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return (va - vb) * state.sortDir;
+    });
+
+    const ths = T.cols
+      .map((c) => {
+        const active = state.sortCol === c.k;
+        const arrow = active ? (state.sortDir === -1 ? " ↓" : " ↑") : "";
+        return `<th class="sortable${active ? " sorted" : ""}" data-sort="${c.k}">${c.l}${arrow}</th>`;
+      })
+      .join("");
+
+    const trs = rows
+      .map((r) => {
+        const cRed = r.esfC !== null && r.esfC >= 40 ? ' class="num-red"' : "";
+        const rRed = r.esfR !== null && r.esfR >= 50 ? ' class="num-red"' : "";
+        const eRed = r.ent !== null && r.ent >= 48 ? ' class="num-red"' : "";
+        const aRed = r.al !== null && r.al >= 15 ? ' class="num-red"' : "";
+        const rmBtn = r.isCustom
+          ? ` <button type="button" class="rm-mun" data-rm="${r.code}" title="×">×</button>`
+          : "";
+        return `<tr${r.isCustom ? ' class="custom-row"' : ""}>
+          <td>${munLabel(r.nome, lang)}${rmBtn}</td>
+          <td>${fmtInt(r.v25, lang)}</td>
+          <td>${fmtInt(r.n25, lang)}</td>
+          <td>${fmtDec(r.r24, 2, lang)}</td>
+          <td${cRed}>${r.esfC !== null ? fmtDec(r.esfC, 1, lang) + "%" : "-"}</td>
+          <td${rRed}>${r.esfR !== null ? fmtDec(r.esfR, 1, lang) + "%" : "-"}</td>
+          <td${eRed}>${r.ent !== null ? fmtDec(r.ent, 1, lang) + " " + T.moShort : "-"}</td>
+          <td${aRed}>${r.al !== null ? fmtDec(r.al, 1, lang) + "%" : "-"}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const noteTxt =
+      state.incomeMode === "custom"
+        ? T.tNoteCustom(state.area, state.rate, state.customIncome)
+        : T.tNoteIrs(state.area, state.rate);
+
+    const out = host.querySelector("[data-t-output]");
+    out.innerHTML = `
+      <div class="table-wrap" style="margin:14px 0 8px;">
+        <table>
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>
+      <p class="table-note" style="margin-bottom:0;">${noteTxt}</p>
+    `;
+
+    out.querySelectorAll("th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const col = th.getAttribute("data-sort");
+        if (state.sortCol === col) state.sortDir *= -1;
+        else {
+          state.sortCol = col;
+          state.sortDir = col === "nome" ? 1 : -1;
+        }
+        syncAllTables(null);
+      });
+    });
+
+    out.querySelectorAll("button[data-rm]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = btn.getAttribute("data-rm");
+        state.customTableCodes.delete(c);
+        state.tableCodes = state.tableCodes.filter((x) => x !== c);
+        syncAllTables(null);
+      });
+    });
+  }
+
+  function syncAllTables(activeInput) {
+    document.querySelectorAll('[data-widget="table1"]').forEach((h) => updateTableView(h, activeInput));
+  }
+
+  // ==================== WIDGET 2: INTERACTIVE FIGURE 01 ====================
+  function mountFig1Widget(host) {
+    const lang = host.getAttribute("data-wlang") || "pt";
+    const T = I18N[lang];
+    host.innerHTML = `
+      <figure class="chart-fig">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${T.f1Kicker}</div>
+            <div class="fig-title" style="margin-bottom:0;">${T.f1Title}</div>
+          </div>
+        </div>
+        <div class="ix-controls" style="margin-top:14px;">
+          <label class="ix-ctrl" style="min-width:215px;">
+            <span>${T.f1Cost}: <strong data-lbl="costBase">${fmtEurM2(state.costBase, lang)}</strong></span>
+            <input type="range" min="900" max="1800" step="5" value="${Math.round(state.costBase)}" data-f1="costBase" />
+            <div class="ix-presets">
+              <button type="button" data-preset="1135.24">${T.f1P25}</button>
+              <button type="button" data-preset="1234.17">${T.f1P26}</button>
+              <button type="button" data-preset="1500">${T.f1PCpx}</button>
+            </div>
+          </label>
+          <div class="ix-ctrl ix-ctrl-seg">
+            <span>${T.f1Vat}</span>
+            <div class="ix-seg">
+              <button type="button" data-vat="0">${T.f1Vat0}</button>
+              <button type="button" data-vat="6">${T.f1Vat6}</button>
+              <button type="button" data-vat="23">${T.f1Vat23}</button>
+            </div>
+          </div>
+          <div class="ix-ctrl ix-ctrl-search">
+            <span>&nbsp;</span>
+            <input type="text" list="muns-308-list" placeholder="${T.f1AddPh}" class="ix-search" data-add="bar" />
+          </div>
+        </div>
+        <div data-f1-output></div>
+        <figcaption>${T.f1Cap}</figcaption>
+      </figure>
+    `;
+
+    const slider = host.querySelector('input[data-f1="costBase"]');
+    slider.addEventListener("input", (e) => {
+      state.costBase = parseFloat(e.target.value);
+      syncAllFig1(slider);
+    });
+    host.querySelectorAll("button[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.costBase = parseFloat(btn.getAttribute("data-preset"));
+        syncAllFig1(null);
+      });
+    });
+    host.querySelectorAll("button[data-vat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.vat = parseInt(btn.getAttribute("data-vat"), 10);
+        syncAllFig1(null);
+      });
+    });
+    const addBar = host.querySelector('input[data-add="bar"]');
+    const tryAdd = () => {
+      const code = byNameNorm[norm(addBar.value)];
+      if (code && byCode[code] && byCode[code][8] !== null) {
+        if (!state.barCodes.includes(code)) {
+          state.barCodes.push(code);
+          state.customBarCodes.add(code);
+        }
+        state.hoveredBarCode = code;
+        addBar.value = "";
+        syncAllFig1(null);
+      }
+    };
+    addBar.addEventListener("change", tryAdd);
+    addBar.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        tryAdd();
+      }
+    });
+  }
+
+  function updateFig1View(host, activeInput) {
+    const lang = host.getAttribute("data-wlang") || "pt";
+    const T = I18N[lang];
+    const effCost = state.costBase * (1 + state.vat / 100);
+
+    host.querySelector('[data-lbl="costBase"]').textContent = fmtEurM2(state.costBase, lang);
+    const slider = host.querySelector('input[data-f1="costBase"]');
+    if (slider && slider !== activeInput) slider.value = Math.round(state.costBase);
+    host.querySelectorAll("button[data-preset]").forEach((btn) => {
+      const pv = parseFloat(btn.getAttribute("data-preset"));
+      btn.classList.toggle("active", Math.abs(state.costBase - pv) < 2);
+    });
+    host.querySelectorAll("button[data-vat]").forEach((btn) => {
+      btn.classList.toggle("active", parseInt(btn.getAttribute("data-vat"), 10) === state.vat);
+    });
+
+    let negCount = 0;
+    let totalValid = 0;
+    DATA.muns.forEach((m) => {
+      if (m[8] !== null) {
+        totalValid += 1;
+        if (m[8] - effCost < 0) negCount += 1;
+      }
+    });
+    const negPct = totalValid ? (negCount / totalValid) * 100 : 0;
+    const vatSave = state.costBase * 90 * 0.17;
+
+    const bars = state.barCodes
+      .map((c) => byCode[c])
+      .filter((m) => m && m[8] !== null)
+      .map((m) => ({
+        code: m[0],
+        name: munLabel(m[1], lang),
+        sale: m[8],
+        res: m[8] - effCost,
+        isCustom: state.customBarCodes.has(m[0]),
+      }))
+      .sort((a, b) => b.res - a.res);
+
+    const maxPos = Math.max(4800, ...bars.map((b) => Math.max(0, b.res)));
+    const minNeg = Math.min(-450, ...bars.map((b) => Math.min(0, b.res)));
+    const rowH = 33;
+    const svgH = 44 + bars.length * rowH;
+
+    const span = maxPos - minNeg;
+    const pxPerEur = 440 / span;
+    const zeroX = 142 + Math.abs(minNeg) * pxPerEur;
+
+    let gridSvg = `<line x1="${zeroX.toFixed(1)}" y1="10" x2="${zeroX.toFixed(1)}" y2="${svgH - 26}" stroke="#0a0a0a" stroke-width="1.5"/>`;
+    gridSvg += `<text x="${zeroX.toFixed(1)}" y="${svgH - 8}" font-size="11" fill="#0a0a0a" text-anchor="middle" font-weight="800">${lang === "en" ? "€0" : "0 €"}</text>`;
+    for (let v = 1000; v <= Math.floor(maxPos / 1000) * 1000; v += 1000) {
+      const gx = zeroX + v * pxPerEur;
+      if (gx < 620) {
+        gridSvg += `<line x1="${gx.toFixed(1)}" y1="10" x2="${gx.toFixed(1)}" y2="${svgH - 26}" stroke="#e4e6ea" stroke-width="1" stroke-dasharray="3,3"/>`;
+        gridSvg += `<text x="${gx.toFixed(1)}" y="${svgH - 8}" font-size="11" fill="#5b6472" text-anchor="middle">${fmtEur(v, lang)}</text>`;
+      }
+    }
+
+    const barsSvg = bars
+      .map((b, idx) => {
+        const y = 18 + idx * rowH;
+        const isNeg = b.res < 0;
+        const w = Math.max(2, Math.abs(b.res) * pxPerEur);
+        const rx = isNeg ? zeroX - w : zeroX;
+        const fill = isNeg
+          ? "#e13b47"
+          : b.isCustom
+            ? "#e13b47"
+            : b.res > 3500
+              ? "#e13b47"
+              : b.res > 2000
+                ? "#0a0a0a"
+                : b.res > 500
+                  ? "#4b5563"
+                  : "#9ca3af";
+        const op = !isNeg && b.res > 3500 && idx > 0 ? ' opacity="0.82"' : "";
+        const lblX = isNeg ? zeroX + 8 : rx + w + 8;
+        const lblFill = isNeg || b.isCustom ? "#e13b47" : "#0a0a0a";
+        const tag = isNeg ? ` (${T.f1NegTag})` : b.res < 350 ? ` (${T.f1TightTag})` : "";
+        const activeRow = state.hoveredBarCode === b.code;
+
+        return `<g class="bar-row" data-code="${b.code}" style="cursor:pointer;">
+          <rect x="0" y="${y - 4}" width="760" height="${rowH - 2}" fill="${activeRow ? "#f7f7f8" : "transparent"}"/>
+          <text x="122" y="${y + 14}" font-size="12.5" fill="${isNeg || b.isCustom ? "#e13b47" : "#0a0a0a"}" text-anchor="end" font-weight="${isNeg || idx === 0 || b.isCustom ? "900" : "700"}">${b.name}</text>
+          <rect x="${rx.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="19" fill="${fill}"${op}/>
+          <text x="${lblX.toFixed(1)}" y="${y + 14}" font-size="12" fill="${lblFill}" font-weight="${isNeg || idx === 0 ? "900" : "700"}">${fmtEurM2(b.res, lang, true)}${tag}</text>
+        </g>`;
+      })
+      .join("");
+
+    const activeBar = bars.find((b) => b.code === state.hoveredBarCode);
+    const readoutHtml = activeBar
+      ? T.f1HoverTpl(activeBar.name, activeBar.sale, effCost, activeBar.res)
+      : T.f1HoverHint;
+
+    const customChips = Array.from(state.customBarCodes)
+      .map((c) => byCode[c])
+      .filter(Boolean)
+      .map((m) => `<span class="ix-chip">${munLabel(m[1], lang)} <button type="button" data-rm-bar="${m[0]}">×</button></span>`)
+      .join("");
+
+    const out = host.querySelector("[data-f1-output]");
+    out.innerHTML = `
+      ${customChips ? `<div class="ix-chips">${customChips}</div>` : ""}
+      <div class="ix-live-stats">
+        <div class="ix-stat">
+          <span>${T.f1StatEff}</span>
+          <strong>${fmtEurM2(effCost, lang)}</strong>
+        </div>
+        <div class="ix-stat red">
+          <span>${T.f1StatNeg}</span>
+          <strong>${negCount} / ${totalValid} (${fmtDec(negPct, 1, lang)}%)</strong>
+        </div>
+        <div class="ix-stat">
+          <span>${T.f1StatVatSave}</span>
+          <strong>${fmtEur(vatSave, lang)}</strong>
+        </div>
+      </div>
+      <div class="ix-readout" data-f1-readout>${readoutHtml}</div>
+      <svg viewBox="0 0 760 ${svgH}" width="100%" role="img" aria-label="${T.f1Title}">
+        ${gridSvg}
+        ${barsSvg}
+      </svg>
+    `;
+
+    out.querySelectorAll("button[data-rm-bar]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const c = btn.getAttribute("data-rm-bar");
+        state.customBarCodes.delete(c);
+        state.barCodes = state.barCodes.filter((x) => x !== c);
+        syncAllFig1(null);
+      });
+    });
+
+    const readoutEl = out.querySelector("[data-f1-readout]");
+    out.querySelectorAll("g.bar-row").forEach((g) => {
+      const setHover = () => {
+        const code = g.getAttribute("data-code");
+        state.hoveredBarCode = code;
+        const b = bars.find((x) => x.code === code);
+        if (b && readoutEl) readoutEl.innerHTML = T.f1HoverTpl(b.name, b.sale, effCost, b.res);
+        out.querySelectorAll("g.bar-row > rect:first-child").forEach((r) => {
+          r.setAttribute("fill", r.parentNode.getAttribute("data-code") === code ? "#f7f7f8" : "transparent");
+        });
+      };
+      g.addEventListener("mouseenter", setHover);
+      g.addEventListener("click", setHover);
+    });
+  }
+
+  function syncAllFig1(activeInput) {
+    document.querySelectorAll('[data-widget="fig1"]').forEach((h) => updateFig1View(h, activeInput));
+  }
+
+  // ==================== WIDGET 3: INTERACTIVE FIGURE 02 ====================
+  function renderFig2Widget(host) {
+    const lang = host.getAttribute("data-wlang") || "pt";
+    const T = I18N[lang];
+    const ag = DATA.aging;
+    const ic = DATA.icchn;
+
+    const nAg = ag.years.length;
+    const axX = (i) => 46 + (i / (nAg - 1)) * 352;
+    const agY = (v) => 242 - (v / 35) * 210;
+    const poly = (arr) => arr.map((v, i) => `${axX(i).toFixed(1)},${agY(v).toFixed(1)}`).join(" ");
+
+    const hi = state.agingHoverIdx;
+    const hx = axX(hi);
+
+    const buildAgReadout = (idx) => {
+      const agIdx = ag.ptIdx ? ag.ptIdx[idx] : (ag.pt15[idx] > 0 ? Math.round((ag.pt55[idx] / ag.pt15[idx]) * 100) : null);
+      const parts = [`<strong>${ag.years[idx]}</strong>`];
+      if (state.showSeries.pt55) parts.push(`<span class="dot-red"></span>${T.f2S_pt55}: <strong>${fmtDec(ag.pt55[idx], 1, lang)}%</strong>`);
+      if (state.showSeries.eu55) parts.push(`<span class="dot-grey"></span>${T.f2S_eu55}: <strong>${fmtDec(ag.eu55[idx], 1, lang)}%</strong>`);
+      if (state.showSeries.es55) parts.push(`<span class="dot-mid"></span>${T.f2S_es55}: <strong>${fmtDec(ag.es55[idx], 1, lang)}%</strong>`);
+      if (state.showSeries.pt15) parts.push(`<span class="dot-ink"></span>${T.f2S_pt15}: <strong>${fmtDec(ag.pt15[idx], 1, lang)}%</strong>`);
+      if (state.showSeries.pt55 && state.showSeries.pt15 && agIdx) parts.push(`(${T.f2IdxWord}: <strong>${agIdx}</strong>)`);
+      return parts.join(" · ");
+    };
+
+    const agHitRects = ag.years
+      .map((_, i) => {
+        const w = 352 / (nAg - 1);
+        const x = axX(i) - w / 2;
+        return `<rect x="${x.toFixed(1)}" y="18" width="${w.toFixed(1)}" height="232" fill="transparent" data-ag-idx="${i}" style="cursor:crosshair;"/>`;
+      })
+      .join("");
+
+    const icLabels = lang === "en" ? ic.labels_en : ic.labels_pt;
+    const nIc = icLabels.length;
+    const toVal = (arr) =>
+      state.icchnMode === "pct2015"
+        ? arr.map((v) => ((v / arr[0]) - 1) * 100)
+        : arr.slice();
+
+    const sMo = toVal(ic.mo);
+    const sMat = toVal(ic.mat);
+    const sTot = toVal(ic.total);
+    const minY = state.icchnMode === "pct2015" ? -5 : 75;
+    const maxY = state.icchnMode === "pct2015" ? 90 : 155;
+    const icX = (i) => 46 + (i / (nIc - 1)) * 352;
+    const icY = (v) => 242 - ((v - minY) / (maxY - minY)) * 210;
+    const icPoly = (arr) => arr.map((v, i) => `${icX(i).toFixed(1)},${icY(v).toFixed(1)}`).join(" ");
+
+    const ci = state.icchnHoverIdx;
+    const cx = icX(ci);
+    const icFmt = (v) =>
+      state.icchnMode === "pct2015"
+        ? `${v >= 0 ? "+" : ""}${fmtDec(v, 1, lang)}%`
+        : fmtDec(v, 1, lang);
+
+    const buildIcReadout = (idx) => {
+      const parts = [
+        `<strong>${icLabels[idx]}</strong>`,
+        `<span class="dot-red"></span>${T.f2Mo}: <strong>${icFmt(sMo[idx])}</strong>`,
+        `<span class="dot-ink"></span>${T.f2Mat}: <strong>${icFmt(sMat[idx])}</strong>`,
+      ];
+      if (state.showIcchnTotal) parts.push(`<span class="dot-grey"></span>${T.f2Tot}: <strong>${icFmt(sTot[idx])}</strong>`);
+      return parts.join(" · ");
+    };
+
+    const icTicks = state.icchnMode === "pct2015" ? [0, 20, 40, 60, 80] : [80, 100, 120, 140];
+    const icGrid = icTicks
+      .map((tv) => {
+        const gy = icY(tv);
+        const isBase = (state.icchnMode === "index" && tv === 100) || (state.icchnMode === "pct2015" && tv === 0);
+        const lbl = state.icchnMode === "pct2015" ? `${tv > 0 ? "+" : ""}${tv}%` : `${tv}`;
+        return `<line x1="42" y1="${gy.toFixed(1)}" x2="408" y2="${gy.toFixed(1)}" stroke="${isBase ? "#9ca3af" : "#e4e6ea"}" stroke-width="1"${isBase ? ' stroke-dasharray="3,3"' : ""}/>
+                <text x="35" y="${(gy + 4).toFixed(1)}" font-size="11.5" fill="${isBase ? "#0a0a0a" : "#5b6472"}" text-anchor="end" font-weight="${isBase ? "800" : "600"}">${lbl}</text>`;
+      })
+      .join("");
+
+    const icHitRects = icLabels
+      .map((_, i) => {
+        const w = 352 / (nIc - 1);
+        const x = icX(i) - w / 2;
+        return `<rect x="${x.toFixed(1)}" y="18" width="${w.toFixed(1)}" height="232" fill="transparent" data-ic-idx="${i}" style="cursor:crosshair;"/>`;
+      })
+      .join("");
+
+    host.innerHTML = `
+      <figure class="chart-fig red">
+        <div class="fig-kicker">${T.f2Kicker}</div>
+        <div class="fig-title">${T.f2Title}</div>
+
+        <div class="fig-grid-2">
+          <div>
+            <div class="mini-lbl">${T.f2LeftTitle}</div>
+            <div class="ix-toggles">
+              <button type="button" class="ix-tog${state.showSeries.pt55 ? " active red" : ""}" data-ag-ser="pt55">${T.f2S_pt55}</button>
+              <button type="button" class="ix-tog${state.showSeries.eu55 ? " active" : ""}" data-ag-ser="eu55">${T.f2S_eu55}</button>
+              <button type="button" class="ix-tog${state.showSeries.es55 ? " active" : ""}" data-ag-ser="es55">${T.f2S_es55}</button>
+              <button type="button" class="ix-tog${state.showSeries.pt15 ? " active" : ""}" data-ag-ser="pt15">${T.f2S_pt15}</button>
+            </div>
+            <div class="ix-readout-sm" data-ag-readout>${buildAgReadout(hi)}</div>
+            <svg viewBox="0 0 424 275" width="100%">
+              <line x1="42" y1="242" x2="408" y2="242" stroke="#0a0a0a" stroke-width="1.5"/>
+              <line x1="42" y1="${agY(10).toFixed(1)}" x2="408" y2="${agY(10).toFixed(1)}" stroke="#e4e6ea" stroke-width="1"/>
+              <line x1="42" y1="${agY(20).toFixed(1)}" x2="408" y2="${agY(20).toFixed(1)}" stroke="#e4e6ea" stroke-width="1"/>
+              <line x1="42" y1="${agY(30).toFixed(1)}" x2="408" y2="${agY(30).toFixed(1)}" stroke="#e4e6ea" stroke-width="1"/>
+              <text x="35" y="246" font-size="11.5" fill="#5b6472" text-anchor="end">0%</text>
+              <text x="35" y="${(agY(10) + 4).toFixed(1)}" font-size="11.5" fill="#5b6472" text-anchor="end">10%</text>
+              <text x="35" y="${(agY(20) + 4).toFixed(1)}" font-size="11.5" fill="#5b6472" text-anchor="end">20%</text>
+              <text x="35" y="${(agY(30) + 4).toFixed(1)}" font-size="11.5" fill="#5b6472" text-anchor="end">30%</text>
+
+              <text x="${axX(0).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2008</text>
+              <text x="${axX(5).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2013</text>
+              <text x="${axX(11).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2019</text>
+              <text x="${axX(17).toFixed(1)}" y="264" font-size="11.5" fill="#0a0a0a" text-anchor="middle" font-weight="900">2025</text>
+
+              <line data-ag-xhair x1="${hx.toFixed(1)}" y1="22" x2="${hx.toFixed(1)}" y2="242" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+              ${state.showSeries.eu55 ? `<polyline fill="none" stroke="#6b7280" stroke-width="2.4" stroke-dasharray="6,4" points="${poly(ag.eu55)}"/>` : ""}
+              ${state.showSeries.es55 ? `<polyline fill="none" stroke="#9ca3af" stroke-width="2.4" stroke-dasharray="2,3" points="${poly(ag.es55)}"/>` : ""}
+              ${state.showSeries.pt15 ? `<polyline fill="none" stroke="#0a0a0a" stroke-width="2.2" points="${poly(ag.pt15)}"/>` : ""}
+              ${state.showSeries.pt55 ? `<polyline fill="none" stroke="#e13b47" stroke-width="3.6" points="${poly(ag.pt55)}"/>` : ""}
+
+              ${state.showSeries.eu55 ? `<circle data-ag-dot="eu55" cx="${hx.toFixed(1)}" cy="${agY(ag.eu55[hi]).toFixed(1)}" r="4.5" fill="#6b7280" stroke="#fff" stroke-width="1.5"/>` : ""}
+              ${state.showSeries.es55 ? `<circle data-ag-dot="es55" cx="${hx.toFixed(1)}" cy="${agY(ag.es55[hi]).toFixed(1)}" r="4.5" fill="#9ca3af" stroke="#fff" stroke-width="1.5"/>` : ""}
+              ${state.showSeries.pt15 ? `<circle data-ag-dot="pt15" cx="${hx.toFixed(1)}" cy="${agY(ag.pt15[hi]).toFixed(1)}" r="4.5" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>` : ""}
+              ${state.showSeries.pt55 ? `<circle data-ag-dot="pt55" cx="${hx.toFixed(1)}" cy="${agY(ag.pt55[hi]).toFixed(1)}" r="5.8" fill="#e13b47" stroke="#fff" stroke-width="1.8"/>` : ""}
+
+              ${agHitRects}
+            </svg>
+          </div>
+
+          <div>
+            <div class="mini-lbl">${T.f2RightTitle}</div>
+            <div class="ix-toggles">
+              <button type="button" class="ix-tog${state.icchnMode === "index" ? " active" : ""}" data-ic-mode="index">${T.f2ModeIdx}</button>
+              <button type="button" class="ix-tog${state.icchnMode === "pct2015" ? " active" : ""}" data-ic-mode="pct2015">${T.f2ModePct}</button>
+              <button type="button" class="ix-tog${state.showIcchnTotal ? " active" : ""}" data-ic-tot="1">${T.f2ShowTot}</button>
+            </div>
+            <div class="ix-readout-sm" data-ic-readout>${buildIcReadout(ci)}</div>
+            <svg viewBox="0 0 424 275" width="100%">
+              <line x1="42" y1="242" x2="408" y2="242" stroke="#0a0a0a" stroke-width="1.5"/>
+              ${icGrid}
+
+              <text x="${icX(0).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2015</text>
+              <text x="${icX(4).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2019</text>
+              <text x="${icX(7).toFixed(1)}" y="264" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="700">2022</text>
+              <text x="${icX(nIc - 1).toFixed(1)}" y="264" font-size="11.5" fill="#0a0a0a" text-anchor="middle" font-weight="900">${icLabels[nIc - 1]}</text>
+
+              <line data-ic-xhair x1="${cx.toFixed(1)}" y1="22" x2="${cx.toFixed(1)}" y2="242" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+              ${state.showIcchnTotal ? `<polyline fill="none" stroke="#6b7280" stroke-width="2.2" stroke-dasharray="5,4" points="${icPoly(sTot)}"/>` : ""}
+              <polyline fill="none" stroke="#0a0a0a" stroke-width="2.8" points="${icPoly(sMat)}"/>
+              <polyline fill="none" stroke="#e13b47" stroke-width="3.6" points="${icPoly(sMo)}"/>
+
+              ${state.showIcchnTotal ? `<circle data-ic-dot="tot" cx="${cx.toFixed(1)}" cy="${icY(sTot[ci]).toFixed(1)}" r="4.5" fill="#6b7280" stroke="#fff" stroke-width="1.5"/>` : ""}
+              <circle data-ic-dot="mat" cx="${cx.toFixed(1)}" cy="${icY(sMat[ci]).toFixed(1)}" r="4.8" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>
+              <circle data-ic-dot="mo" cx="${cx.toFixed(1)}" cy="${icY(sMo[ci]).toFixed(1)}" r="5.8" fill="#e13b47" stroke="#fff" stroke-width="1.8"/>
+
+              ${icHitRects}
+            </svg>
+          </div>
+        </div>
+        <figcaption>${T.f2Cap}</figcaption>
+      </figure>
+    `;
+
+    // Toggle buttons trigger full redraw of Fig2
+    host.querySelectorAll("button[data-ag-ser]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const s = btn.getAttribute("data-ag-ser");
+        const activeCnt = Object.values(state.showSeries).filter(Boolean).length;
+        if (state.showSeries[s] && activeCnt <= 1) return;
+        state.showSeries[s] = !state.showSeries[s];
+        syncAllFig2();
+      });
+    });
+    host.querySelectorAll("button[data-ic-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.icchnMode = btn.getAttribute("data-ic-mode");
+        syncAllFig2();
+      });
+    });
+    const totBtn = host.querySelector("button[data-ic-tot]");
+    if (totBtn) {
+      totBtn.addEventListener("click", () => {
+        state.showIcchnTotal = !state.showIcchnTotal;
+        syncAllFig2();
+      });
+    }
+
+    // Smooth lightweight hover scrubbing (moves crosshair + dots + readout without rebuilding DOM!)
+    const agReadout = host.querySelector("[data-ag-readout]");
+    const agXhair = host.querySelector("[data-ag-xhair]");
+    host.querySelectorAll("rect[data-ag-idx]").forEach((r) => {
+      const moveAg = () => {
+        const idx = parseInt(r.getAttribute("data-ag-idx"), 10);
+        state.agingHoverIdx = idx;
+        const x = axX(idx).toFixed(1);
+        agXhair.setAttribute("x1", x);
+        agXhair.setAttribute("x2", x);
+        ["pt55", "eu55", "es55", "pt15"].forEach((k) => {
+          const dot = host.querySelector(`[data-ag-dot="${k}"]`);
+          if (dot) {
+            dot.setAttribute("cx", x);
+            dot.setAttribute("cy", agY(ag[k][idx]).toFixed(1));
+          }
+        });
+        agReadout.innerHTML = buildAgReadout(idx);
+      };
+      r.addEventListener("mouseenter", moveAg);
+      r.addEventListener("click", moveAg);
+    });
+
+    const icReadout = host.querySelector("[data-ic-readout]");
+    const icXhair = host.querySelector("[data-ic-xhair]");
+    host.querySelectorAll("rect[data-ic-idx]").forEach((r) => {
+      const moveIc = () => {
+        const idx = parseInt(r.getAttribute("data-ic-idx"), 10);
+        state.icchnHoverIdx = idx;
+        const x = icX(idx).toFixed(1);
+        icXhair.setAttribute("x1", x);
+        icXhair.setAttribute("x2", x);
+        const dMo = host.querySelector('[data-ic-dot="mo"]');
+        const dMat = host.querySelector('[data-ic-dot="mat"]');
+        const dTot = host.querySelector('[data-ic-dot="tot"]');
+        if (dMo) { dMo.setAttribute("cx", x); dMo.setAttribute("cy", icY(sMo[idx]).toFixed(1)); }
+        if (dMat) { dMat.setAttribute("cx", x); dMat.setAttribute("cy", icY(sMat[idx]).toFixed(1)); }
+        if (dTot) { dTot.setAttribute("cx", x); dTot.setAttribute("cy", icY(sTot[idx]).toFixed(1)); }
+        icReadout.innerHTML = buildIcReadout(idx);
+      };
+      r.addEventListener("mouseenter", moveIc);
+      r.addEventListener("click", moveIc);
+    });
+  }
+
+  function syncAllFig2() {
+    document.querySelectorAll('[data-widget="fig2"]').forEach(renderFig2Widget);
+  }
+
+  function init() {
+    ensureDatalist();
+    document.querySelectorAll('[data-widget="table1"]').forEach(mountTableWidget);
+    syncAllTables(null);
+    document.querySelectorAll('[data-widget="fig1"]').forEach(mountFig1Widget);
+    syncAllFig1(null);
+    syncAllFig2();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+  </script>
+
+</body>
+</html>

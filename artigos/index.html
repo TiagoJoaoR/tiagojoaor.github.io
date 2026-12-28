@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Artigos &amp; Notas Técnicas | Tiago Rodrigues</title>
+  <meta name="description" content="Artigos técnicos e ensaios baseados em dados reais de obra, engenharia de custos, habitação, visão computacional e IA aplicada ao setor AEC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Artigos &amp; Notas Técnicas | Tiago Rodrigues" />
+  <meta property="og:description" content="Ensaios técnicos de Engenharia Civil, Dados e IA aplicada à Construção (AEC), ligados diretamente às demos interativas e repositórios abertos." />
+  <meta property="og:url" content="https://tiagojoaor.github.io/artigos/" />
+  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-01-habitacao.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --ink: #0a0a0a;
+      --ink2: #1f2937;
+      --muted: #5b6472;
+      --line: #e4e6ea;
+      --crimson: #e13b47;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-stripe { display: flex; height: 4px; width: 100%; }
+    .top-stripe-dark { flex: 0 0 78%; background: var(--ink); }
+    .top-stripe-red { flex: 1; background: var(--crimson); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 24px;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-bar { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    .brand-sep { width: 1px; height: 18px; background: var(--line); }
+    .brand-portal { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--ink2); text-decoration: none;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 8px; border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+    .lang-btn {
+      background: transparent; color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 5px 10px; margin-left: 8px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: 0.15s;
+    }
+    .lang-btn:hover { background: var(--crimson); color: #fff; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
+
+    header.page-hero {
+      padding: 12px 0 32px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 40px;
+    }
+    .eyebrow {
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--crimson); }
+    .page-hero h1 {
+      margin: 0 0 14px; font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 900;
+      line-height: 0.99; letter-spacing: -0.04em; text-transform: uppercase;
+    }
+    .page-hero h1 .accent { color: var(--crimson); }
+    .page-lead { max-width: 780px; margin: 0; font-size: 0.98rem; color: var(--ink2); line-height: 1.62; }
+
+    .article-list { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 56px; }
+    .featured-article {
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: stretch;
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--crimson);
+      padding: 28px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .featured-article:hover { border-color: var(--ink); transform: translateY(-2px); }
+    @media (max-width: 820px) { .featured-article { grid-template-columns: 1fr; } }
+    .art-meta-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .art-num { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase; color: var(--crimson); }
+    .art-date { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .featured-article h2 {
+      margin: 0 0 12px; font-size: clamp(1.3rem, 2.3vw, 1.75rem); font-weight: 900;
+      letter-spacing: -0.025em; line-height: 1.15;
+    }
+    .featured-article h2 a { color: var(--ink); text-decoration: none; }
+    .featured-article h2 a:hover { color: var(--crimson); }
+    .art-excerpt { margin: 0 0 18px; font-size: 0.92rem; color: var(--ink2); line-height: 1.62; }
+    .art-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .pill {
+      font-size: 0.69rem; font-weight: 700; padding: 3px 8px;
+      background: var(--bg); border: 1px solid var(--line); color: var(--muted);
+    }
+    .art-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-ink {
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      padding: 10px 18px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-ink:hover { background: var(--crimson); border-color: var(--crimson); }
+    .btn-link-dark {
+      color: var(--ink); text-decoration: none; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.09em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+      transition: 0.15s;
+    }
+    .btn-link-dark:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    .art-kpis {
+      background: var(--bg); border: 1px solid var(--line); padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .kpi-head {
+      font-size: 0.69rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px;
+    }
+    .kpi-item { border-left: 3px solid var(--ink); padding-left: 12px; }
+    .kpi-item.red { border-left-color: var(--crimson); }
+    .kpi-val { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    .kpi-item.red .kpi-val { color: var(--crimson); }
+    .kpi-lbl { font-size: 0.77rem; color: var(--ink2); margin-top: 2px; line-height: 1.35; }
+
+    footer {
+      border-top: 2px solid var(--ink); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="top-stripe"><div class="top-stripe-dark"></div><div class="top-stripe-red"></div></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-bar">
+        <span class="brand-name">Tiago Rodrigues</span>
+        <span class="brand-sep"></span>
+        <span class="brand-portal">Civil · Data &amp; AI for AEC</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#ecossistema" data-pt="Ecossistema" data-en="Ecosystem">Ecossistema</a>
+        <a href="../index.html#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+        <a href="./index.html" class="active" data-pt="Artigos" data-en="Articles">Artigos</a>
+        <a href="../index.html#metodologia" data-pt="Transparência" data-en="Transparency">Transparência</a>
+        <a href="../index.html#percurso" data-pt="Percurso" data-en="Experience">Percurso</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="page-hero">
+      <div class="eyebrow" data-pt="Arquivo Editorial · Engenharia, Dados &amp; Estaleiro" data-en="Editorial Archive · Engineering, Data &amp; Jobsite">
+        Arquivo Editorial · Engenharia, Dados &amp; Estaleiro
+      </div>
+      <h1 data-pt="Artigos &amp; <span class='accent'>Notas Técnicas</span>." data-en="Articles &amp; <span class='accent'>Field Notes</span>.">
+        Artigos &amp; <span class="accent">Notas Técnicas</span>.
+      </h1>
+      <p class="page-lead"
+         data-pt="Ensaios técnicos preparados em paralelo com as minhas partilhas no LinkedIn. Cada texto parte de dados verificados, regras de engenharia civil e liga diretamente às ferramentas interativas do ecossistema."
+         data-en="Technical essays written alongside my LinkedIn posts. Each piece is grounded in audited datasets, civil engineering rules, and links directly to the live interactive tools in this ecosystem.">
+        Ensaios técnicos preparados em paralelo com as minhas partilhas no LinkedIn. Cada texto parte de dados verificados, regras de engenharia civil e liga diretamente às ferramentas interativas do ecossistema.
+      </p>
+    </header>
+
+    <section class="article-list">
+      <article class="featured-article">
+        <div>
+          <div class="art-meta-top">
+            <span class="art-num" data-pt="Artigo #01 · Habitação, Território &amp; Custos AEC" data-en="Article #01 · Housing, Territory &amp; AEC Costs">Artigo #01 · Habitação, Território &amp; Custos AEC</span>
+            <span class="art-date" data-pt="28 de Dezembro de 2026 · 8 min de leitura" data-en="December 28, 2026 · 8 min read">28 de Dezembro de 2026 · 8 min de leitura</span>
+          </div>
+          <h2>
+            <a href="./dois-portugais-habitacao-custos-construcao.html" data-pt="Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra" data-en="The Two Portugals of Housing: 5 official sources, 308 municipalities, and real construction costs">
+              Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra
+            </a>
+          </h2>
+          <p class="art-excerpt" data-pt="Cruzamento de INE, Eurostat, Banco de Portugal (BPstat), RNAL e um modelo paramétrico de obra nova (+151 mil observações, zero imputação silenciosa). No litoral o rendimento mediano já não cobre a renda; em quase metade dos concelhos construir novo custa mais do que o preço de venda." data-en="Cross-referencing INE, Eurostat, Banco de Portugal (BPstat), RNAL, and a parametric new-build cost model (151k+ observations, zero silent imputation). Along the coast, median household income no longer covers rent; across nearly half of municipalities, new construction costs more than market sale prices.">
+            Cruzamento de INE, Eurostat, Banco de Portugal (BPstat), RNAL e um modelo paramétrico de obra nova (+151 mil observações, zero imputação silenciosa). No litoral o rendimento mediano já não cobre a renda; em quase metade dos concelhos construir novo custa mais do que o preço de venda.
+          </p>
+          <div class="art-pills">
+            <span class="pill" data-pt="HabiStats PT" data-en="HabiStats PT">HabiStats PT</span>
+            <span class="pill" data-pt="308 Municípios" data-en="308 Municipalities">308 Municípios</span>
+            <span class="pill" data-pt="INE · Eurostat · BPstat · RNAL" data-en="INE · Eurostat · BPstat · RNAL">INE · Eurostat · BPstat · RNAL</span>
+          </div>
+          <div class="art-actions">
+            <a href="./dois-portugais-habitacao-custos-construcao.html" class="btn-ink" data-pt="Ler Artigo Completo →" data-en="Read Full Article →">Ler Artigo Completo →</a>
+            <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Abrir HabiStats PT ↗" data-en="Launch HabiStats PT ↗">Abrir HabiStats PT ↗</a>
+          </div>
+        </div>
+        <aside class="art-kpis">
+          <div class="kpi-head" data-pt="Destaques Auditados" data-en="Audited Highlights">Destaques Auditados</div>
+          <div class="kpi-item red"><div class="kpi-val" data-pt="46,7%" data-en="46.7%">46,7%</div><div class="kpi-lbl" data-pt="143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)" data-en="143 of 306 municipalities with negative residual land value vs. new-build cost ex-VAT (2025)">143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)</div></div>
+          <div class="kpi-item"><div class="kpi-val" data-pt="104,3%" data-en="104.3%">104,3%</div><div class="kpi-lbl" data-pt="Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS" data-en="Rent effort for a 90 m² 2-bed flat in Lisbon vs. median net household IRS income">Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS</div></div>
+          <div class="kpi-item red"><div class="kpi-val" data-pt="32,0%" data-en="32.0%">32,0%</div><div class="kpi-lbl" data-pt="Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)" data-en="Construction workers in Portugal aged 55+ (aging index 605 vs. 286 in EU-27)">Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)</div></div>
+        </aside>
+      </article>
+    </section>
+
+    <footer>
+      <div>© 2026 Tiago Rodrigues · Viseu, Portugal · Civil Engineer | Data &amp; AI Engineer for AEC</div>
+      <div class="footer-links">
+        <a href="../index.html" class="btn-link-dark" data-pt="← Voltar ao Portfólio" data-en="← Back to Portfolio">← Voltar ao Portfólio</a>
+        <a href="https://www.linkedin.com/in/tiagojoaoar/" target="_blank" rel="noopener" class="btn-link-dark">LinkedIn ↗</a>
+        <a href="https://github.com/TiagoJoaoR" target="_blank" rel="noopener" class="btn-link-dark">GitHub ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let currentLang = 'pt';
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      document.getElementById('langToggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-PT' : 'en';
+      document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+      try { localStorage.setItem('site_lang', currentLang); } catch (e) {}
+    }
+    function toggleLang() { applyLang(currentLang === 'pt' ? 'en' : 'pt'); }
+    (function initLang() {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+      if (qLang === 'en' || qLang === 'pt') applyLang(qLang);
+      else if (saved === 'en') applyLang('en');
+    })();
+  </script>
+</body>
+</html>

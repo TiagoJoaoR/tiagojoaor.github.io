@@ -5,12 +5,18 @@ Site estático pessoal e portfólio técnico de projetos em **Engenharia Civil, 
 ## Stack
 - HTML5 + CSS3 (Editorial Suíço: `#ffffff` / `#0a0a0a` / `#e13b47`) + JavaScript vanilla (alternância PT / EN).
 
-## Como executar / Aceder
+## Como executar / Editar Artigos
 - **Online (GitHub Pages):** https://tiagojoaor.github.io
-- **Localmente:** abrir o ficheiro `index.html` diretamente no navegador.
+- **Localmente:** abrir `index.html` diretamente no navegador (suporta `?lang=en` / `?lang=pt` com persistência em `localStorage`).
+- **Editar ou criar artigos diretamente em Markdown:**
+  1. Editar `src/artigos/<pasta>/pt.md`, `en.md` e `meta.json` (e `charts.json` se incluir gráficos SVG).
+  2. Executar `python scripts/build_artigos.py` (ou fazer duplo clique em `scripts/atualizar_artigos.bat`).
+  3. O script regenera automaticamente `artigos/<slug>.html` (com tradução integral PT/EN), `artigos/index.html` e a secção `#artigos` em `index.html`.
 
 ## Estado atual e próximos passos
-- [x] Estrutura base PT/EN uniformizada com os 6 projetos principais, demos web interativas e percurso profissional (incluindo Stellantis).
+- [x] Narrativa de *storytelling* em ciclo de vida AEC (5 fases + produto), distinção explícita entre sistemas completos e demos públicas (NDA/PI/RGPD) e secção de transparência (autoria humana vs. agentes de IA + limitações).
 - [x] Publicado no GitHub Pages (`https://tiagojoaor.github.io`) com ligação direta às 5 aplicações web interativas (`habistats-pt`, `PREVIA`, `obralapse-cv`, `reality-capture-360`, `aec-cost-engine`) + `appshelfie.com`.
-- [x] CV Editorial 2026 em `cv/` (ignorado no repositório público) — versão dedicada Grupo Casais (`CV_Tiago_Rodrigues_Casais_2026.html`/`.pdf`/`.docx`) com links vivos.
-- [ ] Concluir versões especializadas de CV para Construção e Dados.
+- [x] Secção editorial **Artigos & Notas Técnicas** gerada a partir de Markdown (`src/artigos/` + `scripts/build_artigos.py`): tradução integral PT/EN, tabela e gráficos interativos (308 municípios), suporte a `?lang=en`, meta tags OpenGraph (`assets/og-artigo-01-habitacao.png`) e infografia LinkedIn (`assets/linkedin-artigo-01-dois-portugais.png`).
+- [x] Suite completa de CVs Editoriais 2026 em `cv/` (ignorada no repositório público): **Grupo Casais**, **Construção** e **Dados & IA** (`.html`, `.pdf` 2 págs. e `.docx`).
+- [ ] Ativar métricas de tráfego sem cookies (ex.: GoatCounter ou Umami em `ANALYTICS_SNIPPET` + Google Search Console).
+- [ ] Preparar o próximo artigo de alcance internacional (ex.: *Engenharia Reversa / Reality Capture 360° & MCP*).

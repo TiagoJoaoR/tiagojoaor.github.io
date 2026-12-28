@@ -184,6 +184,40 @@
     .card-link.primary { color: var(--crimson); border-bottom-color: var(--crimson); }
     .card-link.primary:hover { color: var(--ink); border-color: var(--ink); }
 
+    /* SECÇÃO ARTIGOS & NOTAS TÉCNICAS */
+    .article-feature {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: stretch;
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--crimson);
+      padding: 26px; margin-bottom: 52px; transition: border-color 0.15s, transform 0.15s;
+    }
+    .article-feature:hover { border-color: var(--ink); transform: translateY(-2px); }
+    @media (max-width: 820px) { .article-feature { grid-template-columns: 1fr; } }
+    .art-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .art-kicker {
+      font-size: 0.69rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson);
+    }
+    .art-meta-txt {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .article-feature h3 {
+      margin: 0 0 10px; font-size: 1.24rem; font-weight: 900; letter-spacing: -0.025em; line-height: 1.22;
+    }
+    .article-feature h3 a { color: var(--ink); text-decoration: none; }
+    .article-feature h3 a:hover { color: var(--crimson); }
+    .article-feature p { margin: 0 0 16px; font-size: 0.87rem; color: var(--ink2); line-height: 1.6; }
+    .art-kpis {
+      background: var(--bg); border: 1px solid var(--line); padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .art-kpi { border-left: 3px solid var(--ink); padding-left: 11px; }
+    .art-kpi.red { border-left-color: var(--crimson); }
+    .art-kpi-val { font-size: 1.18rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+    .art-kpi.red .art-kpi-val { color: var(--crimson); }
+    .art-kpi-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
     /* SECÇÃO TRANSPARÊNCIA & METODOLOGIA */
     .method-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -231,6 +265,7 @@
       <div class="nav-links">
         <a href="#ecossistema" data-pt="Ecossistema" data-en="Ecosystem">Ecossistema</a>
         <a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+        <a href="#artigos" data-pt="Artigos" data-en="Articles">Artigos</a>
         <a href="#metodologia" data-pt="Transparência" data-en="Transparency">Transparência</a>
         <a href="#percurso" data-pt="Percurso" data-en="Experience">Percurso</a>
         <a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
@@ -523,6 +558,52 @@
       </div>
     </section>
 
+    <!-- ARTIGOS & NOTAS TÉCNICAS -->
+    <section id="artigos">
+      <div class="sec-head">
+        <h2 class="sec-title" data-pt="Artigos &amp; Notas Técnicas" data-en="Articles &amp; Field Notes">
+          Artigos &amp; Notas Técnicas
+        </h2>
+        <span class="sec-sub" data-pt="Ensaios aprofundados preparados para o LinkedIn · Dados verificados + demos vivas" data-en="In-depth essays paired with LinkedIn writing · Audited data + live tools">
+          Ensaios aprofundados preparados para o LinkedIn · Dados verificados + demos vivas
+        </span>
+      </div>
+
+      <!-- ARTICLES_START -->
+      <article class="article-feature">
+        <div>
+          <div class="art-top">
+            <span class="art-kicker" data-pt="Artigo #01 · Habitação, Território &amp; Custos AEC" data-en="Article #01 · Housing, Territory &amp; AEC Costs">Artigo #01 · Habitação, Território &amp; Custos AEC</span>
+            <span class="art-meta-txt" data-pt="Dez 2026 · 8 min · PT / EN" data-en="Dec 2026 · 8 min · PT / EN">Dez 2026 · 8 min · PT / EN</span>
+          </div>
+          <h3>
+            <a href="./artigos/dois-portugais-habitacao-custos-construcao.html" data-pt="Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra" data-en="The Two Portugals of Housing: 5 official sources, 308 municipalities, and real construction costs">
+              Os Dois Portugais da Habitação: 5 fontes oficiais, 308 municípios e custos reais de obra
+            </a>
+          </h3>
+          <p data-pt="Cruzamento de INE, Eurostat, Banco de Portugal (BPstat), RNAL e um modelo paramétrico de obra nova (+151 mil observações, zero imputação silenciosa). No litoral o rendimento mediano já não cobre a renda; em quase metade dos concelhos construir novo custa mais do que o preço de venda." data-en="Cross-referencing INE, Eurostat, Banco de Portugal (BPstat), RNAL, and a parametric new-build cost model (151k+ observations, zero silent imputation). Along the coast, median household income no longer covers rent; across nearly half of municipalities, new construction costs more than market sale prices.">
+            Cruzamento de INE, Eurostat, Banco de Portugal (BPstat), RNAL e um modelo paramétrico de obra nova (+151 mil observações, zero imputação silenciosa). No litoral o rendimento mediano já não cobre a renda; em quase metade dos concelhos construir novo custa mais do que o preço de venda.
+          </p>
+          <div class="card-meta">
+            <span class="pill" data-pt="HabiStats PT" data-en="HabiStats PT">HabiStats PT</span>
+            <span class="pill" data-pt="308 Municípios" data-en="308 Municipalities">308 Municípios</span>
+            <span class="pill" data-pt="INE · Eurostat · BPstat · RNAL" data-en="INE · Eurostat · BPstat · RNAL">INE · Eurostat · BPstat · RNAL</span>
+          </div>
+          <div class="card-links-row">
+            <a href="./artigos/dois-portugais-habitacao-custos-construcao.html" class="card-link primary" data-pt="Ler Artigo Completo →" data-en="Read Full Article →">Ler Artigo Completo →</a>
+            <a href="./artigos/index.html" class="card-link" data-pt="Ver Arquivo de Artigos →" data-en="Browse All Articles →">Ver Arquivo de Artigos →</a>
+            <a href="https://tiagojoaor.github.io/habistats-pt/" target="_blank" rel="noopener" class="card-link" data-pt="Abrir HabiStats PT ↗" data-en="Launch HabiStats PT ↗">Abrir HabiStats PT ↗</a>
+          </div>
+        </div>
+        <aside class="art-kpis">
+          <div class="art-kpi red"><div class="art-kpi-val" data-pt="46,7%" data-en="46.7%">46,7%</div><div class="art-kpi-lbl" data-pt="143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)" data-en="143 of 306 municipalities with negative residual land value vs. new-build cost ex-VAT (2025)">143 em 306 concelhos com valor residual de solo negativo face à obra nova s/IVA (2025)</div></div>
+          <div class="art-kpi"><div class="art-kpi-val" data-pt="104,3%" data-en="104.3%">104,3%</div><div class="art-kpi-lbl" data-pt="Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS" data-en="Rent effort for a 90 m² 2-bed flat in Lisbon vs. median net household IRS income">Esforço de renda T2 (90 m²) em Lisboa sobre o rendimento líquido mediano IRS</div></div>
+          <div class="art-kpi red"><div class="art-kpi-val" data-pt="32,0%" data-en="32.0%">32,0%</div><div class="art-kpi-lbl" data-pt="Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)" data-en="Construction workers in Portugal aged 55+ (aging index 605 vs. 286 in EU-27)">Trabalhadores da construção em Portugal com ≥55 anos (índice 605 vs. 286 na UE-27)</div></div>
+        </aside>
+      </article>
+      <!-- ARTICLES_END -->
+    </section>
+
     <!-- TRANSPARÊNCIA TÉCNICA & METODOLOGIA -->
     <section id="metodologia">
       <div class="sec-head">
@@ -612,6 +693,7 @@
     <footer id="contacto">
       <div>© 2026 Tiago Rodrigues · Viseu, Portugal · Civil Engineer | Data &amp; AI Engineer for AEC</div>
       <div class="footer-links">
+        <a href="./artigos/index.html" class="btn-link-dark" data-pt="Artigos" data-en="Articles">Artigos</a>
         <a href="https://www.linkedin.com/in/tiagojoaoar/" target="_blank" rel="noopener" class="btn-link-dark">LinkedIn</a>
         <a href="https://github.com/TiagoJoaoR" target="_blank" rel="noopener" class="btn-link-dark">GitHub</a>
         <a href="mailto:tiago.joao.ar@gmail.com" class="btn-link-dark">Email</a>
@@ -621,14 +703,25 @@
 
   <script>
     let currentLang = 'pt';
-    function toggleLang() {
-      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
       document.getElementById('langToggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
       document.documentElement.lang = currentLang === 'pt' ? 'pt-PT' : 'en';
       document.querySelectorAll('[data-pt][data-en]').forEach(el => {
         el.innerHTML = el.getAttribute('data-' + currentLang);
       });
+      try { localStorage.setItem('site_lang', currentLang); } catch (e) {}
     }
+    function toggleLang() {
+      applyLang(currentLang === 'pt' ? 'en' : 'pt');
+    }
+    (function initLang() {
+      const qLang = new URLSearchParams(window.location.search).get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+      if (qLang === 'en' || qLang === 'pt') applyLang(qLang);
+      else if (saved === 'en') applyLang('en');
+    })();
   </script>
 </body>
 </html>
