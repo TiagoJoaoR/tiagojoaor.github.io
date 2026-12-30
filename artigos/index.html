@@ -9,7 +9,7 @@
   <meta property="og:title" content="Artigos &amp; Notas Técnicas | Tiago Rodrigues" />
   <meta property="og:description" content="Ensaios técnicos de Engenharia Civil, Dados e IA aplicada à Construção (AEC), ligados diretamente às demos interativas e repositórios abertos." />
   <meta property="og:url" content="https://tiagojoaor.github.io/artigos/" />
-  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-02-obralapse.png" />
+  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-03-cost-engine.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -187,6 +187,37 @@
     </header>
 
     <section class="article-list">
+      <article class="featured-article">
+        <div>
+          <div class="art-meta-top">
+            <span class="art-num" data-pt="Artigo #03 · Orçamentação, FIEBDC-3 (.BC3) &amp; Índices INE" data-en="Article #03 · Cost Engineering, FIEBDC-3 (.BC3) &amp; INE Indices">Artigo #03 · Orçamentação, FIEBDC-3 (.BC3) &amp; Índices INE</span>
+            <span class="art-date" data-pt="30 de Dezembro de 2026 · 8 min de leitura" data-en="December 30, 2026 · 8 min read">30 de Dezembro de 2026 · 8 min de leitura</span>
+          </div>
+          <h2>
+            <a href="./engenharia-custos-bc3-indices-ine.html" data-pt="Porque atualizar orçamentos de obra com uma única taxa de inflação falha (e a arquitetura que resolve isso)" data-en="Why updating construction budgets with a single inflation rate fails (and the architecture that fixes it)">
+              Porque atualizar orçamentos de obra com uma única taxa de inflação falha (e a arquitetura que resolve isso)
+            </a>
+          </h2>
+          <p class="art-excerpt" data-pt="Série oficial completa do INE ICCHN (322 meses, 2000 a 2026): materiais dispararam +23,8% em 2021/2022 e estabilizaram; mão de obra subiu +38,0% desde junho de 2022. Tudo ligado a um motor SQLite WAL/FTS5 com parser nativo .BC3, 6 triggers de auditoria/pesquisa e zero dependências externas." data-en="Full official INE ICCHN series (322 months, 2000 to 2026): materials surged +23.8% in 2021/2022 before flattening, while labor jumped +38.0% since June 2022. Built around a zero-dependency SQLite WAL/FTS5 engine with native .BC3 parsing, 6 search/audit triggers, and split cost recalculation.">
+            Série oficial completa do INE ICCHN (322 meses, 2000 a 2026): materiais dispararam +23,8% em 2021/2022 e estabilizaram; mão de obra subiu +38,0% desde junho de 2022. Tudo ligado a um motor SQLite WAL/FTS5 com parser nativo .BC3, 6 triggers de auditoria/pesquisa e zero dependências externas.
+          </p>
+          <div class="art-pills">
+            <span class="pill" data-pt="AEC Cost Engine" data-en="AEC Cost Engine">AEC Cost Engine</span>
+            <span class="pill" data-pt="322 Meses INE (ICCHN)" data-en="322 Months INE (ICCHN)">322 Meses INE (ICCHN)</span>
+            <span class="pill" data-pt="SQLite WAL/FTS5 · .BC3" data-en="SQLite WAL/FTS5 · .BC3">SQLite WAL/FTS5 · .BC3</span>
+          </div>
+          <div class="art-actions">
+            <a href="./engenharia-custos-bc3-indices-ine.html" class="btn-ink" data-pt="Ler Artigo Completo →" data-en="Read Full Article →">Ler Artigo Completo →</a>
+            <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Abrir AEC Cost Engine ↗" data-en="Launch AEC Cost Engine ↗">Abrir AEC Cost Engine ↗</a>
+          </div>
+        </div>
+        <aside class="art-kpis">
+          <div class="kpi-head" data-pt="Destaques Auditados" data-en="Audited Highlights">Destaques Auditados</div>
+          <div class="kpi-item red"><div class="kpi-val" data-pt="+177,7%" data-en="+177.7%">+177,7%</div><div class="kpi-lbl" data-pt="Subida da mão de obra no INE ICCHN (jan/2000 a out/2026) vs. +72,8% nos materiais" data-en="Labor rise in official INE ICCHN (Jan 2000 to Oct 2026) vs. +72.8% for materials">Subida da mão de obra no INE ICCHN (jan/2000 a out/2026) vs. +72,8% nos materiais</div></div>
+          <div class="kpi-item"><div class="kpi-val" data-pt="322 meses" data-en="322 months">322 meses</div><div class="kpi-lbl" data-pt="Série mensal oficial contínua (varcd=0011748) integrada via API JSON do INE" data-en="Continuous official monthly series (varcd=0011748) synced via INE JSON API">Série mensal oficial contínua (varcd=0011748) integrada via API JSON do INE</div></div>
+          <div class="kpi-item red"><div class="kpi-val" data-pt="153,6×" data-en="153.6×">153,6×</div><div class="kpi-lbl" data-pt="Média de artigos impactados por cada ajuste de 1 custo horário (125 recursos MO → 19.204 refs)" data-en="Average articles recalculated per single labor-rate update (125 labor items → 19,204 refs)">Média de artigos impactados por cada ajuste de 1 custo horário (125 recursos MO → 19.204 refs)</div></div>
+        </aside>
+      </article>
       <article class="featured-article">
         <div>
           <div class="art-meta-top">

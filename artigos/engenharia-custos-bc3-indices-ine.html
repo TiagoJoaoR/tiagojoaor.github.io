@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Porque Atualizar Orçamentos com Uma Única Taxa Falha | Tiago Rodrigues</title>
+  <meta name="description" content="De 2022 a 2026 os materiais subiram +8,0% e a mão de obra +38,0%. Como desenhar um motor determinístico de custos em SQLite WAL/FTS5, .BC3 e ICCHN oficial." />
+  <meta name="author" content="Tiago Rodrigues" />
+
+  <!-- OpenGraph / LinkedIn Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Porque atualizar orçamentos com uma única taxa falha (322 meses INE + .BC3)" />
+  <meta property="og:description" content="De 2022 a 2026 os materiais subiram +8,0% e a mão de obra +38,0%. Como desenhar um motor determinístico de custos em SQLite WAL/FTS5, .BC3 e ICCHN oficial." />
+  <meta property="og:url" content="https://tiagojoaor.github.io/artigos/engenharia-custos-bc3-indices-ine.html" />
+  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-03-cost-engine.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-30" />
+  <meta property="article:author" content="https://www.linkedin.com/in/tiagojoaoar/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Porque atualizar orçamentos com uma única taxa falha (322 meses INE + .BC3)" />
+  <meta name="twitter:description" content="De 2022 a 2026 os materiais subiram +8,0% e a mão de obra +38,0%. Como desenhar um motor determinístico de custos em SQLite WAL/FTS5, .BC3 e ICCHN oficial." />
+  <meta name="twitter:image" content="https://tiagojoaor.github.io/assets/og-artigo-03-cost-engine.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --surface2: #f1f2f4;
+      --ink: #0a0a0a;
+      --ink2: #1f2937;
+      --muted: #5b6472;
+      --line: #e4e6ea;
+      --crimson: #e13b47;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--crimson); z-index: 100; transition: width 0.08s linear;
+    }
+    .top-stripe { display: flex; height: 4px; width: 100%; }
+    .top-stripe-dark { flex: 0 0 78%; background: var(--ink); }
+    .top-stripe-red { flex: 1; background: var(--crimson); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 24px;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-bar { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    .brand-sep { width: 1px; height: 18px; background: var(--line); }
+    .brand-portal { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--ink2); text-decoration: none;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 8px; border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+    .lang-btn {
+      background: transparent; color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 5px 10px; margin-left: 8px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: 0.15s;
+    }
+    .lang-btn:hover { background: var(--crimson); color: #fff; }
+
+    .article-shell { max-width: 820px; margin: 0 auto; padding: 34px 24px 80px; }
+
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.73rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 22px;
+    }
+    .breadcrumb a { color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .breadcrumb a:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    header.art-header {
+      padding-bottom: 28px; border-bottom: 2px solid var(--ink); margin-bottom: 30px;
+    }
+    .art-eyebrow {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .art-eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--crimson); }
+    .art-header h1 {
+      margin: 0 0 18px; font-size: clamp(1.78rem, 4vw, 2.7rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.035em; color: var(--ink);
+    }
+    .art-header h1 .accent { color: var(--crimson); }
+    .art-lead {
+      margin: 0 0 22px; font-size: 1.04rem; color: var(--ink2); line-height: 1.66;
+      padding-left: 16px; border-left: 3px solid var(--crimson);
+    }
+    .art-byline {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .art-byline strong { color: var(--ink); }
+    .art-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 34px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+    }
+    .kpi-card.red { border-top-color: var(--crimson); }
+    .kpi-num { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .kpi-card.red .kpi-num { color: var(--crimson); }
+    .kpi-txt { font-size: 0.78rem; color: var(--ink2); margin-top: 5px; line-height: 1.4; }
+
+    .lang-view { display: none; }
+    .lang-view.active { display: block; }
+
+    .prose h2 {
+      margin: 42px 0 14px; font-size: 1.36rem; font-weight: 900; letter-spacing: -0.025em;
+      line-height: 1.24; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .prose h3 {
+      margin: 26px 0 10px; font-size: 1.04rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .prose p { margin: 0 0 16px; font-size: 0.98rem; color: var(--ink2); }
+    .prose strong { color: var(--ink); }
+    .prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; color: var(--ink2); font-size: 0.97rem; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--crimson); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(225, 59, 71, 0.35); }
+    .prose a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em; background: var(--surface); border: 1px solid var(--line);
+      padding: 1px 5px; color: var(--ink);
+    }
+
+    .callout {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ink);
+      padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--ink2); line-height: 1.62;
+    }
+    .callout.red { border-left-color: var(--crimson); }
+    .callout p:last-child, .callout ol:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout-title {
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto; margin: 24px 0 10px;
+      border: 1px solid var(--line); background: var(--bg);
+    }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 620px;
+    }
+    thead th {
+      background: var(--ink); color: #fff; text-align: right;
+      padding: 10px 11px; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    thead th:first-child { text-align: left; }
+    tbody td {
+      padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: right;
+      color: var(--ink2); font-variant-numeric: tabular-nums;
+    }
+    tbody td:first-child { text-align: left; font-weight: 800; color: var(--ink); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    .num-red { color: var(--crimson); font-weight: 900; }
+    .table-note { font-size: 0.76rem; color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+
+    figure.chart-fig {
+      margin: 28px 0; padding: 20px 22px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    figure.chart-fig.red { border-top-color: var(--crimson); }
+    .fig-kicker {
+      font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 4px;
+    }
+    .fig-title { font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+    .fig-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .fig-grid-2 { grid-template-columns: 1fr; } }
+    .mini-lbl {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    figcaption {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 0.76rem; color: var(--muted); line-height: 1.5;
+    }
+    .lbl-halo { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+
+    /* INTERACTIVE SWISS EDITORIAL CONTROLS */
+    .ix-panel {
+      margin: 26px 0 28px; padding: 18px 20px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    .ix-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .ix-reset {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: 4px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; transition: 0.15s;
+    }
+    .ix-reset:hover { border-color: var(--ink); color: var(--ink); }
+    .ix-controls {
+      display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end;
+      background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; margin-top: 10px;
+    }
+    .ix-ctrl {
+      display: flex; flex-direction: column; gap: 5px; min-width: 155px; flex: 1 1 165px;
+      font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .ix-ctrl strong { color: var(--ink); font-weight: 900; }
+    .ix-ctrl input[type="range"] {
+      width: 100%; accent-color: var(--crimson); cursor: pointer; height: 18px; margin: 0;
+    }
+    .ix-ctrl-seg { flex: 0 0 auto; min-width: max-content; }
+    .ix-ctrl-sm { flex: 0 0 120px; min-width: 112px; }
+    .ix-ctrl-search { flex: 1 1 210px; min-width: 210px; }
+    .ix-num, .ix-search {
+      width: 100%; padding: 6px 9px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--ink); font-family: inherit; font-size: 0.79rem; font-weight: 600; outline: none;
+    }
+    .ix-num:focus, .ix-search:focus { border-color: var(--ink); }
+    .ix-seg { display: inline-flex; width: max-content; border: 1px solid var(--line); background: var(--bg); }
+    .ix-seg button {
+      border: none; border-right: 1px solid var(--line); background: transparent; color: var(--ink2);
+      padding: 6px 9px; font-family: inherit; font-size: 0.69rem; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: 0.12s; white-space: nowrap;
+    }
+    .ix-seg button:last-child { border-right: none; }
+    .ix-seg button.active { background: var(--ink); color: #fff; }
+    .ix-seg button:hover:not(.active) { background: var(--surface); color: var(--crimson); }
+    .ix-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .ix-presets button {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 2px 7px; font-family: inherit; font-size: 0.65rem; font-weight: 700;
+      cursor: pointer; transition: 0.12s;
+    }
+    .ix-presets button.active { border-color: var(--crimson); color: var(--crimson); background: #fff; }
+    .ix-presets button:hover { border-color: var(--ink); color: var(--ink); }
+
+    .ix-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .ix-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--crimson); color: var(--crimson);
+    }
+    .ix-chip button, .rm-mun {
+      border: none; background: transparent; color: var(--crimson); font-weight: 900;
+      cursor: pointer; padding: 0 2px; font-size: 0.85rem; line-height: 1;
+    }
+    .ix-live-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 10px;
+    }
+    @media (max-width: 640px) { .ix-live-stats { grid-template-columns: 1fr; } }
+    .ix-stat {
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ink);
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ix-stat.red { border-left-color: var(--crimson); }
+    .ix-stat span {
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+    }
+    .ix-stat strong { font-size: 1.02rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ix-stat.red strong { color: var(--crimson); }
+
+    .ix-readout {
+      font-size: 0.79rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 10px; line-height: 1.45;
+    }
+    .ix-readout-sm {
+      font-size: 0.73rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 6px 9px; margin: 6px 0 8px;
+      line-height: 1.4; min-height: 32px; font-variant-numeric: tabular-nums;
+    }
+    .ix-toggles { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ix-tog {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 3px 8px; font-family: inherit; font-size: 0.67rem; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer; transition: 0.12s;
+    }
+    .ix-tog.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ix-tog.active.red { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .dot-red, .dot-ink, .dot-grey, .dot-mid {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px;
+    }
+    .dot-red { background: var(--crimson); }
+    .dot-ink { background: var(--ink); }
+    .dot-grey { background: #6b7280; }
+    .dot-mid { background: #9ca3af; }
+
+    th.sortable { cursor: pointer; user-select: none; transition: background 0.12s; }
+    th.sortable:hover { background: #1f2937; }
+    th.sortable.sorted { box-shadow: inset 0 -3px 0 var(--crimson); }
+    tr.custom-row td:first-child { box-shadow: inset 3px 0 0 var(--crimson); }
+
+    .cta-box {
+      margin-top: 40px; padding: 26px 28px;
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--crimson);
+    }
+    .cta-box h3 {
+      margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .cta-box p { margin: 0 0 18px; font-size: 0.9rem; color: var(--ink2); }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-ink {
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      padding: 11px 18px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-ink:hover { background: var(--crimson); border-color: var(--crimson); }
+    .btn-link-dark {
+      color: var(--ink); text-decoration: none; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.09em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+      transition: 0.15s;
+    }
+    .btn-link-dark:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    footer {
+      margin-top: 52px; border-top: 2px solid var(--ink); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <div class="top-stripe"><div class="top-stripe-dark"></div><div class="top-stripe-red"></div></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-bar">
+        <span class="brand-name">Tiago Rodrigues</span>
+        <span class="brand-sep"></span>
+        <span class="brand-portal">Civil · Data &amp; AI for AEC</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#ecossistema" data-pt="Ecossistema" data-en="Ecosystem">Ecossistema</a>
+        <a href="../index.html#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+        <a href="./index.html" class="active" data-pt="Artigos" data-en="Articles">Artigos</a>
+        <a href="../index.html#metodologia" data-pt="Transparência" data-en="Transparency">Transparência</a>
+        <a href="../index.html#percurso" data-pt="Percurso" data-en="Experience">Percurso</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <article class="article-shell">
+    <div class="breadcrumb">
+      <a href="../index.html" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      <span>/</span>
+      <a href="./index.html" data-pt="Artigos" data-en="Articles">Artigos</a>
+      <span>/</span>
+      <span data-pt="Artigo #03" data-en="Article #03">Artigo #03</span>
+    </div>
+
+    <header class="art-header">
+      <div class="art-eyebrow" data-pt="Artigo #03 · Orçamentação, FIEBDC-3 (.BC3) &amp; Índices INE" data-en="Article #03 · Cost Engineering, FIEBDC-3 (.BC3) &amp; INE Indices">
+        Artigo #03 · Orçamentação, FIEBDC-3 (.BC3) &amp; Índices INE
+      </div>
+      <h1 data-pt="Porque atualizar orçamentos com &lt;span class=&#x27;accent&#x27;&gt;uma única taxa&lt;/span&gt; falha (e a arquitetura que resolve isso)" data-en="Why updating budgets with &lt;span class=&#x27;accent&#x27;&gt;a single inflation rate&lt;/span&gt; fails (and the architecture that fixes it)">
+        Porque atualizar orçamentos com <span class='accent'>uma única taxa</span> falha (e a arquitetura que resolve isso)
+      </h1>
+      <p class="art-lead" data-pt="Ao longo de 322 meses oficiais do INE (2000 a 2026), materiais e mão de obra seguiram trajetórias opostas. Explico como substituir folhas de cálculo frágeis por um motor determinístico em SQLite WAL/FTS5 com importação nativa FIEBDC-3 (.BC3), preços locais auditados por triggers e recálculo diferenciado pelo ICCHN." data-en="Across 322 official monthly observations from Portugal&#x27;s statistics agency (INE, 2000 to 2026), materials and labor moved on very different trajectories. Here is how to replace fragile spreadsheets with a deterministic SQLite WAL/FTS5 engine featuring native FIEBDC-3 (.BC3) import, trigger-audited local supplier overrides, and split ICCHN recalculation.">
+        Ao longo de 322 meses oficiais do INE (2000 a 2026), materiais e mão de obra seguiram trajetórias opostas. Explico como substituir folhas de cálculo frágeis por um motor determinístico em SQLite WAL/FTS5 com importação nativa FIEBDC-3 (.BC3), preços locais auditados por triggers e recálculo diferenciado pelo ICCHN.
+      </p>
+      <div class="art-byline">
+        <div>
+          <strong>Tiago Rodrigues</strong> ·
+          <span data-pt="30 de Dezembro de 2026 · 8 min de leitura" data-en="December 30, 2026 · 8 min read">30 de Dezembro de 2026 · 8 min de leitura</span>
+        </div>
+        <div class="art-tags">
+          <span class="pill" data-pt="AEC Cost Engine" data-en="AEC Cost Engine">AEC Cost Engine</span>
+            <span class="pill" data-pt="322 Meses INE (ICCHN)" data-en="322 Months INE (ICCHN)">322 Meses INE (ICCHN)</span>
+            <span class="pill" data-pt="SQLite WAL/FTS5 · .BC3" data-en="SQLite WAL/FTS5 · .BC3">SQLite WAL/FTS5 · .BC3</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi-card red"><div class="kpi-num" data-pt="+177,7%" data-en="+177.7%">+177,7%</div><div class="kpi-txt" data-pt="Subida da mão de obra no INE ICCHN (jan/2000 a out/2026) vs. +72,8% nos materiais" data-en="Labor rise in official INE ICCHN (Jan 2000 to Oct 2026) vs. +72.8% for materials">Subida da mão de obra no INE ICCHN (jan/2000 a out/2026) vs. +72,8% nos materiais</div></div>
+      <div class="kpi-card"><div class="kpi-num" data-pt="322 meses" data-en="322 months">322 meses</div><div class="kpi-txt" data-pt="Série mensal oficial contínua (varcd=0011748) integrada via API JSON do INE" data-en="Continuous official monthly series (varcd=0011748) synced via INE JSON API">Série mensal oficial contínua (varcd=0011748) integrada via API JSON do INE</div></div>
+      <div class="kpi-card red"><div class="kpi-num" data-pt="153,6×" data-en="153.6×">153,6×</div><div class="kpi-txt" data-pt="Média de artigos impactados por cada ajuste de 1 custo horário (125 recursos MO → 19.204 refs)" data-en="Average articles recalculated per single labor-rate update (125 labor items → 19,204 refs)">Média de artigos impactados por cada ajuste de 1 custo horário (125 recursos MO → 19.204 refs)</div></div>
+    </div>
+
+    <div class="prose lang-view active" id="view-pt">
+      <p>Em quase todas as equipas de orçamentação acontece o mesmo cenário quando chega um estudo antigo para rever: pega-se num mapa de quantidades de 2022 ou 2023, multiplica-se o total por um único fator de inflação &quot;por cima&quot; e segue-se para proposta.</p>
+      <p>Na prática de obra, esse atalho esconde um erro estrutural caro. Quando se abre a série oficial do <strong>Índice de Custos de Construção de Habitação Nova (ICCHN)</strong> do INE ao longo dos últimos <strong>322 meses (janeiro de 2000 a outubro de 2026)</strong>, vê-se com clareza que materiais e mão de obra não sobem ao mesmo ritmo nem nos mesmos anos.</p>
+      <p>Foi para resolver esse problema no dia a dia, sem depender de folhas de cálculo frágeis nem perder o histórico de cotações de fornecedores, que construí o motor determinístico do <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener">AEC Cost Engine</a>.</p>
+      <div class="callout"><div class="callout-title">Nota sobre dados públicos vs. edição BYOD</div><p>A versão interna deste motor suporta mais de 10.600 artigos e 66.000 linhas de decomposição. Por respeito à propriedade intelectual de terceiros e confidencialidade de fornecedores, este artigo e a edição pública (<code>aec-cost-engine</code>) não expõem catálogos proprietários nem cotações reais: utilizam exclusivamente a <strong>série oficial pública do INE (<code>varcd=0011748</code>)</strong>, métricas estruturais agregadas e perfis de composição genéricos para simulação.</p></div>
+      <h2>1. Dois choques diferentes: por que um único índice distorce propostas</h2>
+      <p>Entre janeiro de 2000 e outubro de 2026 (Base <code>2021 = 100</code>), o índice global do ICCHN subiu de <code>65,28</code> para <code>136,16</code> (<strong>+108,6%</strong>). Mas esse número médio esconde uma divergência profunda entre os dois grandes blocos de custo de qualquer obra:</p>
+      <ul><li><strong>Materiais:</strong> <code>73,89</code> → <code>127,66</code> (<strong>+72,8%</strong> em 26 anos).</li><li><strong>Mão de obra:</strong> <code>52,96</code> → <code>147,06</code> (<strong>+177,7%</strong> em 26 anos).</li></ul>
+      <p>A divergência fica ainda mais evidente quando se separa o pós-pandemia em duas fases distintas:</p>
+      <ol><li><strong>Primeiro choque (jan/2021 a jun/2022):</strong> a crise das cadeias de abastecimento e da energia atirou os materiais para cima <strong>+23,8%</strong>, enquanto a mão de obra subiu apenas <strong>+10,8%</strong> (total <code>+18,1%</code>).</li><li><strong>Segundo choque (jun/2022 a out/2026):</strong> os materiais abrandaram para <strong>+8,0%</strong> em mais de quatro anos, mas a escassez de equipas em estaleiro fez a mão de obra disparar <strong>+38,0%</strong> (total <code>+20,4%</code>).</li></ol>
+      <p>Na prática, isto significa que um orçamento atualizado pelo índice total acerta por acaso apenas num projeto com a proporção exata da média nacional. Numa <strong>reabilitação interior</strong> intensiva em mão de obra (ex.: <code>62%</code> mão de obra e <code>24%</code> materiais), aplicar apenas o fator global subestima sistematicamente o custo real de execução entre 2022 e 2026.</p>
+      <p>Explora abaixo a série mensal oficial completa do INE (<strong>322 meses</strong>) e seleciona qualquer período base e período alvo para ver a divergência real entre Materiais, Mão de Obra e Total.</p>
+      <div class="ix-host" data-widget="fig1" data-wlang="pt"></div>
+      <h2>2. O impacto real numa proposta: recálculo híbrido por decomposição</h2>
+      <p>Em regime <em>open-book</em> ou em revisões rápidas de proposta, um orçamento não pode ser uma lista plana de preços finais. Cada artigo composto precisa de guardar a sua decomposição explícita:</p>
+      <ul><li><strong>Materiais (<code>mt*</code>)</strong> atualizados pelo fator de materiais do ICCHN (ou substituídos por cotação local de fornecedor).</li><li><strong>Mão de obra (<code>mo*</code>)</strong> atualizada pelo fator de mão de obra do ICCHN (ou substituída pela taxa horária real da equipa/subempreiteiro).</li><li><strong>Maquinaria e outros (<code>mq*</code>)</strong> atualizados pelo fator global.</li><li><strong>Custos diretos complementares (<code>%</code>)</strong> recalculados sempre no fim, sobre o <strong>novo subtotal direto</strong> já atualizado, exatamente como funciona na função <code>recalcular_artigo</code> do motor.</li></ul>
+      <p>No simulador abaixo podes escolher um perfil genérico de obra (ou ajustar diretamente os pesos de material, mão de obra e maquinaria), escolher dois meses quaisquer entre <code>2000-01</code> e <code>2026-10</code> e opcionalmente simular um desconto ou aumento numa cotação local de fornecedor. Repara no desvio real entre aplicar <strong>um único fator global</strong> e fazer o <strong>recálculo diferenciado</strong>.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="pt"></div>
+      <div class="callout red"><div class="callout-title">Lição prática de obra</div><p>Entre junho de 2022 e outubro de 2026, atualizar um trabalho de reabilitação interior intensivo em mão de obra pelo índice total em vez da decomposição separada gera um erro de orçamentação negativo que come diretamente a margem de execução antes sequer de a obra começar.</p></div>
+      <h2>3. Porque a camada de dados foi desenhada em SQLite WAL, FTS5 e triggers</h2>
+      <p>Quem trabalha em engenharia civil com sistemas de IA e automação rapidamente descobre um princípio simples: <strong>um LLM nunca deve fazer contas nem inventar preços de obra</strong>. A parte determinística (quantidades, rendimentos, impostos, cotações locais e índices oficiais) pertence a uma base de dados relacional rápida e auditável.</p>
+      <p>No <code>AEC Cost Engine</code>, toda a lógica corre localmente em Python puro e SQLite (<code>PRAGMA user_version = 3</code>), sem dependências pesadas nem necessidade de servidor externo:</p>
+      <ul><li><strong>Isolamento multi-área (<code>uid = area:codigo</code>):</strong> permite manter no mesmo ficheiro catálogos de <em>Obra Nova</em>, <em>Reabilitação</em>, <em>Espaços Urbanos</em> e ficheiros <code>.BC3</code> externos sem colisões de código.</li><li><strong>Modo WAL + <code>ManagedConnection</code>:</strong> ativa <code>PRAGMA journal_mode = WAL</code>, <code>foreign_keys = ON</code> e <code>busy_timeout = 5000</code>, garantindo fecho fiável de ligações e leitura concorrente enquanto há importações.</li><li><strong>Pesquisa instantânea FTS5 com BM25:</strong> tabela virtual sincronizada automaticamente por <strong>3 triggers</strong> (<code>artigos_ai</code>, <code>artigos_ad</code>, <code>artigos_au</code>) sobre área, código, título, descrição e hierarquia de capítulos.</li><li><strong>Auditoria imutável de preços locais (<code>precos_locais_audit</code>):</strong> sempre que um preço unitário de fornecedor é criado, alterado ou apagado, <strong>3 triggers SQLite</strong> registam automaticamente a ação (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), o valor anterior, o valor novo, o fornecedor e o timestamp UTC. Nenhuma revisão de margem desaparece sem rasto.</li></ul>
+      <h2>4. O efeito de alavancagem de uma base de recursos simples (<code>v_unitarios</code>)</h2>
+      <p>A maior diferença entre um orçamento em Excel e um motor relacional aparece quando chega uma nova tabela de mão de obra ou um novo preço de betão pronto. Em vez de procurar dezenas de separadores manualmente, a view SQL <code>v_unitarios</code> agrega cada recurso simples único e liga-o a todos os artigos compostos que o utilizam.</p>
+      <p>Os números agregados da nossa base interna mostram bem esse efeito de multiplicação:</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="pt"></div>
+      <p>O destaque mais impressionante está na mão de obra: apenas <strong>125 recursos simples de mão de obra</strong> alimentam <strong>19.204 linhas de decomposição</strong>. Isso significa que alterar uma única taxa horária recalcula em média <strong>153,6 artigos compostos</strong> de forma imediata, consistente e auditada. Já nos materiais (<code>6.437</code> recursos únicos), a média é de <code>4,7</code> artigos por recurso, o que torna ainda mais importante permitir sobreposição seletiva por fornecedor (<code>precos_locais</code>) sem perder o resto do catálogo.</p>
+      <h2>5. Interoperabilidade real: ler ficheiros FIEBDC-3 (<code>.BC3</code>) sem software proprietário</h2>
+      <p>No dia a dia em Portugal e Espanha, grande parte das bases de preços e mapas de quantidades circula no formato <strong>FIEBDC-3 (<code>.BC3</code>)</strong>. Apesar de ser um padrão de texto simples, tem armadilhas clássicas que partem scripts improvisados: codificação antiga DOS (<code>CP850</code> / <code>CP437</code>) ou Windows ANSI (<code>CP1252</code>), múltiplos preços separados por barra invertida (<code>\</code>) e decomposições em tripletos contínuos.</p>
+      <p>O módulo <code>importar_bc3.py</code> resolve o formato nativamente em biblioteca padrão Python:</p>
+      <ol><li><strong>Deteção automática de charset:</strong> tenta <code>UTF-8</code> (com ou sem BOM), inspeciona o cabeçalho <code>~V</code> em caso de erro para detetar <code>CP850</code>/<code>CP437</code>, e recua de forma segura para <code>CP1252</code>.</li><li><strong>Parsing estruturado dos registos <code>~V</code>, <code>~C</code>, <code>~T</code> e <code>~D</code>:</strong> extrai versão/origem, conceitos/unidades/preços, descrições técnicas longas e a lista de decomposições em tripletos <code>código\fator\rendimento</code>.</li><li><strong>Hierarquia automática de capítulos:</strong> percorre os nós raiz (<code>##</code>) e capítulos (<code>#</code>) para reconstruir capítulo, subcapítulo e sub-subcapítulo de cada artigo antes de gravar numa área isolada (<code>bc3_&lt;fonte&gt;</code>).</li><li><strong>Classificação FIEBDC-3 nativa:</strong> mapeia diretamente <code>1</code> para <code>mao_de_obra</code>, <code>2</code> para <code>maquinaria</code>, <code>3</code> para <code>material</code>, <code>4</code>/<code>5</code> para <code>residuos</code> e <code>%</code> para custos diretos complementares.</li></ol>
+      <p>Em cima desta base, o servidor web local (<code>ThreadingHTTPServer</code> restrito a <code>127.0.0.1</code>) inclui proteção defensiva contra XSS, CSRF, validação de <code>Host</code>, CSP e limites de payload, além de uma suíte de testes automatizados (<code>tests/</code>) que valida migrações, recálculo, parsing <code>.BC3</code>, sanitização CSV e segurança HTTP.</p>
+      <h2>O que fica desta arquitetura</h2>
+      <p>Antes de ligar agentes de IA à orçamentação ou ao controlo de custos, vale a pena garantir que a fundação determinística está sólida: uma série oficial atualizável por API (ICCHN do INE), decomposições relacionais limpas, preços locais com histórico imutável e interoperabilidade aberta (<code>.BC3</code>).</p>
+      <p>Quando essa camada funciona bem, a IA deixa de ter de &quot;adivinhar números&quot; e passa a fazer aquilo em que realmente acrescenta valor: pesquisar, cruzar contexto, detetar anomalias e explicar desvios sobre contas que batem sempre certo.</p>
+      <p>Podes testar o parser <code>.BC3</code> e consultar a série oficial ICCHN diretamente no laboratório público <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener">AEC Cost Engine</a>.</p>
+    </div>
+
+    <div class="prose lang-view" id="view-en">
+      <p>The same shortcut happens in almost every estimating team when an older project comes back for a quick refresh: take a bill of quantities from 2022 or 2023, multiply the bottom line by a single headline inflation factor, and send out the bid.</p>
+      <p>On real jobsites, that shortcut hides an expensive structural mistake. Look at the official <strong>New Housing Construction Cost Index (ICCHN)</strong> published by Portugal&#x27;s National Statistics Institute (INE) over the past <strong>322 months (January 2000 to October 2026)</strong>, and it becomes obvious that materials and labor neither move at the same pace nor peak in the same years.</p>
+      <p>To solve that workflow cleanly without relying on fragile spreadsheets or losing supplier quote history, I built the deterministic engine behind <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener">AEC Cost Engine</a>.</p>
+      <div class="callout"><div class="callout-title">Note on public official data vs. BYOD edition</div><p>The internal engine handles more than 10,600 composite items and 66,000 breakdown lines. To respect third-party intellectual property and supplier confidentiality, this article and the public release (<code>aec-cost-engine</code>) include zero proprietary price books or real vendor quotes: they rely exclusively on the <strong>official public INE series (<code>varcd=0011748</code>)</strong>, aggregate structural metrics, and generic parametric profiles for live simulation.</p></div>
+      <h2>1. Two separate shocks: why a single inflation factor distorts bids</h2>
+      <p>Between January 2000 and October 2026 (Base <code>2021 = 100</code>), the headline ICCHN index rose from <code>65.28</code> to <code>136.16</code> (<strong>+108.6%</strong>). Yet that blended average hides a wide divergence between the two main cost drivers of any construction project:</p>
+      <ul><li><strong>Materials:</strong> <code>73.89</code> → <code>127.66</code> (<strong>+72.8%</strong> over 26 years).</li><li><strong>Labor:</strong> <code>52.96</code> → <code>147.06</code> (<strong>+177.7%</strong> over 26 years).</li></ul>
+      <p>The split becomes even sharper when you divide the post-pandemic years into two distinct phases:</p>
+      <ol><li><strong>First shock (Jan 2021 to Jun 2022):</strong> supply-chain and energy bottlenecks drove materials up <strong>+23.8%</strong>, while labor moved only <strong>+10.8%</strong> (headline <code>+18.1%</code>).</li><li><strong>Second shock (Jun 2022 to Oct 2026):</strong> materials cooled to <strong>+8.0%</strong> over more than four years, while severe site labor shortages pushed labor up <strong>+38.0%</strong> (headline <code>+20.4%</code>).</li></ol>
+      <p>In practice, updating a bid by the headline index only lands accurately by coincidence on a project matching the exact national mix. On a <strong>labor-heavy interior refurbishment</strong> (e.g., <code>62%</code> labor and <code>24%</code> materials), using a single headline multiplier systematically underprices execution cost between 2022 and 2026.</p>
+      <p>Explore the full <strong>322-month official INE series</strong> below and pick any base and target month to inspect the real gap between Materials, Labor, and Total.</p>
+      <div class="ix-host" data-widget="fig1" data-wlang="en"></div>
+      <h2>2. Real bid impact: split recalculation by resource breakdown</h2>
+      <p>For open-book cost control or rapid bid refreshes, a budget cannot be a flat list of lump-sum prices. Each composite item should preserve its explicit breakdown:</p>
+      <ul><li><strong>Materials (<code>mt*</code>)</strong> indexed by the ICCHN materials factor (or overridden with a local supplier quote).</li><li><strong>Labor (<code>mo*</code>)</strong> indexed by the ICCHN labor factor (or overridden with your crew or subcontractor hourly rate).</li><li><strong>Equipment and other (<code>mq*</code>)</strong> indexed by the headline factor.</li><li><strong>Indirect/percentage site charges (<code>%</code>)</strong> always recalculated last against the <strong>updated direct subtotal</strong>, exactly as implemented in the engine&#x27;s <code>recalcular_artigo</code> function.</li></ul>
+      <p>In the interactive simulator below, pick a generic construction profile (or edit the material, labor, and equipment shares directly), choose any two months between <code>2000-01</code> and <code>2026-10</code>, and optionally test a local supplier quote override. Watch the gap between a <strong>single headline multiplier</strong> and a <strong>split breakdown update</strong>.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="en"></div>
+      <div class="callout red"><div class="callout-title">Practical site lesson</div><p>Between June 2022 and October 2026, updating a labor-intensive refurbishment job using the headline index instead of a split resource breakdown creates a negative estimating gap that eats straight into margin before mobilization even begins.</p></div>
+      <h2>3. Why the data layer runs on SQLite WAL, FTS5, and triggers</h2>
+      <p>Anyone applying AI and automation to civil engineering learns one rule early: <strong>an LLM should never do cost arithmetic or invent unit prices</strong>. Deterministic work (quantities, yields, taxes, supplier quotes, and official indices) belongs in a fast, auditable relational database.</p>
+      <p>Inside <code>AEC Cost Engine</code>, everything runs locally in pure Python and SQLite (<code>PRAGMA user_version = 3</code>) with zero heavy dependencies and no external database server:</p>
+      <ul><li><strong>Multi-area isolation (<code>uid = area:codigo</code>):</strong> stores <em>New Build</em>, <em>Refurbishment</em>, <em>Urban Spaces</em>, and external <code>.BC3</code> catalogs inside one file with zero code collisions.</li><li><strong>WAL mode + <code>ManagedConnection</code>:</strong> enables <code>PRAGMA journal_mode = WAL</code>, <code>foreign_keys = ON</code>, and <code>busy_timeout = 5000</code> so connections close reliably and reads stay responsive during imports.</li><li><strong>Instant FTS5 search with BM25 ranking:</strong> a virtual table kept synchronized by <strong>3 triggers</strong> (<code>artigos_ai</code>, <code>artigos_ad</code>, <code>artigos_au</code>) across area, code, title, description, and chapter hierarchy.</li><li><strong>Immutable override audit log (<code>precos_locais_audit</code>):</strong> every time a local supplier rate is inserted, updated, or deleted, <strong>3 SQLite triggers</strong> log the action (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>), previous value, new value, supplier name, and UTC timestamp. No margin adjustment vanishes without a trail.</li></ul>
+      <h2>4. The leverage effect of a normalized resource catalog (<code>v_unitarios</code>)</h2>
+      <p>The biggest operational gap between an Excel estimate and a relational engine shows up the moment a new labor rate or ready-mix quote arrives. Instead of hunting through dozens of worksheets, the SQL view <code>v_unitarios</code> consolidates every unique simple resource and links it to all composite items referencing it.</p>
+      <p>Aggregate metrics from our internal database show that leverage clearly:</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="en"></div>
+      <p>The sharpest multiplier sits in labor: just <strong>125 simple labor resources</strong> power <strong>19,204 breakdown lines</strong>. Updating a single hourly labor rate immediately cascades through an average of <strong>153.6 composite items</strong> in a consistent, audited step. Materials (<code>6,437</code> unique items) average <code>4.7</code> items per resource, making selective vendor overrides (<code>precos_locais</code>) essential without disturbing the rest of the catalog.</p>
+      <h2>5. Real interoperability: parsing FIEBDC-3 (<code>.BC3</code>) without proprietary software</h2>
+      <p>Across Portugal and Spain, much of the estimating ecosystem still exchanges price books and bills of quantities in <strong>FIEBDC-3 (<code>.BC3</code>)</strong>. Even though it is plain text, real-world files carry classic traps that break naive scripts: legacy DOS (<code>CP850</code> / <code>CP437</code>) or Windows ANSI (<code>CP1252</code>) encodings, multi-scope prices separated by backslashes (<code>\</code>), and continuous breakdown triplets.</p>
+      <p>The <code>importar_bc3.py</code> module parses the format natively using Python&#x27;s standard library:</p>
+      <ol><li><strong>Automatic charset detection:</strong> tries <code>UTF-8</code> (with or without BOM), inspects the <code>~V</code> header on decode failure to catch <code>CP850</code>/<code>CP437</code>, and falls back safely to <code>CP1252</code>.</li><li><strong>Structured parsing of <code>~V</code>, <code>~C</code>, <code>~T</code>, and <code>~D</code> records:</strong> extracts version metadata, concepts/units/prices, long technical specifications, and <code>child\factor\yield</code> decomposition triplets.</li><li><strong>Automatic chapter hierarchy:</strong> walks root (<code>##</code>) and chapter (<code>#</code>) nodes to map chapter, subchapter, and sub-subchapter before writing into an isolated <code>bc3_&lt;source&gt;</code> namespace.</li><li><strong>Native FIEBDC-3 classification:</strong> maps <code>1</code> to <code>mao_de_obra</code> (labor), <code>2</code> to <code>maquinaria</code> (equipment), <code>3</code> to <code>material</code>, <code>4</code>/<code>5</code> to <code>residuos</code> (waste), and <code>%</code> to indirect percentage charges.</li></ol>
+      <p>On top of this layer, the local web server (<code>ThreadingHTTPServer</code> bound to <code>127.0.0.1</code>) enforces defensive hardening against XSS, CSRF, <code>Host</code> spoofing, CSP issues, and oversized payloads, backed by an automated test suite (<code>tests/</code>) covering migrations, recalculation, <code>.BC3</code> parsing, CSV sanitization, and HTTP security.</p>
+      <h2>Takeaways from this architecture</h2>
+      <p>Before attaching AI agents to construction estimating or cost control, make sure the deterministic foundation is solid: an official index series synced by API (INE ICCHN), normalized relational breakdowns, immutable quote overrides, and open interoperability (<code>.BC3</code>).</p>
+      <p>Once that layer is reliable, AI stops guessing numbers and focuses on where it actually adds value: searching, summarizing context, flagging anomalies, and explaining variances on top of math that always reconciles.</p>
+      <p>You can test the live <code>.BC3</code> parser and inspect the official ICCHN series inside the sanitized <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener">AEC Cost Engine</a> lab.</p>
+    </div>
+
+    <section class="cta-box">
+      <h3 data-pt="Experimenta o motor BYOD diretamente no navegador" data-en="Try the BYOD cost engine directly in your browser">
+        Experimenta o motor BYOD diretamente no navegador
+      </h3>
+      <p data-pt="A edição pública sanitizada do AEC Cost Engine inclui um parser FIEBDC-3 (.BC3) ao vivo no navegador, consulta à série oficial ICCHN e código Python limpo (SQLite WAL/FTS5 + triggers de auditoria) pronto para os teus próprios catálogos." data-en="The sanitized public edition of AEC Cost Engine includes an in-browser FIEBDC-3 (.BC3) parser, official ICCHN series lookup, and clean Python source code (SQLite WAL/FTS5 + audit triggers) ready for your own catalogs.">
+        A edição pública sanitizada do AEC Cost Engine inclui um parser FIEBDC-3 (.BC3) ao vivo no navegador, consulta à série oficial ICCHN e código Python limpo (SQLite WAL/FTS5 + triggers de auditoria) pronto para os teus próprios catálogos.
+      </p>
+      <div class="cta-actions">
+        <a href="https://tiagojoaor.github.io/aec-cost-engine/" target="_blank" rel="noopener" class="btn-ink" data-pt="Abrir AEC Cost Engine ↗" data-en="Launch AEC Cost Engine ↗">Abrir AEC Cost Engine ↗</a>
+        <a href="https://github.com/TiagoJoaoR/aec-cost-engine" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Código Sanitizado no GitHub ↗" data-en="Sanitized Code on GitHub ↗">Código Sanitizado no GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/tiagojoaoar/" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Discutir no LinkedIn ↗" data-en="Discuss on LinkedIn ↗">Discutir no LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Tiago Rodrigues · Viseu, Portugal · Civil Engineer | Data &amp; AI Engineer for AEC</div>
+      <div class="footer-links">
+        <a href="./index.html" class="btn-link-dark" data-pt="← Todos os Artigos" data-en="← All Articles">← Todos os Artigos</a>
+        <a href="../index.html" class="btn-link-dark" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    let currentLang = 'pt';
+    const pageTitlePt = "Porque Atualizar Orçamentos com Uma Única Taxa Falha | Tiago Rodrigues";
+    const pageTitleEn = "Why Updating Construction Budgets with a Single Inflation Rate Fails | Tiago Rodrigues";
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      document.getElementById('langToggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-PT' : 'en';
+      document.title = currentLang === 'pt' ? pageTitlePt : pageTitleEn;
+      document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+      document.getElementById('view-pt').classList.toggle('active', currentLang === 'pt');
+      document.getElementById('view-en').classList.toggle('active', currentLang === 'en');
+      try { localStorage.setItem('site_lang', currentLang); } catch (e) {}
+    }
+
+    function toggleLang() {
+      applyLang(currentLang === 'pt' ? 'en' : 'pt');
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+      if (qLang === 'en' || qLang === 'pt') applyLang(qLang);
+      else if (saved === 'en') applyLang('en');
+    })();
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const denom = Math.max(1, h.scrollHeight - h.clientHeight);
+      const pct = (h.scrollTop / denom) * 100;
+      document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+  </script>
+  <script>window.__ARTICLE_DATA__ = {"meta":{"nArtigos":10681,"nDecomp":66194,"nUnit":6826,"ineMonths":322,"firstPeriod":"2000-01","lastPeriod":"2026-10","unitLeverage":[{"tipo":"material","unitarios":6437,"refs":30170,"avg":4.7},{"tipo":"mao_de_obra","unitarios":125,"refs":19204,"avg":153.6},{"tipo":"maquinaria","unitarios":260,"refs":2719,"avg":10.5},{"tipo":"outro","unitarios":4,"refs":43,"avg":10.8}]},"ine":[["2000-01",65.28,73.89,52.96],["2000-02",65.0,73.29,53.13],["2000-03",65.42,73.87,53.32],["2000-04",64.47,72.06,53.59],["2000-05",64.68,72.35,53.7],["2000-06",64.69,72.23,53.89],["2000-07",64.83,72.34,54.07],["2000-08",64.61,71.86,54.2],["2000-09",64.58,71.73,54.33],["2000-10",64.85,72.18,54.35],["2000-11",64.94,72.13,54.63],["2000-12",64.91,71.96,54.79],["2001-01",63.81,69.97,54.98],["2001-02",63.8,69.81,55.16],["2001-03",63.94,69.91,55.36],["2001-04",64.93,71.42,55.63],["2001-05",64.97,71.41,55.72],["2001-06",65.16,71.62,55.89],["2001-07",65.7,72.43,56.05],["2001-08",65.67,72.25,56.24],["2001-09",65.53,71.87,56.42],["2001-10",65.61,71.95,56.5],["2001-11",65.53,71.52,56.92],["2001-12",65.53,71.29,57.25],["2002-01",65.79,71.49,57.59],["2002-02",65.76,71.28,57.8],["2002-03",66.2,71.82,58.14],["2002-04",66.94,73.0,58.23],["2002-05",67.06,73.06,58.43],["2002-06",67.12,73.04,58.61],["2002-07",67.31,73.22,58.8],["2002-08",67.23,72.96,59.0],["2002-09",67.09,72.57,59.22],["2002-10",67.46,73.07,59.39],["2002-11",67.11,72.35,59.57],["2002-12",66.98,72.03,59.71],["2003-01",66.99,71.96,59.84],["2003-02",67.28,72.37,59.97],["2003-03",67.56,72.76,60.09],["2003-04",68.23,73.78,60.27],["2003-05",68.07,73.47,60.33],["2003-06",67.66,72.69,60.43],["2003-07",67.7,72.65,60.6],["2003-08",67.6,72.4,60.69],["2003-09",67.63,72.36,60.84],["2003-10",67.73,72.45,60.96],["2003-11",67.5,71.94,61.11],["2003-12",67.54,71.9,61.25],["2004-01",67.64,72.02,61.33],["2004-02",68.16,72.81,61.46],["2004-03",69.48,75.03,61.51],["2004-04",71.17,77.79,61.68],["2004-05",71.01,77.34,61.92],["2004-06",70.98,77.07,62.23],["2004-07",71.17,77.12,62.63],["2004-08",70.88,76.63,62.62],["2004-09",70.93,76.67,62.69],["2004-10",71.63,77.8,62.76],["2004-11",71.14,76.85,62.93],["2004-12",70.92,76.35,63.11],["2005-01",70.32,75.29,63.18],["2005-02",70.51,75.27,63.66],["2005-03",70.66,75.23,64.08],["2005-04",71.53,76.5,64.38],["2005-05",71.6,76.38,64.72],["2005-06",71.41,75.82,65.06],["2005-07",72.1,76.7,65.48],["2005-08",72.42,77.14,65.62],["2005-09",72.34,76.87,65.82],["2005-10",73.01,77.85,66.03],["2005-11",72.82,77.44,66.17],["2005-12",72.37,76.56,66.31],["2006-01",72.19,76.25,66.33],["2006-02",72.44,76.31,66.85],["2006-03",72.9,76.85,67.18],["2006-04",74.51,79.2,67.73],["2006-05",74.63,79.54,67.54],["2006-06",74.57,79.47,67.49],["2006-07",74.82,79.9,67.49],["2006-08",74.76,79.61,67.76],["2006-09",74.5,78.94,68.06],["2006-10",74.97,79.54,68.37],["2006-11",74.82,79.08,68.65],["2006-12",74.7,78.67,68.94],["2007-01",74.77,78.66,69.12],["2007-02",74.62,78.3,69.28],["2007-03",75.11,79.12,69.3],["2007-04",76.61,81.52,69.51],["2007-05",77.46,82.78,69.77],["2007-06",77.17,82.03,70.14],["2007-07",77.49,82.3,70.53],["2007-08",77.28,81.79,70.75],["2007-09",77.16,81.43,70.97],["2007-10",77.59,82.01,71.18],["2007-11",77.63,81.96,71.36],["2007-12",77.66,81.88,71.54],["2008-01",78.05,82.44,71.67],["2008-02",78.87,83.62,72.0],["2008-03",79.52,84.48,72.35],["2008-04",81.17,87.16,72.54],["2008-05",82.22,88.72,72.85],["2008-06",83.29,90.33,73.15],["2008-07",84.48,92.16,73.43],["2008-08",83.82,90.91,73.61],["2008-09",82.5,88.56,73.75],["2008-10",82.26,88.05,73.89],["2008-11",80.99,85.79,74.04],["2008-12",80.35,84.6,74.19],["2009-01",79.64,83.25,74.39],["2009-02",79.35,82.65,74.54],["2009-03",78.8,81.59,74.71],["2009-04",78.92,81.58,75.0],["2009-05",79.62,82.63,75.2],["2009-06",79.64,82.47,75.48],["2009-07",79.88,82.7,75.72],["2009-08",79.97,82.7,75.97],["2009-09",79.87,82.38,76.17],["2009-10",80.18,82.76,76.37],["2009-11",80.15,82.55,76.59],["2009-12",80.01,82.16,76.82],["2010-01",79.72,81.39,77.22],["2010-02",79.84,81.54,77.29],["2010-03",80.13,81.9,77.48],["2010-04",81.12,83.37,77.79],["2010-05",81.12,83.44,77.69],["2010-06",81.09,83.4,77.66],["2010-07",81.27,83.77,77.59],["2010-08",81.33,83.77,77.72],["2010-09",81.32,83.68,77.82],["2010-10",81.53,83.98,77.91],["2010-11",81.58,83.99,78.03],["2010-12",81.7,84.09,78.15],["2011-01",81.94,84.2,78.6],["2011-02",81.81,84.16,78.34],["2011-03",81.95,84.39,78.33],["2011-04",81.94,84.33,78.42],["2011-05",82.26,84.88,78.38],["2011-06",81.84,84.17,78.4],["2011-07",82.24,84.86,78.38],["2011-08",82.14,84.58,78.55],["2011-09",82.28,84.72,78.68],["2011-10",82.43,84.88,78.81],["2011-11",82.24,84.48,78.92],["2011-12",82.23,84.36,79.07],["2012-01",82.61,84.63,79.6],["2012-02",82.13,84.06,79.24],["2012-03",82.15,84.17,79.15],["2012-04",82.38,84.53,79.18],["2012-05",82.24,84.21,79.3],["2012-06",82.47,84.49,79.47],["2012-07",83.04,85.32,79.65],["2012-08",82.85,84.92,79.75],["2012-09",82.81,84.81,79.83],["2012-10",82.8,84.74,79.92],["2012-11",83.06,85.08,80.04],["2012-12",83.16,85.06,80.32],["2013-01",83.65,85.45,80.96],["2013-02",83.62,85.58,80.7],["2013-03",83.77,85.79,80.75],["2013-04",83.67,85.75,80.56],["2013-05",83.64,85.63,80.67],["2013-06",83.63,85.57,80.74],["2013-07",83.88,85.91,80.85],["2013-08",83.72,85.68,80.8],["2013-09",83.76,85.74,80.8],["2013-10",83.74,85.69,80.82],["2013-11",83.72,85.64,80.86],["2013-12",83.72,85.54,80.98],["2014-01",84.05,85.77,81.45],["2014-02",84.1,85.81,81.54],["2014-03",84.22,85.96,81.61],["2014-04",84.36,86.06,81.82],["2014-05",84.09,85.72,81.62],["2014-06",83.89,85.45,81.52],["2014-07",84.23,85.75,81.94],["2014-08",84.37,86.16,81.66],["2014-09",84.3,86.08,81.62],["2014-10",84.45,86.39,81.55],["2014-11",84.5,86.55,81.46],["2014-12",84.73,86.53,82.02],["2015-01",84.27,87.03,80.19],["2015-02",84.87,87.46,81.04],["2015-03",85.04,87.58,81.29],["2015-04",85.23,87.8,81.44],["2015-05",85.43,87.89,81.8],["2015-06",85.61,88.11,81.89],["2015-07",85.51,88.07,81.72],["2015-08",85.55,88.01,81.9],["2015-09",85.6,87.94,82.12],["2015-10",85.39,87.62,82.09],["2015-11",85.54,87.77,82.22],["2015-12",85.59,87.65,82.5],["2016-01",85.67,88.4,81.64],["2016-02",85.89,88.38,82.2],["2016-03",85.84,88.37,82.09],["2016-04",86.44,88.49,83.39],["2016-05",86.49,88.82,83.04],["2016-06",86.55,88.89,83.08],["2016-07",86.39,88.83,82.76],["2016-08",86.64,89.03,83.1],["2016-09",86.26,88.42,83.05],["2016-10",86.55,88.7,83.34],["2016-11",86.54,88.71,83.31],["2016-12",86.67,88.89,83.38],["2017-01",87.15,89.55,83.57],["2017-02",87.36,89.64,83.96],["2017-03",87.52,89.79,84.15],["2017-04",87.7,89.99,84.3],["2017-05",87.61,89.68,84.5],["2017-06",87.72,89.43,85.14],["2017-07",88.15,90.03,85.33],["2017-08",88.12,89.97,85.33],["2017-09",88.16,89.95,85.48],["2017-10",88.24,89.95,85.64],["2017-11",88.58,90.16,86.17],["2017-12",88.35,89.84,86.08],["2018-01",88.54,90.23,85.98],["2018-02",88.92,90.77,86.13],["2018-03",89.06,90.76,86.49],["2018-04",89.39,90.86,87.14],["2018-05",89.55,91.09,87.2],["2018-06",90.19,91.11,88.72],["2018-07",90.57,91.1,89.66],["2018-08",90.34,91.03,89.2],["2018-09",89.98,91.13,88.19],["2018-10",90.09,91.19,88.39],["2018-11",91.04,91.32,90.49],["2018-12",90.95,91.35,90.22],["2019-01",90.57,91.36,89.31],["2019-02",90.91,91.66,89.69],["2019-03",91.18,91.66,90.33],["2019-04",91.62,91.87,91.1],["2019-05",91.9,92.12,91.42],["2019-06",92.02,91.64,92.39],["2019-07",92.63,91.67,93.84],["2019-08",92.15,91.58,92.81],["2019-09",92.15,91.8,92.49],["2019-10",92.32,91.73,93.0],["2019-11",93.42,92.12,95.1],["2019-12",92.96,92.22,93.85],["2020-01",94.03,93.29,94.92],["2020-02",94.05,93.23,95.04],["2020-03",92.77,92.81,92.55],["2020-04",91.97,92.6,90.91],["2020-05",92.64,92.58,92.55],["2020-06",93.14,92.33,94.13],["2020-07",94.66,92.56,97.49],["2020-08",94.51,92.86,96.7],["2020-09",94.29,92.57,96.57],["2020-10",94.49,92.93,96.52],["2020-11",94.99,93.19,97.38],["2020-12",95.02,93.77,96.63],["2021-01",95.82,95.48,96.25],["2021-02",96.5,95.51,97.78],["2021-03",97.01,95.76,98.61],["2021-04",97.7,96.59,99.13],["2021-05",99.55,99.41,99.73],["2021-06",100.22,100.34,100.06],["2021-07",100.96,101.78,99.9],["2021-08",101.3,102.09,100.28],["2021-09",101.4,101.66,101.06],["2021-10",102.3,102.72,101.77],["2021-11",103.83,104.64,102.8],["2021-12",103.42,104.03,102.63],["2022-01",104.58,107.48,100.86],["2022-02",106.49,108.44,103.99],["2022-03",109.69,113.63,104.63],["2022-04",112.67,118.49,105.2],["2022-05",113.13,118.82,105.84],["2022-06",113.12,118.2,106.6],["2022-07",113.98,119.32,107.13],["2022-08",113.62,118.6,107.23],["2022-09",114.43,119.94,107.37],["2022-10",114.59,119.83,107.87],["2022-11",114.81,119.22,109.15],["2022-12",114.79,118.9,109.52],["2023-01",116.13,118.35,113.29],["2023-02",116.4,118.81,113.32],["2023-03",116.55,118.91,113.52],["2023-04",116.19,118.28,113.52],["2023-05",116.29,117.99,114.12],["2023-06",116.36,117.26,115.21],["2023-07",116.39,117.59,114.86],["2023-08",116.33,117.78,114.48],["2023-09",116.85,117.9,115.51],["2023-10",116.37,117.04,115.52],["2023-11",117.6,117.21,118.09],["2023-12",116.8,116.26,117.5],["2024-01",118.89,117.47,120.7],["2024-02",119.4,118.43,120.65],["2024-03",119.21,117.53,121.36],["2024-04",120.08,117.88,122.91],["2024-05",120.4,117.6,123.99],["2024-06",120.58,117.29,124.81],["2024-07",120.31,117.04,124.51],["2024-08",120.95,117.44,125.44],["2024-09",120.7,117.14,125.26],["2024-10",121.22,116.99,126.65],["2024-11",121.52,116.98,127.35],["2024-12",121.7,116.94,127.8],["2025-01",123.03,117.94,129.56],["2025-02",123.2,118.41,129.34],["2025-03",123.68,118.48,130.35],["2025-04",124.52,118.87,131.77],["2025-05",124.84,118.88,132.48],["2025-06",125.27,118.5,133.94],["2025-07",125.96,118.97,134.93],["2025-08",125.44,118.6,134.22],["2025-09",126.34,118.81,136.0],["2025-10",126.65,118.52,137.07],["2025-11",127.42,118.41,138.97],["2025-12",126.59,118.11,137.46],["2026-01",128.09,119.26,139.42],["2026-02",129.16,120.42,140.37],["2026-03",130.97,123.17,140.98],["2026-04",132.09,124.9,141.31],["2026-05",133.49,126.51,142.45],["2026-06",134.49,126.15,145.18],["2026-07",134.19,126.52,144.03],["2026-08",134.61,126.87,144.54],["2026-09",135.68,127.34,146.38],["2026-10",136.16,127.66,147.06]],"profiles":[{"id":"reab","pt":"Reabilitação / Reboco e Pintura Interior","en":"Refurbishment / Interior Plaster & Paint","unit":"m²","basePrice":42.0,"mat":24,"mo":62,"mq":8,"cd":6},{"id":"alv","pt":"Alvenaria de Tijolo (Paredes Exteriores)","en":"Clay Brick Masonry (Exterior Walls)","unit":"m²","basePrice":58.0,"mat":48,"mo":40,"mq":6,"cd":6},{"id":"bet","pt":"Estrutura em Betão Armado (Laje / Vigas)","en":"Reinforced Concrete Frame (Slab / Beams)","unit":"m³","basePrice":395.0,"mat":54,"mo":30,"mq":10,"cd":6},{"id":"terr","pt":"Movimento de Terras / Escavação Mecânica","en":"Earthworks / Mechanical Excavation","unit":"m³","basePrice":18.5,"mat":6,"mo":24,"mq":64,"cd":6},{"id":"orc","pt":"Orçamento Global de Habitação Nova (Misto)","en":"New Residential Build (Blended Total)","unit":"m²","basePrice":1200.0,"mat":52,"mo":36,"mq":6,"cd":6}]};</script>
+  <script>
+(function () {
+  const DATA = window.__ARTICLE_DATA__;
+  if (!DATA) return;
+
+  const INE = DATA.ine; // [periodo, total, materiais, mao_de_obra]
+  const byPeriod = Object.create(null);
+  INE.forEach((r, i) => {
+    byPeriod[r[0]] = { idx: i, p: r[0], tot: r[1], mat: r[2], mo: r[3] };
+  });
+
+  const fmtDec = (v, dec, lang) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "-";
+    const s = Number(v).toFixed(dec);
+    return lang === "en" ? s : s.replace(".", ",");
+  };
+  const fmtSignedPct = (v, lang) => {
+    const sign = v > 0 ? "+" : "";
+    return `${sign}${fmtDec(v, 1, lang)}%`;
+  };
+  const fmtEur = (v, lang) => {
+    const s = fmtDec(v, 2, lang);
+    return lang === "en" ? `€${s}` : `${s} €`;
+  };
+  const fmtInt = (v, lang) => {
+    const s = Math.round(v).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : ".");
+  };
+
+  // Shared state across PT and EN panels
+  const state = {
+    baseIdx: byPeriod["2022-06"] ? byPeriod["2022-06"].idx : 0,
+    targetIdx: INE.length - 1,
+    chartMode: "rebase", // "index" | "rebase"
+    showTotal: true,
+    showMat: true,
+    showMo: true,
+    hoverIdx: INE.length - 1,
+
+    // Table 1: Split recalculation simulator
+    profileId: "reab",
+    basePrice: 42.0,
+    wMat: 24,
+    wMo: 62,
+    wMq: 8,
+    wCd: 6,
+    localMatAdj: 0, // % override on materials
+    localMoAdj: 0, // % override on labor
+  };
+
+  const PRESETS = [
+    { id: "all", b: "2000-01", t: "2026-10", pt: "2000–2026", en: "2000–2026" },
+    { id: "post", b: "2020-01", t: "2026-10", pt: "2020–2026", en: "2020–2026" },
+    { id: "mat", b: "2021-01", t: "2022-06", pt: "Choque Mat. 21–22", en: "Mat. Shock 21–22" },
+    { id: "mo", b: "2022-06", t: "2026-10", pt: "Choque MO 22–26", en: "Labor Shock 22–26" },
+  ];
+
+  const I18N = {
+    pt: {
+      reset: "Repor",
+      f1Kicker: "Figura 01 · Série Oficial INE ICCHN (322 Meses, varcd=0011748)",
+      f1Title: "Materiais vs. Mão de Obra: Duas Trajetórias Distintas (2000–2026)",
+      baseLbl: "Período base",
+      targetLbl: "Período alvo",
+      modeLbl: "Escala",
+      modeIdx: "Índice (2021=100)",
+      modeReb: "Base 100 no Início",
+      togMo: "Mão de obra",
+      togMat: "Materiais",
+      togTot: "Total",
+      kpiTot: "Total (Global)",
+      kpiMat: "Materiais",
+      kpiMo: "Mão de Obra",
+      hoverTxt: (r, b) => {
+        const dt = ((r[1] / b[1]) - 1) * 100;
+        const dm = ((r[2] / b[2]) - 1) * 100;
+        const dl = ((r[3] / b[3]) - 1) * 100;
+        return `Mês ${r[0]} (vs. ${b[0]}) · Total: ${fmtDec(r[1], 2, "pt")} (${fmtSignedPct(dt, "pt")}) · Materiais: ${fmtDec(r[2], 2, "pt")} (${fmtSignedPct(dm, "pt")}) · Mão de obra: ${fmtDec(r[3], 2, "pt")} (${fmtSignedPct(dl, "pt")})`;
+      },
+      f1Cap:
+        "Fonte oficial: INE ICCHN (varcd=0011748), série mensal contínua de jan/2000 a out/2026 (322 observações). Passe o cursor no gráfico para ler qualquer mês exato.",
+
+      t1Kicker: "Tabela Interativa · Simulador de Recálculo Híbrido (recalcular_artigo)",
+      t1Title: "Índice Único vs. Decomposição Separada + Ajuste Local de Fornecedor",
+      profLbl: "Perfil de obra (genérico)",
+      basePriceLbl: "Preço base (€/un)",
+      matAdjLbl: "Cotação local Mat.",
+      moAdjLbl: "Cotação local MO",
+      compHint: (m, l, q, c) => `Composição do perfil: Mat ${m}% · MO ${l}% · Maq ${q}% · Custos diretos ${c}% (recalculado sobre o novo subtotal)`,
+      cols: ["Parcela", "Peso", "Preço Base", "Fator Aplicado", "Índice Único", "Diferenciado + Local"],
+      rows: {
+        mat: "Materiais (mt*)",
+        mo: "Mão de obra (mo*)",
+        mq: "Maquinaria / Outros (mq*)",
+        cd: "Custos diretos (%)",
+        tot: "TOTAL FINAL",
+      },
+      kpiSingle: "Atualização Índice Único",
+      kpiSplit: "Recálculo Diferenciado",
+      kpiGap: "Erro do Atalho (Desvio)",
+      t1Note: (bP, tP, gPct, sPct) =>
+        `Período ativo: ${bP} → ${tP}. Índice global: ${fmtSignedPct(gPct, "pt")} | Composição diferenciada: ${fmtSignedPct(sPct, "pt")}. Perfis genéricos ilustrativos (zero dados proprietários).`,
+
+      f2Kicker: "Figura 02 · Alavancagem Relacional em v_unitarios (Base Interna Agregada)",
+      f2Title: "Quantos Artigos Compostos São Recalculados por 1 Único Recurso",
+      f2Cap:
+        "Métricas estruturais agregadas da base SQLite (10.681 artigos compostos, 66.194 linhas de decomposição, 6.826 recursos simples únicos em v_unitarios). Sem exposição de descrições ou preços de terceiros.",
+      typeNames: {
+        mao_de_obra: "Mão de Obra (mo*)",
+        maquinaria: "Maquinaria (mq*)",
+        material: "Materiais (mt*)",
+        outro: "Outros",
+      },
+      avgUnitLbl: "artigos / recurso",
+      refsLbl: "refs",
+      unitsLbl: "recursos",
+    },
+    en: {
+      reset: "Reset",
+      f1Kicker: "Figure 01 · Official INE ICCHN Series (322 Months, varcd=0011748)",
+      f1Title: "Materials vs. Labor: Two Distinct Trajectories (2000–2026)",
+      baseLbl: "Base month",
+      targetLbl: "Target month",
+      modeLbl: "Scale",
+      modeIdx: "Index (2021=100)",
+      modeReb: "Rebased to 100",
+      togMo: "Labor",
+      togMat: "Materials",
+      togTot: "Total",
+      kpiTot: "Headline (Total)",
+      kpiMat: "Materials",
+      kpiMo: "Labor",
+      hoverTxt: (r, b) => {
+        const dt = ((r[1] / b[1]) - 1) * 100;
+        const dm = ((r[2] / b[2]) - 1) * 100;
+        const dl = ((r[3] / b[3]) - 1) * 100;
+        return `Month ${r[0]} (vs. ${b[0]}) · Total: ${fmtDec(r[1], 2, "en")} (${fmtSignedPct(dt, "en")}) · Materials: ${fmtDec(r[2], 2, "en")} (${fmtSignedPct(dm, "en")}) · Labor: ${fmtDec(r[3], 2, "en")} (${fmtSignedPct(dl, "en")})`;
+      },
+      f1Cap:
+        "Official source: INE ICCHN (varcd=0011748), continuous monthly series from Jan 2000 to Oct 2026 (322 observations). Hover across the chart to inspect any month.",
+
+      t1Kicker: "Interactive Table · Split Recalculation Simulator (recalcular_artigo)",
+      t1Title: "Single Headline Index vs. Split Breakdown + Local Supplier Override",
+      profLbl: "Generic work profile",
+      basePriceLbl: "Base price (€/unit)",
+      matAdjLbl: "Local Mat. quote",
+      moAdjLbl: "Local Labor rate",
+      compHint: (m, l, q, c) => `Profile mix: Mat ${m}% · Labor ${l}% · Equip ${q}% · Indirect charges ${c}% (recomputed on updated subtotal)`,
+      cols: ["Component", "Share", "Base Price", "Factor Applied", "Single Index", "Split + Local"],
+      rows: {
+        mat: "Materials (mt*)",
+        mo: "Labor (mo*)",
+        mq: "Equipment / Other (mq*)",
+        cd: "Indirect charges (%)",
+        tot: "FINAL TOTAL",
+      },
+      kpiSingle: "Single Index Update",
+      kpiSplit: "Split Recalculation",
+      kpiGap: "Shortcut Error (Gap)",
+      t1Note: (bP, tP, gPct, sPct) =>
+        `Active window: ${bP} → ${tP}. Headline index: ${fmtSignedPct(gPct, "en")} | Split breakdown: ${fmtSignedPct(sPct, "en")}. Generic illustrative profiles (zero proprietary price books).`,
+
+      f2Kicker: "Figure 02 · Relational Leverage in v_unitarios (Aggregate Metrics)",
+      f2Title: "How Many Composite Articles Recalculate from 1 Simple Resource",
+      f2Cap:
+        "Aggregate structural metrics from the SQLite database (10,681 composite articles, 66,194 breakdown rows, 6,826 unique simple resources in v_unitarios). Zero third-party descriptions or prices exposed.",
+      typeNames: {
+        mao_de_obra: "Labor (mo*)",
+        maquinaria: "Equipment (mq*)",
+        material: "Materials (mt*)",
+        outro: "Other",
+      },
+      avgUnitLbl: "articles / resource",
+      refsLbl: "refs",
+      unitsLbl: "resources",
+    },
+  };
+
+  function getPeriodOptionsHtml() {
+    return INE.map((r, i) => `<option value="${i}">${r[0]}</option>`).join("");
+  }
+
+  // ==================== WIDGET 1: 322-MONTH INE ICCHN EXPLORER ====================
+  const fig1Hosts = [];
+
+  function mountFig1(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    host.innerHTML = `
+      <figure class="ix-panel">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${t.f1Kicker}</div>
+            <div class="fig-title">${t.f1Title}</div>
+          </div>
+          <button type="button" class="ix-reset" data-act="reset">${t.reset}</button>
+        </div>
+        <div class="ix-controls">
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.baseLbl}</span>
+            <select class="ix-num" data-role="sel-base">${getPeriodOptionsHtml()}</select>
+          </div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.targetLbl}</span>
+            <select class="ix-num" data-role="sel-target">${getPeriodOptionsHtml()}</select>
+          </div>
+          <div class="ix-ctrl ix-ctrl-seg">
+            <span>${t.modeLbl}</span>
+            <div class="ix-seg">
+              <button type="button" data-mode="index">${t.modeIdx}</button>
+              <button type="button" data-mode="rebase">${t.modeReb}</button>
+            </div>
+          </div>
+          <div class="ix-ctrl" style="flex:1 1 240px">
+            <span>Presets</span>
+            <div class="ix-presets">
+              ${PRESETS.map((p) => `<button type="button" data-preset="${p.id}">${p[lang]}</button>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="ix-live-stats" data-role="kpis"></div>
+        <div class="ix-toggles">
+          <button type="button" class="ix-tog active red" data-tog="showMo"><span class="dot-red"></span>${t.togMo}</button>
+          <button type="button" class="ix-tog active" data-tog="showMat"><span class="dot-ink"></span>${t.togMat}</button>
+          <button type="button" class="ix-tog active" data-tog="showTotal"><span class="dot-grey"></span>${t.togTot}</button>
+        </div>
+        <div class="ix-readout-sm" data-role="readout"></div>
+        <div data-role="chart"></div>
+        <figcaption>${t.f1Cap}</figcaption>
+      </figure>
+    `;
+
+    host.querySelector('[data-role="sel-base"]').addEventListener("change", (e) => {
+      const v = Number(e.target.value);
+      state.baseIdx = Math.min(v, state.targetIdx - 1);
+      if (state.baseIdx < 0) state.baseIdx = 0;
+      updateAll();
+    });
+    host.querySelector('[data-role="sel-target"]').addEventListener("change", (e) => {
+      const v = Number(e.target.value);
+      state.targetIdx = Math.max(v, state.baseIdx + 1);
+      if (state.targetIdx >= INE.length) state.targetIdx = INE.length - 1;
+      state.hoverIdx = state.targetIdx;
+      updateAll();
+    });
+    host.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.chartMode = btn.dataset.mode;
+        updateAllFig1();
+      });
+    });
+    host.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pr = PRESETS.find((x) => x.id === btn.dataset.preset);
+        if (!pr) return;
+        state.baseIdx = byPeriod[pr.b].idx;
+        state.targetIdx = byPeriod[pr.t].idx;
+        state.hoverIdx = state.targetIdx;
+        updateAll();
+      });
+    });
+    host.querySelectorAll("[data-tog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state[btn.dataset.tog] = !state[btn.dataset.tog];
+        updateAllFig1();
+      });
+    });
+    host.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      state.baseIdx = byPeriod["2022-06"].idx;
+      state.targetIdx = INE.length - 1;
+      state.chartMode = "rebase";
+      state.showTotal = true;
+      state.showMat = true;
+      state.showMo = true;
+      state.hoverIdx = INE.length - 1;
+      updateAll();
+    });
+
+    fig1Hosts.push(host);
+  }
+
+  function updateAllFig1() {
+    const bRow = INE[state.baseIdx];
+    const tRow = INE[state.targetIdx];
+    const dTot = (tRow[1] / bRow[1] - 1) * 100;
+    const dMat = (tRow[2] / bRow[2] - 1) * 100;
+    const dMo = (tRow[3] / bRow[3] - 1) * 100;
+
+    const slice = INE.slice(state.baseIdx, state.targetIdx + 1);
+    const normVal = (val, base) => (state.chartMode === "rebase" ? (val / base) * 100 : val);
+
+    const allVals = [];
+    slice.forEach((r) => {
+      if (state.showTotal) allVals.push(normVal(r[1], bRow[1]));
+      if (state.showMat) allVals.push(normVal(r[2], bRow[2]));
+      if (state.showMo) allVals.push(normVal(r[3], bRow[3]));
+    });
+    const minY = allVals.length ? Math.floor((Math.min(...allVals) - 2) / 5) * 5 : 90;
+    const maxY = allVals.length ? Math.ceil((Math.max(...allVals) + 2) / 5) * 5 : 150;
+    const spanY = Math.max(5, maxY - minY);
+
+    const W = 740;
+    const H = 240;
+    const padL = 44;
+    const padR = 20;
+    const padT = 18;
+    const padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const xOf = (localI) => padL + (slice.length <= 1 ? 0 : (localI / (slice.length - 1)) * plotW);
+    const yOf = (v) => padT + plotH - ((v - minY) / spanY) * plotH;
+
+    const makePath = (colIdx) =>
+      slice
+        .map((r, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(normVal(r[colIdx], bRow[colIdx])).toFixed(1)}`)
+        .join(" ");
+
+    const hIdxGlobal = Math.max(state.baseIdx, Math.min(state.targetIdx, state.hoverIdx));
+    const hLocal = hIdxGlobal - state.baseIdx;
+    const hRow = INE[hIdxGlobal];
+    const hx = xOf(hLocal);
+
+    fig1Hosts.forEach((host) => {
+      const lang = host.dataset.wlang || "pt";
+      const t = I18N[lang];
+      host.querySelector('[data-role="sel-base"]').value = String(state.baseIdx);
+      host.querySelector('[data-role="sel-target"]').value = String(state.targetIdx);
+      host.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === state.chartMode);
+      });
+      host.querySelectorAll("[data-preset]").forEach((btn) => {
+        const pr = PRESETS.find((x) => x.id === btn.dataset.preset);
+        btn.classList.toggle("active", pr && byPeriod[pr.b].idx === state.baseIdx && byPeriod[pr.t].idx === state.targetIdx);
+      });
+      host.querySelectorAll("[data-tog]").forEach((btn) => {
+        btn.classList.toggle("active", Boolean(state[btn.dataset.tog]));
+      });
+
+      host.querySelector('[data-role="kpis"]').innerHTML = `
+        <div class="ix-stat"><span>${t.kpiTot} (${bRow[0]}→${tRow[0]})</span><strong>${fmtSignedPct(dTot, lang)}</strong></div>
+        <div class="ix-stat"><span>${t.kpiMat}</span><strong>${fmtSignedPct(dMat, lang)}</strong></div>
+        <div class="ix-stat red"><span>${t.kpiMo}</span><strong>${fmtSignedPct(dMo, lang)}</strong></div>
+      `;
+      host.querySelector('[data-role="readout"]').textContent = t.hoverTxt(hRow, bRow);
+
+      const grid = [0, 0.25, 0.5, 0.75, 1]
+        .map((f) => {
+          const val = minY + spanY * f;
+          const y = yOf(val);
+          return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e6ea" stroke-width="1"/>
+                  <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#5b6472">${Math.round(val)}</text>`;
+        })
+        .join("");
+
+      const xTickIndices = [0, Math.floor((slice.length - 1) * 0.25), Math.floor((slice.length - 1) * 0.5), Math.floor((slice.length - 1) * 0.75), slice.length - 1];
+      const uniqXTicks = Array.from(new Set(xTickIndices));
+      const xLabels = uniqXTicks
+        .map((i) => `<text x="${xOf(i)}" y="${H - 10}" text-anchor="middle" font-size="9" font-weight="700" fill="#5b6472">${slice[i][0]}</text>`)
+        .join("");
+
+      const baseLine = state.chartMode === "rebase" && minY < 100 && maxY > 100
+        ? `<line x1="${padL}" y1="${yOf(100)}" x2="${W - padR}" y2="${yOf(100)}" stroke="#9ca3af" stroke-dasharray="4,3" stroke-width="1"/>`
+        : "";
+
+      const wrap = host.querySelector('[data-role="chart"]');
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;border:1px solid #e4e6ea;background:#ffffff;cursor:crosshair" data-role="svg-el">
+          ${grid}
+          ${baseLine}
+          <line x1="${hx}" y1="${padT}" x2="${hx}" y2="${padT + plotH}" stroke="#0a0a0a" stroke-dasharray="3,3" stroke-width="1" opacity="0.5"/>
+          ${state.showTotal ? `<path d="${makePath(1)}" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="4,2"/>` : ""}
+          ${state.showMat ? `<path d="${makePath(2)}" fill="none" stroke="#0a0a0a" stroke-width="2.2"/>` : ""}
+          ${state.showMo ? `<path d="${makePath(3)}" fill="none" stroke="#e13b47" stroke-width="2.4"/>` : ""}
+          ${state.showTotal ? `<circle cx="${hx}" cy="${yOf(normVal(hRow[1], bRow[1]))}" r="3.2" fill="#6b7280" stroke="#fff" stroke-width="1"/>` : ""}
+          ${state.showMat ? `<circle cx="${hx}" cy="${yOf(normVal(hRow[2], bRow[2]))}" r="3.8" fill="#0a0a0a" stroke="#fff" stroke-width="1"/>` : ""}
+          ${state.showMo ? `<circle cx="${hx}" cy="${yOf(normVal(hRow[3], bRow[3]))}" r="4.2" fill="#e13b47" stroke="#fff" stroke-width="1"/>` : ""}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#0a0a0a" stroke-width="1.2"/>
+          ${xLabels}
+        </svg>
+      `;
+
+      const svgEl = wrap.querySelector('[data-role="svg-el"]');
+      svgEl.addEventListener("mousemove", (e) => {
+        const rect = svgEl.getBoundingClientRect();
+        const relX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * W;
+        const frac = Math.max(0, Math.min(1, (relX - padL) / plotW));
+        const nextIdx = state.baseIdx + Math.round(frac * (slice.length - 1));
+        if (nextIdx !== state.hoverIdx) {
+          state.hoverIdx = nextIdx;
+          updateAllFig1();
+        }
+      });
+    });
+  }
+
+  // ==================== WIDGET 2: SPLIT RECALCULATION SIMULATOR ====================
+  const table1Hosts = [];
+
+  function mountTable1(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    host.innerHTML = `
+      <div class="ix-panel">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${t.t1Kicker}</div>
+            <div class="fig-title">${t.t1Title}</div>
+          </div>
+          <button type="button" class="ix-reset" data-act="reset">${t.reset}</button>
+        </div>
+        <div class="ix-controls">
+          <div class="ix-ctrl" style="flex:1 1 250px">
+            <span>${t.profLbl}</span>
+            <select class="ix-num" data-role="sel-prof">
+              ${DATA.profiles.map((p) => `<option value="${p.id}">${p[lang]}</option>`).join("")}
+            </select>
+          </div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.basePriceLbl}</span>
+            <input type="number" class="ix-num" min="1" max="50000" step="1" data-role="in-bp" value="${state.basePrice}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.matAdjLbl}: <strong data-role="lbl-ma">0%</strong></span>
+            <input type="range" min="-20" max="25" step="1" data-role="sl-ma" value="${state.localMatAdj}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.moAdjLbl}: <strong data-role="lbl-la">0%</strong></span>
+            <input type="range" min="-15" max="30" step="1" data-role="sl-la" value="${state.localMoAdj}" />
+          </div>
+        </div>
+        <div class="ix-live-stats" data-role="kpis"></div>
+        <div class="ix-readout-sm" data-role="comp"></div>
+        <div class="table-wrap" style="margin-top:10px;margin-bottom:8px">
+          <table>
+            <thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+            <tbody data-role="tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" style="margin-bottom:0" data-role="note"></p>
+      </div>
+    `;
+
+    host.querySelector('[data-role="sel-prof"]').addEventListener("change", (e) => {
+      const p = DATA.profiles.find((x) => x.id === e.target.value);
+      if (!p) return;
+      state.profileId = p.id;
+      state.basePrice = p.basePrice;
+      state.wMat = p.mat;
+      state.wMo = p.mo;
+      state.wMq = p.mq;
+      state.wCd = p.cd;
+      updateAllTable1();
+    });
+    host.querySelector('[data-role="in-bp"]').addEventListener("input", (e) => {
+      const v = Number(e.target.value);
+      if (v > 0) {
+        state.basePrice = v;
+        updateAllTable1();
+      }
+    });
+    host.querySelector('[data-role="sl-ma"]').addEventListener("input", (e) => {
+      state.localMatAdj = Number(e.target.value);
+      updateAllTable1();
+    });
+    host.querySelector('[data-role="sl-la"]').addEventListener("input", (e) => {
+      state.localMoAdj = Number(e.target.value);
+      updateAllTable1();
+    });
+    host.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      const p = DATA.profiles[0];
+      state.profileId = p.id;
+      state.basePrice = p.basePrice;
+      state.wMat = p.mat;
+      state.wMo = p.mo;
+      state.wMq = p.mq;
+      state.wCd = p.cd;
+      state.localMatAdj = 0;
+      state.localMoAdj = 0;
+      updateAllTable1();
+    });
+
+    table1Hosts.push(host);
+  }
+
+  function updateAllTable1() {
+    const bRow = INE[state.baseIdx];
+    const tRow = INE[state.targetIdx];
+    const fTot = tRow[1] / bRow[1];
+    const fMat = tRow[2] / bRow[2];
+    const fMo = tRow[3] / bRow[3];
+
+    const fMatEff = fMat * (1 + state.localMatAdj / 100);
+    const fMoEff = fMo * (1 + state.localMoAdj / 100);
+
+    const directSum = state.wMat + state.wMo + state.wMq;
+    const cdPctOnDirect = state.wCd / Math.max(1, directSum);
+
+    const bpMat = state.basePrice * (state.wMat / 100);
+    const bpMo = state.basePrice * (state.wMo / 100);
+    const bpMq = state.basePrice * (state.wMq / 100);
+    const bpCd = state.basePrice * (state.wCd / 100);
+
+    // Single headline index
+    const sMat = bpMat * fTot;
+    const sMo = bpMo * fTot;
+    const sMq = bpMq * fTot;
+    const sCd = (sMat + sMo + sMq) * cdPctOnDirect;
+    const singleTot = sMat + sMo + sMq + sCd;
+
+    // Split + local overrides
+    const hMat = bpMat * fMatEff;
+    const hMo = bpMo * fMoEff;
+    const hMq = bpMq * fTot;
+    const hCd = (hMat + hMo + hMq) * cdPctOnDirect;
+    const splitTot = hMat + hMo + hMq + hCd;
+
+    const gapEur = singleTot - splitTot;
+    const gapPct = ((singleTot - splitTot) / Math.max(0.01, splitTot)) * 100;
+
+    table1Hosts.forEach((host) => {
+      const lang = host.dataset.wlang || "pt";
+      const t = I18N[lang];
+      host.querySelector('[data-role="sel-prof"]').value = state.profileId;
+      const bpEl = host.querySelector('[data-role="in-bp"]');
+      if (document.activeElement !== bpEl) bpEl.value = state.basePrice;
+      host.querySelector('[data-role="sl-ma"]').value = state.localMatAdj;
+      host.querySelector('[data-role="sl-la"]').value = state.localMoAdj;
+      host.querySelector('[data-role="lbl-ma"]').textContent = fmtSignedPct(state.localMatAdj, lang);
+      host.querySelector('[data-role="lbl-la"]').textContent = fmtSignedPct(state.localMoAdj, lang);
+
+      host.querySelector('[data-role="kpis"]').innerHTML = `
+        <div class="ix-stat"><span>${t.kpiSingle}</span><strong>${fmtEur(singleTot, lang)}</strong></div>
+        <div class="ix-stat"><span>${t.kpiSplit}</span><strong>${fmtEur(splitTot, lang)}</strong></div>
+        <div class="ix-stat${gapEur < -0.05 ? " red" : ""}"><span>${t.kpiGap}</span><strong>${gapEur > 0 ? "+" : ""}${fmtEur(gapEur, lang)} (${fmtSignedPct(gapPct, lang)})</strong></div>
+      `;
+      host.querySelector('[data-role="comp"]').textContent = t.compHint(state.wMat, state.wMo, state.wMq, state.wCd);
+
+      host.querySelector('[data-role="tbody"]').innerHTML = `
+        <tr>
+          <td>${t.rows.mat}</td><td>${state.wMat}%</td><td>${fmtEur(bpMat, lang)}</td>
+          <td>×${fmtDec(fMatEff, 4, lang)}</td><td>${fmtEur(sMat, lang)}</td><td>${fmtEur(hMat, lang)}</td>
+        </tr>
+        <tr>
+          <td>${t.rows.mo}</td><td>${state.wMo}%</td><td>${fmtEur(bpMo, lang)}</td>
+          <td>×${fmtDec(fMoEff, 4, lang)}</td><td>${fmtEur(sMo, lang)}</td><td>${fmtEur(hMo, lang)}</td>
+        </tr>
+        <tr>
+          <td>${t.rows.mq}</td><td>${state.wMq}%</td><td>${fmtEur(bpMq, lang)}</td>
+          <td>×${fmtDec(fTot, 4, lang)}</td><td>${fmtEur(sMq, lang)}</td><td>${fmtEur(hMq, lang)}</td>
+        </tr>
+        <tr>
+          <td>${t.rows.cd}</td><td>${state.wCd}%</td><td>${fmtEur(bpCd, lang)}</td>
+          <td>${fmtDec(cdPctOnDirect * 100, 1, lang)}%</td><td>${fmtEur(sCd, lang)}</td><td>${fmtEur(hCd, lang)}</td>
+        </tr>
+        <tr style="border-top:2px solid #0a0a0a;font-weight:900">
+          <td>${t.rows.tot}</td><td>100%</td><td>${fmtEur(state.basePrice, lang)}</td>
+          <td>-</td><td>${fmtEur(singleTot, lang)}</td><td class="${gapEur < -0.05 ? "num-red" : ""}">${fmtEur(splitTot, lang)}</td>
+        </tr>
+      `;
+      host.querySelector('[data-role="note"]').textContent = t.t1Note(
+        bRow[0],
+        tRow[0],
+        (fTot - 1) * 100,
+        ((splitTot / state.basePrice) - 1) * 100
+      );
+    });
+  }
+
+  // ==================== WIDGET 3: v_unitarios LEVERAGE ====================
+  function mountFig2(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    const items = DATA.meta.unitLeverage.slice().sort((a, b) => b.avg - a.avg);
+    const maxAvg = Math.max(...items.map((x) => x.avg), 1);
+
+    const barsHtml = items
+      .map((it) => {
+        const wPct = Math.max(4, (it.avg / maxAvg) * 100);
+        const isMo = it.tipo === "mao_de_obra";
+        const col = isMo ? "#e13b47" : "#0a0a0a";
+        return `
+          <div style="margin-bottom:13px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:0.8rem;margin-bottom:4px;gap:8px;flex-wrap:wrap">
+              <strong style="color:${isMo ? "#e13b47" : "#0a0a0a"}">${t.typeNames[it.tipo] || it.tipo}</strong>
+              <span style="color:#5b6472;font-variant-numeric:tabular-nums">
+                <strong>${fmtDec(it.avg, 1, lang)}</strong> ${t.avgUnitLbl} · ${fmtInt(it.unitarios, lang)} ${t.unitsLbl} → ${fmtInt(it.refs, lang)} ${t.refsLbl}
+              </span>
+            </div>
+            <div style="height:20px;width:100%;background:#f7f7f8;border:1px solid #e4e6ea">
+              <div style="height:100%;width:${wPct.toFixed(1)}%;background:${col}"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    host.innerHTML = `
+      <figure class="ix-panel">
+        <div class="fig-kicker">${t.f2Kicker}</div>
+        <div class="fig-title">${t.f2Title}</div>
+        <div style="margin-top:14px">${barsHtml}</div>
+        <figcaption>${t.f2Cap}</figcaption>
+      </figure>
+    `;
+  }
+
+  function updateAll() {
+    updateAllFig1();
+    updateAllTable1();
+  }
+
+  document.querySelectorAll('.ix-host[data-widget="fig1"]').forEach(mountFig1);
+  document.querySelectorAll('.ix-host[data-widget="table1"]').forEach(mountTable1);
+  document.querySelectorAll('.ix-host[data-widget="fig2"]').forEach(mountFig2);
+  updateAll();
+})();
+
+  </script>
+
+</body>
+</html>

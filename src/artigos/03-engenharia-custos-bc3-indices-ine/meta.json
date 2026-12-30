@@ -1,0 +1,75 @@
+{
+  "order": 3,
+  "slug": "engenharia-custos-bc3-indices-ine",
+  "date_iso": "2026-12-30",
+  "badge_pt": "Artigo #03",
+  "badge_en": "Article #03",
+  "eyebrow_pt": "Artigo #03 · Orçamentação, FIEBDC-3 (.BC3) & Índices INE",
+  "eyebrow_en": "Article #03 · Cost Engineering, FIEBDC-3 (.BC3) & INE Indices",
+  "page_title": "Porque Atualizar Orçamentos com Uma Única Taxa Falha | Tiago Rodrigues",
+  "page_title_en": "Why Updating Construction Budgets with a Single Inflation Rate Fails | Tiago Rodrigues",
+  "title_plain_pt": "Porque atualizar orçamentos de obra com uma única taxa de inflação falha (e a arquitetura que resolve isso)",
+  "title_plain_en": "Why updating construction budgets with a single inflation rate fails (and the architecture that fixes it)",
+  "title_html_pt": "Porque atualizar orçamentos com <span class='accent'>uma única taxa</span> falha (e a arquitetura que resolve isso)",
+  "title_html_en": "Why updating budgets with <span class='accent'>a single inflation rate</span> fails (and the architecture that fixes it)",
+  "lead_pt": "Ao longo de 322 meses oficiais do INE (2000 a 2026), materiais e mão de obra seguiram trajetórias opostas. Explico como substituir folhas de cálculo frágeis por um motor determinístico em SQLite WAL/FTS5 com importação nativa FIEBDC-3 (.BC3), preços locais auditados por triggers e recálculo diferenciado pelo ICCHN.",
+  "lead_en": "Across 322 official monthly observations from Portugal's statistics agency (INE, 2000 to 2026), materials and labor moved on very different trajectories. Here is how to replace fragile spreadsheets with a deterministic SQLite WAL/FTS5 engine featuring native FIEBDC-3 (.BC3) import, trigger-audited local supplier overrides, and split ICCHN recalculation.",
+  "summary_pt": "Série oficial completa do INE ICCHN (322 meses, 2000 a 2026): materiais dispararam +23,8% em 2021/2022 e estabilizaram; mão de obra subiu +38,0% desde junho de 2022. Tudo ligado a um motor SQLite WAL/FTS5 com parser nativo .BC3, 6 triggers de auditoria/pesquisa e zero dependências externas.",
+  "summary_en": "Full official INE ICCHN series (322 months, 2000 to 2026): materials surged +23.8% in 2021/2022 before flattening, while labor jumped +38.0% since June 2022. Built around a zero-dependency SQLite WAL/FTS5 engine with native .BC3 parsing, 6 search/audit triggers, and split cost recalculation.",
+  "date_read_pt": "30 de Dezembro de 2026 · 8 min de leitura",
+  "date_read_en": "December 30, 2026 · 8 min read",
+  "short_meta_pt": "Dez 2026 · 8 min · PT / EN",
+  "short_meta_en": "Dec 2026 · 8 min · PT / EN",
+  "og_title": "Porque atualizar orçamentos com uma única taxa falha (322 meses INE + .BC3)",
+  "og_description": "De 2022 a 2026 os materiais subiram +8,0% e a mão de obra +38,0%. Como desenhar um motor determinístico de custos em SQLite WAL/FTS5, .BC3 e ICCHN oficial.",
+  "og_image": "assets/og-artigo-03-cost-engine.png",
+  "tags": [
+    {"pt": "AEC Cost Engine", "en": "AEC Cost Engine"},
+    {"pt": "322 Meses INE (ICCHN)", "en": "322 Months INE (ICCHN)"},
+    {"pt": "SQLite WAL/FTS5 · .BC3", "en": "SQLite WAL/FTS5 · .BC3"}
+  ],
+  "kpis": [
+    {
+      "accent": true,
+      "value_pt": "+177,7%",
+      "value_en": "+177.7%",
+      "label_pt": "Subida da mão de obra no INE ICCHN (jan/2000 a out/2026) vs. +72,8% nos materiais",
+      "label_en": "Labor rise in official INE ICCHN (Jan 2000 to Oct 2026) vs. +72.8% for materials"
+    },
+    {
+      "accent": false,
+      "value_pt": "322 meses",
+      "value_en": "322 months",
+      "label_pt": "Série mensal oficial contínua (varcd=0011748) integrada via API JSON do INE",
+      "label_en": "Continuous official monthly series (varcd=0011748) synced via INE JSON API"
+    },
+    {
+      "accent": true,
+      "value_pt": "153,6×",
+      "value_en": "153.6×",
+      "label_pt": "Média de artigos impactados por cada ajuste de 1 custo horário (125 recursos MO → 19.204 refs)",
+      "label_en": "Average articles recalculated per single labor-rate update (125 labor items → 19,204 refs)"
+    }
+  ],
+  "cta": {
+    "title_pt": "Experimenta o motor BYOD diretamente no navegador",
+    "title_en": "Try the BYOD cost engine directly in your browser",
+    "desc_pt": "A edição pública sanitizada do AEC Cost Engine inclui um parser FIEBDC-3 (.BC3) ao vivo no navegador, consulta à série oficial ICCHN e código Python limpo (SQLite WAL/FTS5 + triggers de auditoria) pronto para os teus próprios catálogos.",
+    "desc_en": "The sanitized public edition of AEC Cost Engine includes an in-browser FIEBDC-3 (.BC3) parser, official ICCHN series lookup, and clean Python source code (SQLite WAL/FTS5 + audit triggers) ready for your own catalogs.",
+    "primary_pt": "Abrir AEC Cost Engine ↗",
+    "primary_en": "Launch AEC Cost Engine ↗",
+    "primary_url": "https://tiagojoaor.github.io/aec-cost-engine/",
+    "secondary": [
+      {
+        "pt": "Código Sanitizado no GitHub ↗",
+        "en": "Sanitized Code on GitHub ↗",
+        "url": "https://github.com/TiagoJoaoR/aec-cost-engine"
+      },
+      {
+        "pt": "Discutir no LinkedIn ↗",
+        "en": "Discuss on LinkedIn ↗",
+        "url": "https://www.linkedin.com/in/tiagojoaoar/"
+      }
+    ]
+  }
+}
