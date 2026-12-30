@@ -1,0 +1,75 @@
+{
+  "order": 2,
+  "slug": "visao-computacional-vlms-obra-real-155-dias",
+  "date_iso": "2026-12-30",
+  "badge_pt": "Artigo #02",
+  "badge_en": "Article #02",
+  "eyebrow_pt": "Artigo #02 · Visão Computacional, VLMs & Clima em Obra",
+  "eyebrow_en": "Article #02 · Computer Vision, VLMs & Jobsite Weather",
+  "page_title": "Visão Computacional e VLMs em Obra Real (155 Dias) | Tiago Rodrigues",
+  "page_title_en": "Computer Vision & VLMs on a Live Jobsite (155 Days) | Tiago Rodrigues",
+  "title_plain_pt": "Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias",
+  "title_plain_en": "Computer Vision and VLMs on a Live Jobsite: 5 lessons from a 155-day pilot",
+  "title_html_pt": "Visão Computacional e <span class='accent'>VLMs em Obra Real</span>: 5 lições de um piloto de 155 dias",
+  "title_html_en": "Computer Vision and <span class='accent'>VLMs on a Live Jobsite</span>: 5 lessons from a 155-day pilot",
+  "lead_pt": "Durante 155 dias de obra real (3.584 fotografias em 1080p), construí um pipeline em Python para transformar uma câmara fixa de estaleiro em métricas operacionais. O que funcionou fora do laboratório não foi um modelo maior, mas combinar OpenCV, YOLO11 + YOLO-World em mosaico 2x2, anonimização 100% local, VLMs e dados climáticos ERA5.",
+  "lead_en": "Across 155 days on a live construction site (3,584 1080p photos), I built a Python pipeline to turn a fixed jobsite camera into operational metrics. What actually worked outside the lab was not a bigger model, but combining OpenCV, a YOLO11 + YOLO-World 2x2 tiled ensemble, 100% local anonymization, VLMs, and ERA5 weather telemetry.",
+  "summary_pt": "Cinco lições de engenharia de um piloto contínuo de 155 dias com OpenCV (ORB/RANSAC e mapas CLAHE/Sobel/LAB), ensemble YOLO11m + YOLO-World em mosaico 2x2, privacidade local RGPD/LGPD, VLMs (Gemini/OpenAI/Ollama) e auditoria climática de betonagens (72h).",
+  "summary_en": "Five engineering lessons from a continuous 155-day field pilot combining OpenCV (ORB/RANSAC and CLAHE/Sobel/LAB maps), a 2x2 tiled YOLO11m + YOLO-World ensemble, 100% local GDPR/LGPD privacy masking, multimodal VLMs, and 72-hour concrete curing weather audits.",
+  "date_read_pt": "30 de Dezembro de 2026 · 7 min de leitura",
+  "date_read_en": "December 30, 2026 · 7 min read",
+  "short_meta_pt": "Dez 2026 · 7 min · PT / EN",
+  "short_meta_en": "Dec 2026 · 7 min · PT / EN",
+  "og_title": "Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias",
+  "og_description": "3.584 fotos 1080p, 5,67 px de desvio corrigido, ensemble YOLO11 + YOLO-World 2x2, privacidade local RGPD/LGPD, VLMs e alerta crítico de 58,9 mm pós-betonagem.",
+  "og_image": "assets/og-artigo-02-obralapse.png",
+  "tags": [
+    {"pt": "Obralapse CV", "en": "Obralapse CV"},
+    {"pt": "YOLO11 · YOLO-World · OpenCV", "en": "YOLO11 · YOLO-World · OpenCV"},
+    {"pt": "VLMs · RGPD/LGPD · ERA5", "en": "VLMs · GDPR/LGPD · ERA5"}
+  ],
+  "kpis": [
+    {
+      "accent": false,
+      "value_pt": "3.584 fotos",
+      "value_en": "3,584 photos",
+      "label_pt": "155 dias de obra real em 1080p (152 válidos após triagem IR/nevoeiro)",
+      "label_en": "155 live jobsite days at 1080p (152 valid after IR/fog screening)"
+    },
+    {
+      "accent": false,
+      "value_pt": "5,67 px",
+      "value_en": "5.67 px",
+      "label_pt": "Desvio médio de câmara corrigido por ORB + RANSAC (máx. 15,65 px; 2 capítulos)",
+      "label_en": "Mean camera drift corrected via ORB + RANSAC (max 15.65 px; 2 chapters)"
+    },
+    {
+      "accent": true,
+      "value_pt": "77,4%",
+      "value_en": "77.4%",
+      "label_pt": "Dias produtivos (120/155); alerta crítico de 58,9 mm nas 72h pós-betonagem (B03)",
+      "label_en": "Productive days (120/155); critical 58.9 mm rainfall alert 72h post-pour (B03)"
+    }
+  ],
+  "cta": {
+    "title_pt": "Testa o algoritmo diretamente no navegador",
+    "title_en": "Test the pipeline directly in your browser",
+    "desc_pt": "O laboratório público sanitizado do Obralapse CV corre o mapa de calor estrutural por zonas, a anonimização local RGPD/LGPD (inclusive sobre fotos próprias) e a consulta à API Open-Meteo ERA5 em tempo real.",
+    "desc_en": "The sanitized Obralapse CV browser lab runs the zone-based structural heatmap, local GDPR/LGPD anonymization (including on your own images), and live Open-Meteo ERA5 72-hour curing audits.",
+    "primary_pt": "Abrir Obralapse CV ↗",
+    "primary_en": "Launch Obralapse CV ↗",
+    "primary_url": "https://tiagojoaor.github.io/obralapse-cv/",
+    "secondary": [
+      {
+        "pt": "Código Sanitizado no GitHub ↗",
+        "en": "Sanitized Code on GitHub ↗",
+        "url": "https://github.com/TiagoJoaoR/obralapse-cv"
+      },
+      {
+        "pt": "Discutir no LinkedIn ↗",
+        "en": "Discuss on LinkedIn ↗",
+        "url": "https://www.linkedin.com/in/tiagojoaoar/"
+      }
+    ]
+  }
+}

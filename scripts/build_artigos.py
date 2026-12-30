@@ -1054,9 +1054,9 @@ def render_archive_page(articles: list[dict]) -> str:
         Artigos &amp; <span class="accent">Notas Técnicas</span>.
       </h1>
       <p class="page-lead"
-         data-pt="Ensaios técnicos preparados em paralelo com as minhas partilhas no LinkedIn. Cada texto parte de dados verificados, regras de engenharia civil e liga diretamente às ferramentas interativas do ecossistema."
-         data-en="Technical essays written alongside my LinkedIn posts. Each piece is grounded in audited datasets, civil engineering rules, and links directly to the live interactive tools in this ecosystem.">
-        Ensaios técnicos preparados em paralelo com as minhas partilhas no LinkedIn. Cada texto parte de dados verificados, regras de engenharia civil e liga diretamente às ferramentas interativas do ecossistema.
+         data-pt="Ensaios técnicos sobre engenharia civil, dados e IA aplicada em campo. Cada texto parte de dados verificados, regras reais de obra e liga diretamente às ferramentas interativas do ecossistema."
+         data-en="Technical essays on civil engineering, data, and applied AI in the field. Each piece is grounded in audited datasets, real jobsite rules, and links directly to the live interactive tools in this ecosystem.">
+        Ensaios técnicos sobre engenharia civil, dados e IA aplicada em campo. Cada texto parte de dados verificados, regras reais de obra e liga diretamente às ferramentas interativas do ecossistema.
       </p>
     </header>
 

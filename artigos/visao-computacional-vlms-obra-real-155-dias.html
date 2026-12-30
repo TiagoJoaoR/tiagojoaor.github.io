@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visão Computacional e VLMs em Obra Real (155 Dias) | Tiago Rodrigues</title>
+  <meta name="description" content="3.584 fotos 1080p, 5,67 px de desvio corrigido, ensemble YOLO11 + YOLO-World 2x2, privacidade local RGPD/LGPD, VLMs e alerta crítico de 58,9 mm pós-betonagem." />
+  <meta name="author" content="Tiago Rodrigues" />
+
+  <!-- OpenGraph / LinkedIn Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias" />
+  <meta property="og:description" content="3.584 fotos 1080p, 5,67 px de desvio corrigido, ensemble YOLO11 + YOLO-World 2x2, privacidade local RGPD/LGPD, VLMs e alerta crítico de 58,9 mm pós-betonagem." />
+  <meta property="og:url" content="https://tiagojoaor.github.io/artigos/visao-computacional-vlms-obra-real-155-dias.html" />
+  <meta property="og:image" content="https://tiagojoaor.github.io/assets/og-artigo-02-obralapse.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:published_time" content="2026-12-30" />
+  <meta property="article:author" content="https://www.linkedin.com/in/tiagojoaoar/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias" />
+  <meta name="twitter:description" content="3.584 fotos 1080p, 5,67 px de desvio corrigido, ensemble YOLO11 + YOLO-World 2x2, privacidade local RGPD/LGPD, VLMs e alerta crítico de 58,9 mm pós-betonagem." />
+  <meta name="twitter:image" content="https://tiagojoaor.github.io/assets/og-artigo-02-obralapse.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f8;
+      --surface2: #f1f2f4;
+      --ink: #0a0a0a;
+      --ink2: #1f2937;
+      --muted: #5b6472;
+      --line: #e4e6ea;
+      --crimson: #e13b47;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--crimson); z-index: 100; transition: width 0.08s linear;
+    }
+    .top-stripe { display: flex; height: 4px; width: 100%; }
+    .top-stripe-dark { flex: 0 0 78%; background: var(--ink); }
+    .top-stripe-red { flex: 1; background: var(--crimson); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 24px;
+    }
+    .topbar-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .brand-bar { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .brand-name { font-size: 0.92rem; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    .brand-sep { width: 1px; height: 18px; background: var(--line); }
+    .brand-portal { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      color: var(--ink2); text-decoration: none;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 8px; border-bottom: 2px solid transparent; transition: 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--crimson); border-bottom-color: var(--crimson); }
+    .lang-btn {
+      background: transparent; color: var(--crimson);
+      border: 1px solid var(--crimson);
+      padding: 5px 10px; margin-left: 8px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: 0.15s;
+    }
+    .lang-btn:hover { background: var(--crimson); color: #fff; }
+
+    .article-shell { max-width: 820px; margin: 0 auto; padding: 34px 24px 80px; }
+
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 0.73rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 22px;
+    }
+    .breadcrumb a { color: var(--ink2); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .breadcrumb a:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    header.art-header {
+      padding-bottom: 28px; border-bottom: 2px solid var(--ink); margin-bottom: 30px;
+    }
+    .art-eyebrow {
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .art-eyebrow::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--crimson); }
+    .art-header h1 {
+      margin: 0 0 18px; font-size: clamp(1.78rem, 4vw, 2.7rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -0.035em; color: var(--ink);
+    }
+    .art-header h1 .accent { color: var(--crimson); }
+    .art-lead {
+      margin: 0 0 22px; font-size: 1.04rem; color: var(--ink2); line-height: 1.66;
+      padding-left: 16px; border-left: 3px solid var(--crimson);
+    }
+    .art-byline {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .art-byline strong { color: var(--ink); }
+    .art-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 34px;
+    }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: 1fr; } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+      padding: 16px 18px;
+    }
+    .kpi-card.red { border-top-color: var(--crimson); }
+    .kpi-num { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .kpi-card.red .kpi-num { color: var(--crimson); }
+    .kpi-txt { font-size: 0.78rem; color: var(--ink2); margin-top: 5px; line-height: 1.4; }
+
+    .lang-view { display: none; }
+    .lang-view.active { display: block; }
+
+    .prose h2 {
+      margin: 42px 0 14px; font-size: 1.36rem; font-weight: 900; letter-spacing: -0.025em;
+      line-height: 1.24; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .prose h3 {
+      margin: 26px 0 10px; font-size: 1.04rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink);
+    }
+    .prose p { margin: 0 0 16px; font-size: 0.98rem; color: var(--ink2); }
+    .prose strong { color: var(--ink); }
+    .prose ul, .prose ol { margin: 0 0 18px; padding-left: 22px; color: var(--ink2); font-size: 0.97rem; }
+    .prose li { margin-bottom: 8px; }
+    .prose a { color: var(--crimson); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(225, 59, 71, 0.35); }
+    .prose a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em; background: var(--surface); border: 1px solid var(--line);
+      padding: 1px 5px; color: var(--ink);
+    }
+
+    .callout {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ink);
+      padding: 16px 20px; margin: 24px 0; font-size: 0.92rem; color: var(--ink2); line-height: 1.62;
+    }
+    .callout.red { border-left-color: var(--crimson); }
+    .callout p:last-child, .callout ol:last-child, .callout ul:last-child { margin-bottom: 0; }
+    .callout-title {
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto; margin: 24px 0 10px;
+      border: 1px solid var(--line); background: var(--bg);
+    }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 620px;
+    }
+    thead th {
+      background: var(--ink); color: #fff; text-align: right;
+      padding: 10px 11px; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    thead th:first-child { text-align: left; }
+    tbody td {
+      padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: right;
+      color: var(--ink2); font-variant-numeric: tabular-nums;
+    }
+    tbody td:first-child { text-align: left; font-weight: 800; color: var(--ink); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    .num-red { color: var(--crimson); font-weight: 900; }
+    .table-note { font-size: 0.76rem; color: var(--muted); margin: 0 0 24px; line-height: 1.5; }
+
+    figure.chart-fig {
+      margin: 28px 0; padding: 20px 22px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    figure.chart-fig.red { border-top-color: var(--crimson); }
+    .fig-kicker {
+      font-size: 0.7rem; font-weight: 900; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--crimson); margin-bottom: 4px;
+    }
+    .fig-title { font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+    .fig-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 680px) { .fig-grid-2 { grid-template-columns: 1fr; } }
+    .mini-lbl {
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    figcaption {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
+      font-size: 0.76rem; color: var(--muted); line-height: 1.5;
+    }
+    .lbl-halo { paint-order: stroke; stroke: #ffffff; stroke-width: 5px; stroke-linejoin: round; }
+
+    /* INTERACTIVE SWISS EDITORIAL CONTROLS */
+    .ix-panel {
+      margin: 26px 0 28px; padding: 18px 20px 16px;
+      background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    }
+    .ix-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+    }
+    .ix-reset {
+      background: transparent; color: var(--muted); border: 1px solid var(--line);
+      padding: 4px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; cursor: pointer; transition: 0.15s;
+    }
+    .ix-reset:hover { border-color: var(--ink); color: var(--ink); }
+    .ix-controls {
+      display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end;
+      background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; margin-top: 10px;
+    }
+    .ix-ctrl {
+      display: flex; flex-direction: column; gap: 5px; min-width: 155px; flex: 1 1 165px;
+      font-size: 0.71rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .ix-ctrl strong { color: var(--ink); font-weight: 900; }
+    .ix-ctrl input[type="range"] {
+      width: 100%; accent-color: var(--crimson); cursor: pointer; height: 18px; margin: 0;
+    }
+    .ix-ctrl-seg { flex: 0 0 auto; min-width: max-content; }
+    .ix-ctrl-sm { flex: 0 0 120px; min-width: 112px; }
+    .ix-ctrl-search { flex: 1 1 210px; min-width: 210px; }
+    .ix-num, .ix-search {
+      width: 100%; padding: 6px 9px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--ink); font-family: inherit; font-size: 0.79rem; font-weight: 600; outline: none;
+    }
+    .ix-num:focus, .ix-search:focus { border-color: var(--ink); }
+    .ix-seg { display: inline-flex; width: max-content; border: 1px solid var(--line); background: var(--bg); }
+    .ix-seg button {
+      border: none; border-right: 1px solid var(--line); background: transparent; color: var(--ink2);
+      padding: 6px 9px; font-family: inherit; font-size: 0.69rem; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: 0.12s; white-space: nowrap;
+    }
+    .ix-seg button:last-child { border-right: none; }
+    .ix-seg button.active { background: var(--ink); color: #fff; }
+    .ix-seg button:hover:not(.active) { background: var(--surface); color: var(--crimson); }
+    .ix-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .ix-presets button {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 2px 7px; font-family: inherit; font-size: 0.65rem; font-weight: 700;
+      cursor: pointer; transition: 0.12s;
+    }
+    .ix-presets button.active { border-color: var(--crimson); color: var(--crimson); background: #fff; }
+    .ix-presets button:hover { border-color: var(--ink); color: var(--ink); }
+
+    .ix-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .ix-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--crimson); color: var(--crimson);
+    }
+    .ix-chip button, .rm-mun {
+      border: none; background: transparent; color: var(--crimson); font-weight: 900;
+      cursor: pointer; padding: 0 2px; font-size: 0.85rem; line-height: 1;
+    }
+    .ix-live-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 10px;
+    }
+    @media (max-width: 640px) { .ix-live-stats { grid-template-columns: 1fr; } }
+    .ix-stat {
+      background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--ink);
+      padding: 9px 12px; display: flex; flex-direction: column; gap: 2px;
+    }
+    .ix-stat.red { border-left-color: var(--crimson); }
+    .ix-stat span {
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+    }
+    .ix-stat strong { font-size: 1.02rem; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ix-stat.red strong { color: var(--crimson); }
+
+    .ix-readout {
+      font-size: 0.79rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 8px 12px; margin-bottom: 10px; line-height: 1.45;
+    }
+    .ix-readout-sm {
+      font-size: 0.73rem; color: var(--ink2); background: var(--surface);
+      border: 1px solid var(--line); padding: 6px 9px; margin: 6px 0 8px;
+      line-height: 1.4; min-height: 32px; font-variant-numeric: tabular-nums;
+    }
+    .ix-toggles { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ix-tog {
+      border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+      padding: 3px 8px; font-family: inherit; font-size: 0.67rem; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer; transition: 0.12s;
+    }
+    .ix-tog.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ix-tog.active.red { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .dot-red, .dot-ink, .dot-grey, .dot-mid {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: 1px;
+    }
+    .dot-red { background: var(--crimson); }
+    .dot-ink { background: var(--ink); }
+    .dot-grey { background: #6b7280; }
+    .dot-mid { background: #9ca3af; }
+
+    th.sortable { cursor: pointer; user-select: none; transition: background 0.12s; }
+    th.sortable:hover { background: #1f2937; }
+    th.sortable.sorted { box-shadow: inset 0 -3px 0 var(--crimson); }
+    tr.custom-row td:first-child { box-shadow: inset 3px 0 0 var(--crimson); }
+
+    .cta-box {
+      margin-top: 40px; padding: 26px 28px;
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--crimson);
+    }
+    .cta-box h3 {
+      margin: 0 0 8px; font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em;
+    }
+    .cta-box p { margin: 0 0 18px; font-size: 0.9rem; color: var(--ink2); }
+    .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-ink {
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      padding: 11px 18px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: 0.15s;
+    }
+    .btn-ink:hover { background: var(--crimson); border-color: var(--crimson); }
+    .btn-link-dark {
+      color: var(--ink); text-decoration: none; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.09em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+      transition: 0.15s;
+    }
+    .btn-link-dark:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    footer {
+      margin-top: 52px; border-top: 2px solid var(--ink); padding-top: 22px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <div class="top-stripe"><div class="top-stripe-dark"></div><div class="top-stripe-red"></div></div>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand-bar">
+        <span class="brand-name">Tiago Rodrigues</span>
+        <span class="brand-sep"></span>
+        <span class="brand-portal">Civil · Data &amp; AI for AEC</span>
+      </a>
+      <div class="nav-links">
+        <a href="../index.html#ecossistema" data-pt="Ecossistema" data-en="Ecosystem">Ecossistema</a>
+        <a href="../index.html#projetos" data-pt="Projetos" data-en="Projects">Projetos</a>
+        <a href="./index.html" class="active" data-pt="Artigos" data-en="Articles">Artigos</a>
+        <a href="../index.html#metodologia" data-pt="Transparência" data-en="Transparency">Transparência</a>
+        <a href="../index.html#percurso" data-pt="Percurso" data-en="Experience">Percurso</a>
+        <button class="lang-btn" id="langToggle" onclick="toggleLang()">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <article class="article-shell">
+    <div class="breadcrumb">
+      <a href="../index.html" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      <span>/</span>
+      <a href="./index.html" data-pt="Artigos" data-en="Articles">Artigos</a>
+      <span>/</span>
+      <span data-pt="Artigo #02" data-en="Article #02">Artigo #02</span>
+    </div>
+
+    <header class="art-header">
+      <div class="art-eyebrow" data-pt="Artigo #02 · Visão Computacional, VLMs &amp; Clima em Obra" data-en="Article #02 · Computer Vision, VLMs &amp; Jobsite Weather">
+        Artigo #02 · Visão Computacional, VLMs &amp; Clima em Obra
+      </div>
+      <h1 data-pt="Visão Computacional e &lt;span class=&#x27;accent&#x27;&gt;VLMs em Obra Real&lt;/span&gt;: 5 lições de um piloto de 155 dias" data-en="Computer Vision and &lt;span class=&#x27;accent&#x27;&gt;VLMs on a Live Jobsite&lt;/span&gt;: 5 lessons from a 155-day pilot">
+        Visão Computacional e <span class='accent'>VLMs em Obra Real</span>: 5 lições de um piloto de 155 dias
+      </h1>
+      <p class="art-lead" data-pt="Durante 155 dias de obra real (3.584 fotografias em 1080p), construí um pipeline em Python para transformar uma câmara fixa de estaleiro em métricas operacionais. O que funcionou fora do laboratório não foi um modelo maior, mas combinar OpenCV, YOLO11 + YOLO-World em mosaico 2x2, anonimização 100% local, VLMs e dados climáticos ERA5." data-en="Across 155 days on a live construction site (3,584 1080p photos), I built a Python pipeline to turn a fixed jobsite camera into operational metrics. What actually worked outside the lab was not a bigger model, but combining OpenCV, a YOLO11 + YOLO-World 2x2 tiled ensemble, 100% local anonymization, VLMs, and ERA5 weather telemetry.">
+        Durante 155 dias de obra real (3.584 fotografias em 1080p), construí um pipeline em Python para transformar uma câmara fixa de estaleiro em métricas operacionais. O que funcionou fora do laboratório não foi um modelo maior, mas combinar OpenCV, YOLO11 + YOLO-World em mosaico 2x2, anonimização 100% local, VLMs e dados climáticos ERA5.
+      </p>
+      <div class="art-byline">
+        <div>
+          <strong>Tiago Rodrigues</strong> ·
+          <span data-pt="30 de Dezembro de 2026 · 7 min de leitura" data-en="December 30, 2026 · 7 min read">30 de Dezembro de 2026 · 7 min de leitura</span>
+        </div>
+        <div class="art-tags">
+          <span class="pill" data-pt="Obralapse CV" data-en="Obralapse CV">Obralapse CV</span>
+            <span class="pill" data-pt="YOLO11 · YOLO-World · OpenCV" data-en="YOLO11 · YOLO-World · OpenCV">YOLO11 · YOLO-World · OpenCV</span>
+            <span class="pill" data-pt="VLMs · RGPD/LGPD · ERA5" data-en="VLMs · GDPR/LGPD · ERA5">VLMs · RGPD/LGPD · ERA5</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-num" data-pt="3.584 fotos" data-en="3,584 photos">3.584 fotos</div><div class="kpi-txt" data-pt="155 dias de obra real em 1080p (152 válidos após triagem IR/nevoeiro)" data-en="155 live jobsite days at 1080p (152 valid after IR/fog screening)">155 dias de obra real em 1080p (152 válidos após triagem IR/nevoeiro)</div></div>
+      <div class="kpi-card"><div class="kpi-num" data-pt="5,67 px" data-en="5.67 px">5,67 px</div><div class="kpi-txt" data-pt="Desvio médio de câmara corrigido por ORB + RANSAC (máx. 15,65 px; 2 capítulos)" data-en="Mean camera drift corrected via ORB + RANSAC (max 15.65 px; 2 chapters)">Desvio médio de câmara corrigido por ORB + RANSAC (máx. 15,65 px; 2 capítulos)</div></div>
+      <div class="kpi-card red"><div class="kpi-num" data-pt="77,4%" data-en="77.4%">77,4%</div><div class="kpi-txt" data-pt="Dias produtivos (120/155); alerta crítico de 58,9 mm nas 72h pós-betonagem (B03)" data-en="Productive days (120/155); critical 58.9 mm rainfall alert 72h post-pour (B03)">Dias produtivos (120/155); alerta crítico de 58,9 mm nas 72h pós-betonagem (B03)</div></div>
+    </div>
+
+    <div class="prose lang-view active" id="view-pt">
+      <p>Quase todas as obras médias e grandes têm uma câmara fixa de timelapse a acumular milhares de fotografias ao longo dos meses. No final, esse arquivo acaba quase sempre num vídeo acelerado de dois minutos para apresentação comercial, enquanto a gestão diária do estaleiro continua dependente de registos manuais fragmentados.</p>
+      <p>Durante <strong>155 dias de acompanhamento contínuo</strong> numa obra estrutural real, sobre um arquivo de <strong>3.584 fotografias em 1080p</strong>, construí o pipeline em Python do <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener">Obralapse CV</a> para transformar essas imagens paradas em informação operacional: evolução física por zona, presença anónima de meios, diário de obra pesquisável e auditoria climática de betonagens.</p>
+      <p>Pelo caminho, quase todas as soluções que funcionam bem numa demonstração falharam ao primeiro contacto com o estaleiro. Estas são as cinco lições técnicas mais úteis desse piloto, acompanhadas de simuladores interativos construídos sobre a série anonimizada real dos 155 dias.</p>
+      <div class="callout"><div class="callout-title">Nota de confidencialidade e rigor</div><p>Por NDA e proteção de dados (RGPD e LGPD), todas as fotografias reais de obra, a identificação do projeto, o calendário exato e as coordenadas geográficas foram removidos. As séries numéricas e os simuladores abaixo utilizam os dados reais anonimizados do piloto (indexados por semana relativa <code>S01</code> a <code>S27</code>).</p></div>
+      <h2>1. Câmaras &quot;fixas&quot; mexem-se, apanham nevoeiro e mudam de enquadramento</h2>
+      <p>Antes de executar qualquer rede neuronal, surgiu um problema elementar: nem todas as capturas servem para análise. Uma câmara instalada no exterior alterna para modo infravermelho a preto e branco com pouca luz, apanha nevoeiro matinal, gotas na lente e crepúsculos sem contraste.</p>
+      <p>A primeira etapa do pipeline faz uma triagem automática em OpenCV medindo três sinais básicos: a diferença média entre canais RGB (valores abaixo de <code>4,5</code> identificam modo infravermelho), a luminância média (excluindo máscaras pretas) e a nitidez pela variância do operador Laplaciano. Dos 155 frames diários selecionados, 3 foram rejeitados automaticamente por modo noturno IR, deixando <strong>152 dias válidos em cor e foco</strong>.</p>
+      <p>O segundo choque veio da geometria. Mesmo num suporte metálico rígido, vento, dilatação térmica e pequenos ajustes deslocam a câmara ao longo dos meses. No enquadramento principal (152 dias), o desvio médio medido foi de <strong>5,67 píxeis</strong>, atingindo <strong>15,65 píxeis</strong> nos dias extremos. Além disso, logo ao quarto dia a câmara foi reposicionada de forma definitiva.</p>
+      <p>Para estabilizar a série sem intervenção manual, o script aplicou três regras:</p>
+      <ul><li><strong>Máscara de exclusão de OSD:</strong> removemos as margens superior e inferior com data, hora e texto da câmara, porque pontos-chave fixos nesses carimbos enganam o alinhamento da cena real.</li><li><strong>ORB + RANSAC com âncora recente:</strong> extração de até <strong>2.500 pontos-chave ORB</strong> e estimação de transformação afim parcial (translação, rotação e escala) alinhada a uma âncora recente do capítulo, evitando desvio acumulado ao longo de meses.</li><li><strong>Deteção automática de capítulos:</strong> o sistema só abre um novo capítulo de enquadramento quando a quebra de correspondência persiste nos dias seguintes e coincide com alteração nas máscaras pretas da câmara, impedindo falsos cortes num dia isolado de nevoeiro.</li></ul>
+      <div class="callout red"><div class="callout-title">Lição prática #01</div><p>Num sistema de visão computacional ao ar livre, metade da fiabilidade ganha-se antes da primeira rede neuronal: na triagem automática de qualidade e na estabilização geométrica.</p></div>
+      <h2>2. Subtração de píxeis não mede progresso físico; a luz engana tudo</h2>
+      <p>A primeira tentação para mapear a evolução de uma obra é subtrair diretamente duas fotografias estabilizadas. No exterior, essa abordagem colapsa de imediato: basta passar uma nuvem, rodar a sombra do edifício ou molhar a laje para o mapa acusar &quot;alteração total&quot; onde nenhum elemento construtivo mudou.</p>
+      <p>No Obralapse CV, a solução passou por equalização local de contraste (<strong>CLAHE</strong>) seguida da fusão ponderada de três sinais complementares:</p>
+      <ul><li><strong>55% diferença de gradientes estruturais (Sobel):</strong> reage a novas arestas, pilares, cofragens e pré-lajes, sendo muito menos sensível a variações difusas de iluminação.</li><li><strong>30% luminância normalizada:</strong> capta novas massas e volumes depois da equalização local.</li><li><strong>15% diferença cromática no espaço LAB:</strong> ajuda a destacar a entrada de novos materiais, como betão fresco ou painéis de cofragem amarela.</li></ul>
+      <p>Normalizando pelo percentil 98 e suprimindo o ruído abaixo de <code>18%</code>, os mapas de calor isolaram de forma limpa as frentes ativas na última semana (<code>56,7%</code>), nos últimos 30 dias (<code>68,6%</code>) e no semestre acumulado (<strong>78,5% da área enquadrada</strong>). Testa abaixo como os pesos e o limiar reagem a diferentes cenários de luz face à subtração simples de píxeis.</p>
+      <div class="ix-host" data-widget="fig1" data-wlang="pt"></div>
+      <p>Assumir a limitação deste indicador foi tão importante quanto construí-lo: <strong>alteração visual num enquadramento 2D não substitui medição física certificada</strong>. O mapa de calor é excelente para detetar zonas ativas ou frentes paradas nas 4 zonas do estaleiro, mas não calcula metros cúbicos de betão nem vê o que ficou tapado atrás de outra parede.</p>
+      <h2>3. O YOLO padrão não conhece um estaleiro (e precisa de ensemble e mosaico)</h2>
+      <p>Correr um modelo pré-treinado no dataset COCO (como o YOLO11) diretamente sobre frames 1080p de uma câmara elevada revelou três falhas clássicas de produção:</p>
+      <ul><li><strong>Vocabulário insuficiente:</strong> o COCO não inclui classes para escavadoras giratórias nem plataformas elevatórias, pelo que maquinaria pesada era ignorada ou classificada erradamente como camião.</li><li><strong>Duplicação no mesmo veículo:</strong> num camião visto de cima, o detetor marcava frequentemente a cabina como viatura ligeira e a caixa como veículo pesado.</li><li><strong>Operários demasiado pequenos:</strong> em ângulo picado a longa distância, uma pessoa ocupa cerca de <code>35×65</code> píxeis numa imagem 1080p e passa despercebida na inferência global.</li></ul>
+      <p>Em vez de bloquear o projeto meses à espera de um dataset anotado manualmente, combinámos uma arquitetura pragmática em três camadas:</p>
+      <ol><li><strong>Ensemble YOLO11m + YOLO-World v2:</strong> o YOLO11m (com <code>agnostic_nms</code> ativado a <code>1024 px</code>) detetou veículos e pessoas, enquanto o YOLO-World v2 correu em vocabulário aberto para maquinaria de estaleiro (<em>excavator</em>, <em>digging machine</em>, <em>boom lift</em>).</li><li><strong>Fusão geométrica com regras de domínio:</strong> combinámos IoU e razão de contenção para promover caixas sobrepostas para <code>machinery</code>, eliminar cabinas contidas em camiões (contenção acima de <code>28%</code>) e rejeitar falsos positivos nas máscaras pretas de privacidade ou nas marcas OSD.</li><li><strong>Inferência em mosaico 2×2 sobreposto (estilo SAHI):</strong> dividimos cada frame em quatro quadrantes com <code>12%</code> de sobreposição para ganhar resolução sobre pessoas pequenas, aplicando filtros geométricos plausíveis (proporção vertical altura/largura mínima de <code>1,25</code> e limites de área) para evitar falsos positivos em postes ou escoras.</li></ol>
+      <h2>4. Privacidade (RGPD e LGPD) tem de correr localmente antes de qualquer API</h2>
+      <p>Câmaras de estaleiro captam rostos de trabalhadores e matrículas de viaturas. Enviar fotografias brutas diretamente para serviços externos na nuvem cria exposição jurídica direta face ao <strong>RGPD</strong> (Europa) e à <strong>LGPD</strong> (Brasil), além de travar a adoção pelas equipas em campo.</p>
+      <p>No piloto, a regra de arquitetura foi inegociável: <strong>nenhuma imagem sai do ambiente local sem anonimização prévia</strong>. O pipeline local desfoca os <code>42%</code> superiores de cada deteção de pessoa (cabeça e rosto), reforça com deteção facial auxiliar (Haar Cascade) e mascara a faixa inferior de matrícula das viaturas ligeiras.</p>
+      <p>O tratamento combina <strong>pixelização seguida de desfoque gaussiano</strong>, tornando a reconstrução impraticável. Nos indicadores de atividade e presença de mão de obra, o sistema guarda apenas contagens estatísticas agregadas e anónimas, nunca identificação individual.</p>
+      <h2>5. Onde entram os VLMs e por que o maior ganho veio dos dados climáticos</h2>
+      <p>Detetores de objetos respondem bem a &quot;o que está na imagem&quot; (camião, giratória, pessoa), mas não interpretam engenharia. Não distinguem uma pré-laje acabada de assentar de uma betonagem concluída, nem reconhecem a montagem de uma grua-torre.</p>
+      <p>É nessa camada semântica que entram os <strong>VLMs (Modelos de Visão e Linguagem)</strong>, integrados num módulo independente compatível com <strong>Gemini</strong> (<code>gemini-2.5-flash</code>), <strong>OpenAI</strong> (<code>gpt-4o-mini</code>) ou <strong>Ollama local</strong> (<code>qwen2.5vl:7b</code>). Cada imagem devolve JSON estruturado com fase construtiva, descrição objetiva em uma a duas frases e etiquetas normalizadas. Essa estrutura organizou os 155 dias em <strong>13 fases construtivas</strong>, <strong>27 semanas</strong> e <strong>12 marcos principais</strong>, criando um diário de obra pesquisável.</p>
+      <p>Contudo, o resultado mais útil para a direção de obra não veio de trocar para um modelo maior. Veio de <strong>cruzar a visão computacional com o histórico meteorológico real</strong> daquela localização (API Open-Meteo ERA5 e Forecast), cobrindo 100% dos 155 dias: <code>424,0 mm</code> de chuva acumulada, <code>12</code> dias de chuva forte, rajadas até <code>70,6 km/h</code> e máximas até <code>38,3 °C</code>.</p>
+      <p>O primeiro diagnóstico imediato foi separar clima de gestão na <strong>continuidade de obra</strong>. Nos limiares padrão do piloto (<code>15 mm/dia</code> de chuva forte ou <code>55 km/h</code> de rajada), <strong>77,4% (120 dias)</strong> foram produtivos, <strong>10,3% (16 dias)</strong> sofreram impacto de intempérie e <strong>12,3% (19 dias)</strong> registaram abrandamento em tempo seco. Explora abaixo a série semanal real dos 155 dias e testa como a classificação reage quando ajustas as regras de engenharia.</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="pt"></div>
+      <p>O segundo diagnóstico atacou um risco invisível a qualquer câmara: a <strong>janela crítica de 72 horas de cura pós-betonagem</strong>. Auditámos automaticamente as 4 grandes betonagens estruturais do semestre cruzando o dia da betonagem com as 72 horas e os 7 dias seguintes.</p>
+      <p>Enquanto uma laje (<code>B01</code>) teve cura ótima (<code>0,2 mm</code> em 72h e temperaturas entre <code>11,4 °C</code> e <code>26,6 °C</code>) e duas exigiram atenção térmica (<code>B02</code> com máxima de <code>34,3 °C</code> e <code>B04</code> com mínima de <code>5,0 °C</code>), a betonagem <code>B03</code> disparou <strong>alerta crítico de chuva intensa</strong>: <span class="num-red">58,9 mm acumulados nas 72 horas seguintes</span> (com pico de <code>58,4 mm</code> num único dia), sinalizando imediatamente a necessidade de verificar acabamento superficial e eventual lavagem de pasta.</p>
+      <p>Na tabela interativa seguinte podes ajustar os critérios térmicos e hídricos de engenharia e simular uma nova betonagem em tempo real.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="pt"></div>
+      <h2>O que fica de um piloto real de IA aplicada</h2>
+      <p>Quando levamos visão computacional e modelos multimodais para o mundo físico, a tentação é investir quase todo o tempo a comparar o último modelo ou a polir prompts. Na prática, o que separa uma demonstração de uma ferramenta útil em campo é a engenharia à volta do modelo: triagem automática de imagem, estabilização geométrica, regras de domínio para limpar falsos positivos, privacidade local e fusão com dados externos objetivos.</p>
+      <p>Podes testar os algoritmos de mapa de calor por zonas, anonimização local e auditoria climática de 72 horas diretamente no navegador através do laboratório sanitizado <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener">Obralapse CV</a>.</p>
+    </div>
+
+    <div class="prose lang-view" id="view-en">
+      <p>Almost every medium or large construction project has a fixed timelapse camera collecting thousands of photos over several months. In the end, that archive almost always becomes a two-minute marketing reel, while daily site management still relies on fragmented manual logs.</p>
+      <p>Over <strong>155 continuous days</strong> on a live structural jobsite, across an archive of <strong>3,584 1080p photographs</strong>, I built the Python pipeline behind <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener">Obralapse CV</a> to turn idle camera footage into operational data: zone-level physical progress, anonymous resource presence, a searchable site diary, and weather-based concrete curing audits.</p>
+      <p>Along the way, nearly every approach that looked impressive in a lab demo broke down on first contact with an outdoor site. Here are the five most practical engineering lessons from that pilot, backed by interactive widgets running on the anonymized 155-day dataset.</p>
+      <div class="callout"><div class="callout-title">Confidentiality and engineering rigor note</div><p>Due to NDA and data-protection rules (GDPR and LGPD), all real site photos, project identifiers, exact calendar dates, and GPS coordinates have been removed. The numerical series and interactive tools below run on the real anonymized pilot metrics indexed by relative week (<code>W01</code> to <code>W27</code>).</p></div>
+      <h2>1. &quot;Fixed&quot; cameras drift, fog over, and change framing</h2>
+      <p>Before running any neural network, an unglamorous problem had to be solved: not every frame is usable. An outdoor site camera switches to black-and-white infrared in low light, catches morning fog, accumulates rain droplets on the lens, and records flat twilight shots.</p>
+      <p>The first stage runs an automated OpenCV screening check using three signals: mean channel difference across RGB (values below <code>4.5</code> catch monochrome infrared), mean luminance (excluding black privacy masks), and Laplacian variance for sharpness and haze. Out of 155 daily frames, 3 were automatically rejected as night IR shots, leaving <strong>152 valid full-color frames</strong>.</p>
+      <p>The second surprise was geometric drift. Even bolted to a rigid bracket, wind loads, thermal expansion, and small maintenance adjustments shift the camera over six months. Across the main framing chapter (152 days), measured drift averaged <strong>5.67 pixels</strong> and peaked at <strong>15.65 pixels</strong>. On day four, the camera was also permanently repositioned.</p>
+      <p>To keep evolution maps and timelapses aligned with zero manual intervention, the pipeline enforced three rules:</p>
+      <ul><li><strong>OSD exclusion mask:</strong> cropping top and bottom bands containing camera timestamps and text overlays, which otherwise trap feature matchers and break alignment.</li><li><strong>ORB + RANSAC anchored to a recent frame:</strong> extracting up to <strong>2,500 ORB keypoints</strong> and estimating a partial affine transform (translation, rotation, and scale) against a recent chapter anchor to prevent cumulative drift.</li><li><strong>Automatic chapter detection:</strong> opening a new framing chapter only when alignment failure persists across subsequent days and coincides with a shift in the camera&#x27;s black privacy mask signature, preventing false splits on isolated foggy days.</li></ul>
+      <div class="callout red"><div class="callout-title">Field lesson #01</div><p>In an outdoor computer vision pipeline, half of your reliability is won before the first neural network runs: through automated image screening and geometric stabilization.</p></div>
+      <h2>2. Raw pixel subtraction does not measure physical progress; lighting breaks it</h2>
+      <p>The natural instinct for tracking site progress is subtracting two aligned photos pixel by pixel. Outdoors, that breaks immediately: a passing cloud, a moving building shadow, or a wet slab triggers massive false positives where no structural work took place.</p>
+      <p>In Obralapse CV, the fix combined local contrast normalization (<strong>CLAHE</strong>) with a weighted structural change map blending three complementary signals:</p>
+      <ul><li><strong>55% structural gradient difference (Sobel):</strong> sensitive to new edges, columns, formwork, and slabs while staying far more resilient to soft shadows.</li><li><strong>30% normalized luminance:</strong> captures added mass and volume after local exposure equalization.</li><li><strong>15% LAB chromaticity shift:</strong> highlights incoming materials such as fresh concrete or yellow formwork panels.</li></ul>
+      <p>After robust 98th-percentile normalization and suppressing background noise below <code>18%</code>, the heatmaps cleanly isolated active work fronts over the past week (<code>56.7%</code>), past 30 days (<code>68.6%</code>), and full six-month span (<strong>78.5% changed frame area</strong>). Use the simulator below to see how weights and noise thresholds react across lighting scenarios compared against naive pixel subtraction.</p>
+      <div class="ix-host" data-widget="fig1" data-wlang="en"></div>
+      <p>Stating the boundary of this metric was just as important as building it: <strong>2D visual change is not certified physical measurement</strong>. A heatmap is great for spotting active or stalled fronts across four site zones, but it does not measure cubic meters of concrete or see what is occluded behind another wall.</p>
+      <h2>3. Off-the-shelf YOLO does not know a jobsite (it needs an ensemble and tiling)</h2>
+      <p>Running a pretrained COCO detector (such as YOLO11) directly on 1080p frames from an elevated camera exposed three classic production failures:</p>
+      <ul><li><strong>Vocabulary blindness:</strong> COCO has no classes for excavators or boom lifts, so heavy earthmoving machinery was either missed or misclassified as a truck.</li><li><strong>Duplicate vehicle boxes:</strong> from a high angle, the detector repeatedly tagged a truck cab as a car while tagging the full body as a truck.</li><li><strong>Tiny workers:</strong> at long range from an elevated mount, a worker spans roughly <code>35×65</code> pixels in a 1080p frame and frequently vanishes in full-frame inference.</li></ul>
+      <p>Rather than stalling the pilot for months to hand-label a custom dataset, we combined a pragmatic three-layer detection stack:</p>
+      <ol><li><strong>YOLO11m + YOLO-World v2 ensemble:</strong> YOLO11m (with <code>agnostic_nms</code> at <code>1024 px</code>) handled trucks, cars, and people, while open-vocabulary YOLO-World v2 targeted site equipment (<em>excavator</em>, <em>digging machine</em>, <em>boom lift</em>).</li><li><strong>Domain-aware geometric fusion:</strong> combining IoU and containment ratio to promote overlapping vehicle boxes into <code>machinery</code>, drop truck cabs contained inside truck boxes (<code>&gt; 28%</code> containment), and discard detections falling inside black privacy masks or OSD overlays.</li><li><strong>Overlapping 2×2 tiled inference (SAHI-style):</strong> splitting each frame into four quadrants with <code>12%</code> overlap to boost effective resolution on small targets, followed by aspect-ratio (<code>height/width &gt;= 1.25</code>) and plausible area filters to detect workers without counting poles or props.</li></ol>
+      <h2>4. Privacy (GDPR and LGPD) must run locally before any cloud API</h2>
+      <p>Jobsite cameras capture workers&#x27; faces and vehicle license plates. Sending raw imagery directly to cloud APIs creates real legal exposure under <strong>GDPR</strong> (Europe) and <strong>LGPD</strong> (Brazil), while understandably creating friction with field teams.</p>
+      <p>Our architectural rule was strict: <strong>no image leaves the local machine without prior anonymization</strong>. The local pipeline blurs the top <code>42%</code> of every detected person box (head and face), reinforces it with a Haar Cascade face detector, and masks the lower license-plate zone of passenger vehicles.</p>
+      <p>Each region is anonymized through <strong>pixelation followed by Gaussian blur</strong>, making reconstruction impractical. For workforce activity and monitored hours, the system stores only aggregated anonymous counts and never tracks individuals.</p>
+      <h2>5. Where VLMs fit and why the biggest gain came from weather telemetry</h2>
+      <p>Object detectors answer &quot;what is in the frame&quot; (truck, excavator, person), but they do not understand construction engineering. They cannot tell newly placed precast slabs from a poured floor, nor identify the erection of a tower crane.</p>
+      <p>That semantic layer is where <strong>VLMs (Vision-Language Models)</strong> shine. We built a modular provider supporting <strong>Gemini</strong> (<code>gemini-2.5-flash</code>), <strong>OpenAI</strong> (<code>gpt-4o-mini</code>), or local <strong>Ollama</strong> (<code>qwen2.5vl:7b</code>), converting each daily frame into structured JSON (construction phase, objective 1-to-2 sentence summary, and normalized tags). That structured index organized all 155 days into <strong>13 construction phases</strong>, <strong>27 weeks</strong>, and <strong>12 key milestones</strong>, creating a searchable site diary.</p>
+      <p>Yet the highest-value operational insight did not come from upgrading to a larger VLM. It came from <strong>joining computer vision with exact historical weather telemetry</strong> for the site (Open-Meteo ERA5 Archive + Forecast), covering 100% of the 155 days: <code>424.0 mm</code> total rainfall, <code>12</code> heavy-rain days, gusts up to <code>70.6 km/h</code>, and highs up to <code>38.3 °C</code>.</p>
+      <p>The first breakthrough was separating weather from execution in <strong>site continuity</strong>. Under the pilot&#x27;s baseline thresholds (<code>15 mm/day</code> heavy rain or <code>55 km/h</code> wind gust), <strong>77.4% (120 days)</strong> were productive, <strong>10.3% (16 days)</strong> were weather-impacted, and <strong>12.3% (19 days)</strong> showed dry-weather slowdowns. Explore the real 27-week anonymized timeline below and adjust the engineering thresholds live.</p>
+      <div class="ix-host" data-widget="fig2" data-wlang="en"></div>
+      <p>The second breakthrough targeted a risk invisible to any camera alone: the <strong>critical 72-hour post-pour concrete curing window</strong>. We automatically audited all four major structural pours across the following 72 hours and 7 days.</p>
+      <p>While one slab (<code>B01</code>) achieved optimal curing (<code>0.2 mm</code> rain over 72h, <code>11.4 °C</code> to <code>26.6 °C</code>) and two triggered thermal cautions (<code>B02</code> peaking at <code>34.3 °C</code> and <code>B04</code> dipping to <code>5.0 °C</code>), pour <code>B03</code> triggered a <strong>critical heavy-rain alert</strong>: <span class="num-red">58.9 mm accumulated over the next 72 hours</span> (peaking at <code>58.4 mm</code> in a single day), immediately flagging surface-finish and paste-washout checks.</p>
+      <p>In the interactive table below, you can modify the curing thresholds and simulate a custom pour scenario live.</p>
+      <div class="ix-host" data-widget="table1" data-wlang="en"></div>
+      <h2>Takeaways from a live applied-AI pilot</h2>
+      <p>When bringing computer vision and multimodal models into physical environments, it is tempting to spend nearly all your time benchmarking the latest model or tuning prompts. In practice, what separates a demo from a useful field tool is the engineering wrapped around the model: automated image screening, geometric stabilization, domain rules that strip false positives, local privacy enforcement, and fusion with objective external data.</p>
+      <p>You can experiment with the zone heatmap, local anonymization, and 72-hour weather curing audit directly in the browser using the sanitized <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener">Obralapse CV</a> lab.</p>
+    </div>
+
+    <section class="cta-box">
+      <h3 data-pt="Testa o algoritmo diretamente no navegador" data-en="Test the pipeline directly in your browser">
+        Testa o algoritmo diretamente no navegador
+      </h3>
+      <p data-pt="O laboratório público sanitizado do Obralapse CV corre o mapa de calor estrutural por zonas, a anonimização local RGPD/LGPD (inclusive sobre fotos próprias) e a consulta à API Open-Meteo ERA5 em tempo real." data-en="The sanitized Obralapse CV browser lab runs the zone-based structural heatmap, local GDPR/LGPD anonymization (including on your own images), and live Open-Meteo ERA5 72-hour curing audits.">
+        O laboratório público sanitizado do Obralapse CV corre o mapa de calor estrutural por zonas, a anonimização local RGPD/LGPD (inclusive sobre fotos próprias) e a consulta à API Open-Meteo ERA5 em tempo real.
+      </p>
+      <div class="cta-actions">
+        <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener" class="btn-ink" data-pt="Abrir Obralapse CV ↗" data-en="Launch Obralapse CV ↗">Abrir Obralapse CV ↗</a>
+        <a href="https://github.com/TiagoJoaoR/obralapse-cv" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Código Sanitizado no GitHub ↗" data-en="Sanitized Code on GitHub ↗">Código Sanitizado no GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/tiagojoaoar/" target="_blank" rel="noopener" class="btn-link-dark" data-pt="Discutir no LinkedIn ↗" data-en="Discuss on LinkedIn ↗">Discutir no LinkedIn ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Tiago Rodrigues · Viseu, Portugal · Civil Engineer | Data &amp; AI Engineer for AEC</div>
+      <div class="footer-links">
+        <a href="./index.html" class="btn-link-dark" data-pt="← Todos os Artigos" data-en="← All Articles">← Todos os Artigos</a>
+        <a href="../index.html" class="btn-link-dark" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    let currentLang = 'pt';
+    const pageTitlePt = "Visão Computacional e VLMs em Obra Real (155 Dias) | Tiago Rodrigues";
+    const pageTitleEn = "Computer Vision & VLMs on a Live Jobsite (155 Days) | Tiago Rodrigues";
+
+    function applyLang(lang) {
+      currentLang = lang === 'en' ? 'en' : 'pt';
+      document.getElementById('langToggle').textContent = currentLang === 'pt' ? 'EN' : 'PT';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-PT' : 'en';
+      document.title = currentLang === 'pt' ? pageTitlePt : pageTitleEn;
+      document.querySelectorAll('[data-pt][data-en]').forEach(el => {
+        el.innerHTML = el.getAttribute('data-' + currentLang);
+      });
+      document.getElementById('view-pt').classList.toggle('active', currentLang === 'pt');
+      document.getElementById('view-en').classList.toggle('active', currentLang === 'en');
+      try { localStorage.setItem('site_lang', currentLang); } catch (e) {}
+    }
+
+    function toggleLang() {
+      applyLang(currentLang === 'pt' ? 'en' : 'pt');
+    }
+
+    (function initLang() {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = params.get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem('site_lang'); } catch (e) {}
+      if (qLang === 'en' || qLang === 'pt') applyLang(qLang);
+      else if (saved === 'en') applyLang('en');
+    })();
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const denom = Math.max(1, h.scrollHeight - h.clientHeight);
+      const pct = (h.scrollTop / denom) * 100;
+      document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+  </script>
+  <script>window.__ARTICLE_DATA__ = {"pilot":{"totalPhotos":3584,"totalDays":155,"validDays":152,"rejectedIr":3,"chapters":2,"avgShiftPx":5.67,"maxShiftPx":15.65,"changedTotalPct":78.5,"changed30dPct":68.6,"changed7dPct":56.7,"totalPrecipMm":424.0,"heavyRainDays":12,"windAlertDays":6,"heatDays":7,"maxGustKmh":70.6,"maxTempC":38.3,"minTempC":2.6,"lowChgThresh":9.3,"weeksCount":27,"phasesCount":13,"milestonesCount":12},"cols":["dayIdx","weekIdx","dow","chg","precip","phours","tmax","tmin","gust","peakW","hasVeh","isPour"],"days":[[1,1,0,0.0,1.1,4.0,26.5,14.5,30.2,1,0,0],[2,1,1,6.75,2.1,8.0,30.0,14.1,31.0,0,0,0],[3,1,2,5.35,1.0,4.0,30.4,15.4,35.6,1,0,0],[4,1,3,0.0,0.0,0.0,29.6,15.5,34.6,0,0,0],[5,1,4,16.67,0.0,0.0,29.2,13.0,32.4,2,1,0],[6,1,5,15.66,0.0,0.0,32.3,15.3,34.6,0,0,0],[7,2,0,15.26,0.0,0.0,30.4,18.1,32.4,1,1,0],[8,2,1,19.48,0.0,0.0,33.4,19.2,28.1,3,0,0],[9,2,2,13.31,0.1,1.0,30.4,17.1,40.0,1,0,0],[10,2,3,11.78,7.0,14.0,23.9,15.9,50.8,3,1,0],[11,2,4,17.47,1.9,12.0,25.6,16.4,34.6,1,0,0],[12,2,5,15.57,0.0,0.0,26.4,14.0,32.0,2,0,0],[13,3,0,13.86,0.0,0.0,32.2,15.4,40.7,4,1,0],[14,3,1,19.31,0.0,0.0,34.3,16.8,28.1,0,1,0],[15,3,2,19.73,0.0,0.0,35.0,17.9,52.2,1,0,0],[16,3,3,18.97,0.0,0.0,34.3,18.7,70.6,0,0,0],[17,3,4,14.94,0.0,0.0,36.5,20.8,58.0,0,0,0],[18,3,5,17.36,0.0,0.0,38.3,23.1,52.9,3,0,0],[19,4,0,17.53,0.0,0.0,35.1,17.9,41.0,3,1,0],[20,4,1,18.71,0.0,0.0,31.1,14.3,34.9,0,0,0],[21,4,2,16.07,0.0,0.0,33.3,13.3,34.2,2,1,0],[22,4,3,18.12,0.0,0.0,28.4,13.1,36.7,1,0,0],[23,4,4,19.46,0.0,0.0,28.6,13.1,34.9,1,1,0],[24,4,5,15.94,0.1,1.0,29.5,13.9,42.5,1,1,0],[25,5,0,18.69,0.0,0.0,26.5,14.1,36.7,2,1,0],[26,5,1,16.12,0.0,0.0,28.2,14.8,39.2,2,0,0],[27,5,2,15.28,0.0,0.0,28.3,14.6,32.8,2,0,0],[28,5,3,13.69,0.4,4.0,27.5,14.7,38.2,0,0,0],[29,5,4,17.7,0.0,0.0,27.9,16.1,34.6,0,0,0],[30,5,5,14.62,0.0,0.0,27.7,15.1,37.1,1,0,0],[31,6,0,15.24,0.1,1.0,27.9,16.9,34.2,0,1,0],[32,6,1,18.3,0.0,0.0,29.2,15.8,31.0,0,1,0],[33,6,2,16.54,0.0,0.0,30.0,14.7,36.4,0,0,0],[34,6,3,15.33,0.0,0.0,28.5,15.2,32.4,0,0,0],[35,6,4,21.8,3.1,17.0,24.0,15.5,43.2,0,1,0],[36,6,5,17.95,1.5,12.0,26.3,15.0,28.4,0,0,0],[37,7,0,7.41,0.0,0.0,34.0,17.7,36.7,1,0,0],[38,7,1,9.85,0.0,0.0,33.8,18.0,35.3,0,0,0],[39,7,2,7.15,0.0,0.0,29.7,15.3,35.6,0,0,0],[40,7,3,6.82,0.0,0.0,28.2,15.2,34.2,0,0,0],[41,7,4,10.66,0.0,0.0,29.3,14.0,31.0,0,0,0],[42,7,5,8.29,0.0,0.0,31.6,14.4,33.1,0,0,0],[43,8,0,16.16,0.3,2.0,25.5,15.1,40.3,0,0,0],[44,8,1,15.9,0.5,5.0,26.6,15.9,27.0,0,0,0],[45,8,2,6.35,0.0,0.0,29.9,16.2,29.9,0,0,0],[46,8,3,7.53,0.0,0.0,31.4,14.0,29.5,0,0,0],[47,8,4,7.34,0.0,0.0,32.0,14.4,28.1,1,0,0],[48,8,5,12.46,0.3,2.0,30.9,17.4,39.2,0,0,0],[49,9,0,8.71,0.0,0.0,30.6,15.1,33.1,0,0,0],[50,9,1,10.49,0.0,0.0,31.4,15.1,37.1,0,0,0],[51,9,2,11.39,0.0,0.0,33.1,16.3,34.9,0,0,0],[52,9,3,14.62,0.0,0.0,32.4,15.6,34.2,1,0,0],[53,9,4,10.24,0.0,0.0,29.6,16.8,37.4,0,0,0],[54,9,5,15.94,0.0,0.0,31.4,17.1,30.2,0,0,0],[55,10,0,14.86,0.0,0.0,37.4,21.3,32.4,1,0,0],[56,10,1,4.9,0.0,0.0,36.1,21.4,38.5,1,0,0],[57,10,2,5.43,0.0,0.0,29.7,17.8,37.4,0,0,0],[58,10,3,10.09,0.0,0.0,25.9,15.6,36.0,0,0,0],[59,10,4,14.03,0.0,0.0,27.7,13.4,25.6,0,0,0],[60,10,5,5.9,0.0,0.0,26.5,12.0,34.6,0,0,0],[61,11,0,21.49,34.1,21.0,21.9,16.2,67.7,0,0,0],[62,11,1,15.22,7.6,16.0,22.7,15.8,31.7,0,0,0],[63,11,2,17.57,26.1,16.0,18.5,13.9,49.0,0,1,0],[64,11,3,14.91,20.7,23.0,18.2,11.9,55.4,3,0,0],[65,11,4,19.27,0.2,1.0,21.3,11.4,21.6,0,0,1],[66,11,5,22.52,0.1,1.0,25.5,12.4,23.8,0,0,0],[67,12,0,14.4,0.0,0.0,26.6,11.6,20.5,0,1,0],[68,12,1,11.98,0.0,0.0,26.9,13.4,26.6,1,0,0],[69,12,2,11.61,0.0,0.0,31.1,15.0,27.4,0,0,0],[70,12,3,10.39,0.0,0.0,35.1,18.0,28.1,0,0,0],[71,12,4,24.68,0.5,2.0,32.2,20.1,28.8,1,0,0],[72,12,5,20.94,0.2,1.0,33.6,19.9,33.8,3,0,0],[73,13,0,8.38,0.0,0.0,30.5,14.6,27.4,1,0,0],[74,13,1,8.6,1.5,2.0,26.1,16.2,27.7,1,0,0],[75,13,2,9.32,0.3,3.0,26.4,16.4,28.8,0,0,0],[76,13,3,11.26,0.0,0.0,27.4,13.9,43.9,0,0,0],[77,13,4,15.37,0.0,0.0,30.3,14.9,33.8,0,0,1],[78,13,5,11.21,0.0,0.0,32.6,18.4,46.4,0,0,0],[79,14,0,10.16,0.0,0.0,34.3,18.2,27.7,0,0,0],[80,14,1,9.3,0.0,0.0,27.0,14.5,30.6,0,1,0],[81,14,2,10.98,0.0,0.0,27.7,14.6,46.1,1,0,0],[82,14,3,12.11,0.0,0.0,25.5,14.4,53.6,3,0,0],[83,14,4,14.64,0.0,0.0,27.4,15.2,51.5,0,0,0],[84,14,5,9.02,0.0,0.0,30.4,16.2,39.2,0,0,0],[85,15,0,10.19,0.0,0.0,33.3,18.7,35.6,0,0,0],[86,15,1,12.83,0.0,0.0,34.6,19.0,46.1,1,0,0],[87,15,2,13.94,0.0,0.0,34.9,17.8,34.6,0,0,0],[88,15,3,11.45,0.0,0.0,32.4,14.9,26.6,1,0,0],[89,15,4,7.91,0.0,0.0,27.7,12.6,29.9,1,0,0],[90,15,5,10.12,0.0,0.0,30.7,14.1,29.5,0,0,0],[91,16,0,11.08,3.6,7.0,23.7,14.3,31.7,0,0,0],[92,16,1,15.43,1.4,5.0,26.4,16.8,59.0,0,0,0],[93,16,2,17.04,11.8,14.0,21.1,12.3,33.1,0,0,0],[94,16,3,20.62,0.0,0.0,22.8,11.0,37.4,0,0,0],[95,16,4,15.22,0.0,0.0,26.3,14.0,47.9,1,0,0],[96,16,5,11.88,2.2,3.0,26.4,16.0,29.9,0,0,0],[97,17,0,20.77,0.8,4.0,26.7,13.4,28.1,0,0,0],[98,17,1,13.12,12.7,17.0,19.3,13.5,28.1,0,0,0],[99,17,2,21.9,2.2,14.0,21.2,13.0,20.2,2,0,0],[100,17,3,9.74,0.0,0.0,22.0,13.3,52.9,0,0,0],[101,17,4,7.96,0.0,0.0,21.9,11.0,49.3,0,0,0],[102,17,5,8.3,0.0,0.0,24.9,12.9,29.5,1,0,0],[103,18,0,7.57,0.0,0.0,23.4,12.9,28.4,0,0,0],[104,18,1,6.0,0.0,0.0,25.4,12.2,29.2,0,0,0],[105,18,2,6.94,0.0,0.0,28.4,14.8,25.9,0,0,0],[106,18,3,6.07,0.0,0.0,27.9,15.6,18.4,0,0,0],[107,18,4,9.04,1.0,3.0,26.3,14.0,20.2,0,0,0],[108,18,5,7.36,0.5,3.0,22.0,13.4,51.1,0,0,0],[109,19,0,11.47,0.0,0.0,18.4,8.8,51.5,0,0,0],[110,19,1,10.06,0.0,0.0,17.6,7.0,24.5,0,0,0],[111,19,2,14.82,0.1,1.0,18.0,7.6,18.4,0,0,0],[112,19,3,19.72,0.0,0.0,17.6,4.9,32.0,0,0,0],[113,19,4,7.92,0.1,1.0,18.2,8.5,19.8,0,0,0],[114,19,5,8.99,0.0,0.0,18.3,6.9,27.4,0,0,0],[115,20,0,14.07,0.0,0.0,21.8,8.2,23.0,1,0,0],[116,20,1,9.45,0.0,0.0,19.9,8.9,23.8,0,0,0],[117,20,2,10.23,0.0,0.0,20.6,10.0,28.4,0,0,0],[118,20,3,11.55,0.0,0.0,22.6,10.2,18.7,0,0,0],[119,20,4,19.37,0.0,0.0,21.2,10.9,18.0,3,0,0],[120,20,5,20.88,0.0,0.0,22.4,10.7,32.4,0,0,0],[121,21,0,8.1,0.0,0.0,19.2,8.7,53.3,0,0,0],[122,21,1,8.45,0.0,0.0,16.4,8.0,60.1,0,0,0],[123,21,2,9.04,0.0,0.0,15.1,4.6,47.9,0,0,0],[124,21,3,4.95,0.0,0.0,15.8,3.7,24.8,0,0,0],[125,21,4,20.83,0.8,3.0,13.6,5.0,20.5,1,0,0],[126,21,5,20.66,0.9,6.0,20.0,9.7,21.2,0,0,0],[127,22,0,24.04,38.8,23.0,18.7,13.3,52.6,1,0,0],[128,22,1,15.02,39.3,24.0,16.3,12.5,47.9,0,0,0],[129,22,2,5.9,34.9,22.0,14.1,12.7,32.8,0,0,0],[130,22,3,14.27,26.3,24.0,15.1,11.9,44.3,0,0,0],[131,22,4,15.24,36.7,24.0,14.7,11.5,48.2,0,0,0],[132,23,3,17.55,1.5,13.0,14.9,8.9,43.2,0,0,0],[133,23,4,13.47,5.7,16.0,15.1,10.3,23.8,3,0,1],[134,23,5,17.15,58.4,23.0,13.4,9.5,45.4,0,0,0],[135,24,0,16.72,0.0,0.0,13.5,4.6,22.0,0,0,0],[136,24,1,22.14,9.9,15.0,11.5,7.5,42.1,0,0,0],[137,24,2,13.76,2.5,11.0,12.2,5.5,38.5,0,0,0],[138,24,3,22.1,3.1,9.0,10.9,5.8,10.4,2,0,0],[139,24,4,23.57,2.1,10.0,15.4,10.7,16.2,0,0,0],[140,24,5,18.32,0.1,1.0,14.6,9.7,15.8,0,0,0],[141,25,0,19.42,0.0,0.0,13.6,6.9,31.0,0,0,1],[142,25,1,9.17,0.0,0.0,12.8,5.0,24.5,0,0,0],[143,25,2,12.87,0.0,0.0,11.9,5.0,24.8,3,0,0],[144,25,3,12.46,0.0,0.0,10.8,5.9,29.2,1,1,0],[145,25,4,10.55,0.0,0.0,9.7,4.8,34.6,1,0,0],[146,25,5,11.22,0.0,0.0,10.3,3.8,38.2,0,0,0],[147,26,0,11.33,0.0,0.0,12.4,5.9,38.9,1,0,0],[148,26,1,6.66,0.0,0.0,14.4,6.1,31.7,0,0,0],[149,26,2,8.12,0.0,0.0,12.8,5.8,38.9,1,0,0],[150,26,3,6.3,0.0,0.0,9.9,3.8,47.2,1,0,0],[151,26,4,12.69,0.0,0.0,9.8,3.9,53.3,2,0,0],[152,26,5,12.72,0.0,0.0,12.0,5.4,39.6,2,0,0],[153,27,0,8.98,0.0,0.0,11.6,3.9,30.2,0,0,0],[154,27,1,5.6,0.0,0.0,12.0,3.3,32.0,0,0,0],[155,27,2,21.3,15.8,10.0,12.7,2.6,25.6,4,0,0]],"pours":[{"id":"B01","dayIdx":65,"weekIdx":11,"elPt":"Laje 1.º Piso (Ala Este)","elEn":"1st Floor Slab (East Wing)","rain0":0.2,"rain72":0.2,"maxRain72":0.1,"rain7d":0.7,"tmin72":11.4,"tmax72":26.6,"gust72":23.8},{"id":"B02","dayIdx":77,"weekIdx":13,"elPt":"Laje 1.º Piso (Ala Oeste)","elEn":"1st Floor Slab (West Wing)","rain0":0.0,"rain72":0.0,"maxRain72":0.0,"rain7d":0.0,"tmin72":14.9,"tmax72":34.3,"gust72":46.4},{"id":"B03","dayIdx":133,"weekIdx":23,"elPt":"Laje Superior (Ala Este)","elEn":"Upper Slab (East Wing)","rain0":5.7,"rain72":58.9,"maxRain72":58.4,"rain7d":76.5,"tmin72":4.6,"tmax72":15.1,"gust72":45.4},{"id":"B04","dayIdx":141,"weekIdx":25,"elPt":"Grande Laje Frontal (Sudoeste)","elEn":"Main Front Slab (Southwest)","rain0":0.0,"rain72":0.0,"maxRain72":0.0,"rain7d":0.0,"tmin72":5.0,"tmax72":13.6,"gust72":31.0}],"zones":[{"id":"Z1","pt":"Zona A · Ala Oeste","en":"Zone A · West Wing","share30":19.5,"recent7":2.74},{"id":"Z2","pt":"Zona B · Ala Este","en":"Zone B · East Wing","share30":20.4,"recent7":2.67},{"id":"Z3","pt":"Zona C · Frente Sudoeste","en":"Zone C · Southwest Front","share30":44.7,"recent7":11.26},{"id":"Z4","pt":"Zona D · Núcleo & Grua","en":"Zone D · Core & Tower Crane","share30":15.3,"recent7":4.04}]};</script>
+  <script>
+(function () {
+  const DATA = window.__ARTICLE_DATA__;
+  if (!DATA) return;
+
+  const fmtDec = (v, dec, lang) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "-";
+    const s = Number(v).toFixed(dec);
+    return lang === "en" ? s : s.replace(".", ",");
+  };
+
+  // Shared state across PT and EN panels
+  const state = {
+    // Widget 1: Structural heatmap signal simulator
+    scenario: "cloud", // cloud | slab | rain | drift
+    wSobel: 55,
+    wClahe: 30,
+    wLab: 15,
+    noiseFloor: 18,
+
+    // Widget 2: Continuity & 155-day ERA5 explorer
+    rainThr: 15,
+    gustThr: 55,
+    lowChgThr: DATA.pilot.lowChgThresh, // 9.3
+    showRain: true,
+    showChg: true,
+    showPours: true,
+    hoverWeekIdx: 22, // W23 (176 mm storm week)
+
+    // Widget 3: 72h Concrete curing auditor
+    cureRainCrit: 35,
+    cureHeatWarn: 32,
+    cureColdWarn: 5,
+    simRain72: 18,
+    simTmin72: 7.5,
+    simTmax72: 26.0,
+    simGust72: 42,
+    selectedPourId: "B03",
+  };
+
+  const SCENARIOS = {
+    cloud: {
+      pt: "Nuvem + Sombra",
+      en: "Cloud + Shadow",
+      descPt: "Passagem rápida de nuvens altera o brilho global da cena, sem alteração física na estrutura (apenas trabalho pontual na Zona B).",
+      descEn: "Fast cloud cover shifts global exposure across the frame with no structural work except localized progress in Zone B.",
+      // [naivePct, edgeSignal, lumaSignal, chromaSignal] per zone (A, B, C, D) + background sky/ground false signal
+      zones: [
+        { naive: 68, edge: 6, luma: 52, chroma: 10 },
+        { naive: 74, edge: 76, luma: 62, chroma: 44 }, // actual work in Zone B
+        { naive: 62, edge: 8, luma: 48, chroma: 12 },
+        { naive: 58, edge: 10, luma: 44, chroma: 10 },
+      ],
+      bg: { naive: 64, edge: 4, luma: 46, chroma: 8 },
+    },
+    slab: {
+      pt: "Laje Nova + Cofragem",
+      en: "New Slab + Formwork",
+      descPt: "Avanço estrutural real nas Zonas B e C (cofragem amarela e betão fresco) sob luz estável.",
+      descEn: "Real structural advance in Zones B and C (yellow formwork and fresh concrete) under stable lighting.",
+      zones: [
+        { naive: 18, edge: 12, luma: 14, chroma: 10 },
+        { naive: 72, edge: 84, luma: 64, chroma: 78 },
+        { naive: 66, edge: 78, luma: 58, chroma: 70 },
+        { naive: 26, edge: 22, luma: 20, chroma: 16 },
+      ],
+      bg: { naive: 16, edge: 6, luma: 12, chroma: 8 },
+    },
+    rain: {
+      pt: "Chuva / Piso Molhado",
+      en: "Rain / Wet Slab",
+      descPt: "Betão molhado escurece toda a plataforma e altera a tonalidade sem avanço construtivo real.",
+      descEn: "Wet concrete darkens the entire deck and shifts color tones with no physical progress.",
+      zones: [
+        { naive: 78, edge: 10, luma: 64, chroma: 42 },
+        { naive: 74, edge: 12, luma: 60, chroma: 38 },
+        { naive: 82, edge: 14, luma: 68, chroma: 46 },
+        { naive: 70, edge: 12, luma: 58, chroma: 36 },
+      ],
+      bg: { naive: 72, edge: 8, luma: 56, chroma: 30 },
+    },
+    drift: {
+      pt: "Desvio Câmara (8 px)",
+      en: "Camera Drift (8 px)",
+      descPt: "Sem estabilização ORB+RANSAC, um desvio de 8 px cria halos falsos em todas as arestas; estabilizado, o ruído cai para o nível residual.",
+      descEn: "Without ORB+RANSAC stabilization, an 8 px camera shift creates false halos along every edge; once stabilized, residual noise collapses.",
+      zones: [
+        { naive: 84, edge: 12, luma: 14, chroma: 10 },
+        { naive: 88, edge: 74, luma: 54, chroma: 48 },
+        { naive: 80, edge: 10, luma: 12, chroma: 10 },
+        { naive: 86, edge: 14, luma: 16, chroma: 12 },
+      ],
+      bg: { naive: 76, edge: 8, luma: 10, chroma: 8 },
+    },
+  };
+
+  const I18N = {
+    pt: {
+      f1Kicker: "Figura 01 · Simulador Interativo do Mapa Estrutural (Camadas 1–2)",
+      f1Title: "Subtração Simples vs. Fusão Ponderada (Sobel + CLAHE + LAB)",
+      reset: "Repor",
+      scenLbl: "Cenário de campo",
+      sobelLbl: "Sobel (Arestas)",
+      claheLbl: "CLAHE (Luma)",
+      labLbl: "LAB (Cor)",
+      noiseLbl: "Corte Ruído",
+      leftTitle: "Subtração Simples (|A - B|)",
+      rightTitle: "Mapa Ponderado (Estabilizado)",
+      fpNaive: "Ruído Falso (Subtração)",
+      fpWeighted: "Ruído Falso (Ponderado)",
+      snrLbl: "Contraste Obra / Ruído",
+      f1Cap:
+        "Dados reais do piloto: 152/155 frames válidos (3 IR rejeitados), desvio médio de 5,67 px corrigido por ORB+RANSAC (máx. 15,65 px) e 78,5% de área enquadrada alterada ao longo do semestre. Os pesos padrão do pipeline são 55% Sobel, 30% CLAHE e 15% LAB com supressão abaixo de 18%.",
+
+      f2Kicker: "Figura 02 · Explorador Real de 155 Dias (Open-Meteo ERA5 + Visão)",
+      f2Title: "Continuidade Semanal da Obra e Impacto Climático (S01 a S27)",
+      rainThrLbl: "Chuva forte",
+      gustThrLbl: "Rajada alerta",
+      lowChgLbl: "Limiar baixa ativ.",
+      togRain: "Chuva semanal (mm)",
+      togChg: "Índice visual médio",
+      togPours: "Betonagens (B01–B04)",
+      kpiProd: "Dias Produtivos",
+      kpiDry: "Abrandamento Seco",
+      kpiWx: "Impacto Intempérie",
+      daysShort: "dias",
+      wkPrefix: "S",
+      pourWord: "betonagem",
+      poursWord: "betonagens",
+      wxDaysWord: "d intempérie",
+      dryDaysWord: "d abrand. seco",
+      f2Readout: (w) =>
+        `Semana S${String(w.wk).padStart(2, "0")} (${w.days} dias capturados) · Chuva: ${fmtDec(w.rain, 1, "pt")} mm · Índice visual médio: ${fmtDec(w.avgChg, 1, "pt")} · Intempérie: ${w.wxDays} d · Abrand. seco: ${w.dryDays} d${w.pours.length ? " · Betonagem: " + w.pours.join(", ") : ""}`,
+      f2Cap:
+        "Série anonimizada real dos 155 dias capturados (27 semanas relativas, sem datas nem coordenadas). Total do semestre: 424,0 mm de chuva, 12 dias de chuva forte, rajadas até 70,6 km/h e máxima de 38,3 °C. Passe o cursor nas barras para inspecionar cada semana.",
+
+      t1Kicker: "Tabela Interativa · Auditoria de Cura de Betão (Janela Crítica 72h)",
+      t1Title: "Semáforo Climático das 4 Betonagens Estruturais + Simulador",
+      critRainLbl: "Chuva crítica 72h",
+      warnHeatLbl: "Calor alerta",
+      warnColdLbl: "Frio alerta",
+      simHead: "Simular Nova Betonagem (B05)",
+      simRain: "Chuva 72h (mm)",
+      simTmin: "T. Mín (°C)",
+      simTmax: "T. Máx (°C)",
+      simGust: "Rajada (km/h)",
+      cols: ["ID & Elemento", "Semana", "Chuva 72h", "Pico 24h", "T. Mín / Máx", "Rajada", "Diagnóstico 72h"],
+      simName: "Nova Laje (Simulação)",
+      stOptimal: "Cura Ótima",
+      stCautionRain: "Condicionada (Chuva)",
+      stCautionHeat: "Condicionada (Calor)",
+      stCautionCold: "Condicionada (Frio)",
+      stCautionWind: "Condicionada (Vento)",
+      stCritRain: "Crítico (Chuva 72h)",
+      stCritHeat: "Crítico (Calor)",
+      stCritCold: "Crítico (Frio)",
+      assessOk: "Condições térmicas e hídricas favoráveis nas 72h críticas (baixo risco de retração ou lavagem).",
+      assessRainCrit: (r, pk) => `Chuva intensa nas 72h (${fmtDec(r, 1, "pt")} mm; pico ${fmtDec(pk, 1, "pt")} mm/dia): verificar acabamento superficial e lavagem de pasta.`,
+      assessRainWarn: (r) => `Precipitação moderada nas 72h (${fmtDec(r, 1, "pt")} mm): monitorizar drenagem e proteção inicial.`,
+      assessHeatCrit: (t) => `Calor extremo nas 72h (máx. ${fmtDec(t, 1, "pt")} °C): elevado risco de retração plástica; cura húmida intensiva obrigatória.`,
+      assessHeatWarn: (t) => `Temperatura elevada nas 72h (máx. ${fmtDec(t, 1, "pt")} °C): reforçar proteção contra evaporação rápida.`,
+      assessColdCrit: (t) => `Mínima crítica nas 72h (${fmtDec(t, 1, "pt")} °C): abrandamento da hidratação do cimento; validar prazo de descofragem.`,
+      assessColdWarn: (t) => `Noites frias nas 72h (${fmtDec(t, 1, "pt")} °C): respeitar tempos mínimos de descofragem.`,
+      assessWind: (g) => `Rajadas fortes (${fmtDec(g, 1, "pt")} km/h): risco acrescido de secagem superficial.`,
+      t1Note:
+        "Auditoria automática cruzando cada betonagem estrutural com as 72h seguintes na API Open-Meteo ERA5. Clique em qualquer linha para ler o parecer técnico detalhado.",
+    },
+    en: {
+      f1Kicker: "Figure 01 · Interactive Structural Map Simulator (Layers 1–2)",
+      f1Title: "Raw Pixel Subtraction vs. Weighted Fusion (Sobel + CLAHE + LAB)",
+      reset: "Reset",
+      scenLbl: "Field scenario",
+      sobelLbl: "Sobel (Edges)",
+      claheLbl: "CLAHE (Luma)",
+      labLbl: "LAB (Color)",
+      noiseLbl: "Noise Cut",
+      leftTitle: "Raw Pixel Diff (|A - B|)",
+      rightTitle: "Weighted Map (Stabilized)",
+      fpNaive: "False Noise (Raw Diff)",
+      fpWeighted: "False Noise (Weighted)",
+      snrLbl: "Work / Noise Contrast",
+      f1Cap:
+        "Audited pilot baseline: 152/155 valid frames (3 IR rejected), 5.67 px mean drift corrected via ORB+RANSAC (max 15.65 px), and 78.5% frame area altered over six months. Default pipeline weights are 55% Sobel, 30% CLAHE, and 15% LAB with background suppression below 18%.",
+
+      f2Kicker: "Figure 02 · Real 155-Day Explorer (Open-Meteo ERA5 + Vision)",
+      f2Title: "Weekly Site Continuity and Weather Impact (W01 to W27)",
+      rainThrLbl: "Heavy rain",
+      gustThrLbl: "Wind gust alert",
+      lowChgLbl: "Low-activity cut",
+      togRain: "Weekly rain (mm)",
+      togChg: "Mean visual index",
+      togPours: "Pours (B01–B04)",
+      kpiProd: "Productive Days",
+      kpiDry: "Dry Slowdown",
+      kpiWx: "Weather Impacted",
+      daysShort: "days",
+      wkPrefix: "W",
+      pourWord: "pour",
+      poursWord: "pours",
+      wxDaysWord: "d weather",
+      dryDaysWord: "d dry slow",
+      f2Readout: (w) =>
+        `Week W${String(w.wk).padStart(2, "0")} (${w.days} captured days) · Rain: ${fmtDec(w.rain, 1, "en")} mm · Mean visual index: ${fmtDec(w.avgChg, 1, "en")} · Weather: ${w.wxDays} d · Dry slow: ${w.dryDays} d${w.pours.length ? " · Pour: " + w.pours.join(", ") : ""}`,
+      f2Cap:
+        "Real anonymized 155-day pilot series (27 relative weeks, zero calendar dates or coordinates). Six-month totals: 424.0 mm rainfall, 12 heavy-rain days, gusts up to 70.6 km/h, and highs up to 38.3 °C. Hover across the chart to inspect any week.",
+
+      t1Kicker: "Interactive Table · Concrete Curing Audit (Critical 72h Window)",
+      t1Title: "72-Hour Weather Traffic Light Across 4 Structural Pours + Simulator",
+      critRainLbl: "Critical 72h rain",
+      warnHeatLbl: "Heat alert",
+      warnColdLbl: "Cold alert",
+      simHead: "Simulate Custom Pour (B05)",
+      simRain: "72h Rain (mm)",
+      simTmin: "Min T (°C)",
+      simTmax: "Max T (°C)",
+      simGust: "Gust (km/h)",
+      cols: ["ID & Element", "Week", "72h Rain", "24h Peak", "Min / Max T", "Gust", "72h Assessment"],
+      simName: "Custom Slab (Simulated)",
+      stOptimal: "Optimal Curing",
+      stCautionRain: "Caution (Rain)",
+      stCautionHeat: "Caution (Heat)",
+      stCautionCold: "Caution (Cold)",
+      stCautionWind: "Caution (Wind)",
+      stCritRain: "Critical (72h Rain)",
+      stCritHeat: "Critical (Heat)",
+      stCritCold: "Critical (Cold)",
+      assessOk: "Favorable thermal and moisture conditions across the critical 72h window (low shrinkage or washout risk).",
+      assessRainCrit: (r, pk) => `Heavy rainfall over 72h (${fmtDec(r, 1, "en")} mm; peak ${fmtDec(pk, 1, "en")} mm/day): inspect surface finish and paste washout.`,
+      assessRainWarn: (r) => `Moderate rainfall over 72h (${fmtDec(r, 1, "en")} mm): monitor drainage and early surface protection.`,
+      assessHeatCrit: (t) => `Extreme heat over 72h (max ${fmtDec(t, 1, "en")} °C): high plastic shrinkage risk; intensive wet curing required.`,
+      assessHeatWarn: (t) => `Elevated temperature over 72h (max ${fmtDec(t, 1, "en")} °C): protect against rapid surface evaporation.`,
+      assessColdCrit: (t) => `Critical low over 72h (${fmtDec(t, 1, "en")} °C): slower cement hydration; verify formwork stripping schedule.`,
+      assessColdWarn: (t) => `Cold nights over 72h (${fmtDec(t, 1, "en")} °C): observe minimum formwork stripping times.`,
+      assessWind: (g) => `Strong gusts (${fmtDec(g, 1, "en")} km/h): increased risk of rapid surface drying.`,
+      t1Note:
+        "Automated audit matching each structural pour with the following 72 hours from Open-Meteo ERA5. Click any row to read the detailed engineering assessment.",
+    },
+  };
+
+  function heatColor(val, alphaFloor) {
+    // Swiss editorial crimson/slate heat scale
+    const v = Math.max(0, Math.min(100, val));
+    if (v <= alphaFloor) return "rgba(10,10,10,0.03)";
+    const norm = Math.min(1, (v - alphaFloor) / Math.max(1, 100 - alphaFloor));
+    const a = (0.14 + norm * 0.72).toFixed(2);
+    return `rgba(225,59,71,${a})`;
+  }
+
+  // ==================== WIDGET 1: HEATMAP SIGNAL SIMULATOR ====================
+  const fig1Hosts = [];
+
+  function mountFig1(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    host.innerHTML = `
+      <figure class="ix-panel">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${t.f1Kicker}</div>
+            <div class="fig-title">${t.f1Title}</div>
+          </div>
+          <button type="button" class="ix-reset" data-act="reset">${t.reset}</button>
+        </div>
+        <div class="ix-controls">
+          <div class="ix-ctrl ix-ctrl-seg">
+            <span>${t.scenLbl}</span>
+            <div class="ix-seg" data-role="scen-seg">
+              ${Object.keys(SCENARIOS)
+                .map((k) => `<button type="button" data-scen="${k}">${SCENARIOS[k][lang]}</button>`)
+                .join("")}
+            </div>
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.sobelLbl}: <strong data-role="lbl-sobel">55%</strong></span>
+            <input type="range" min="0" max="100" step="5" data-role="sl-sobel" value="${state.wSobel}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.claheLbl}: <strong data-role="lbl-clahe">30%</strong></span>
+            <input type="range" min="0" max="100" step="5" data-role="sl-clahe" value="${state.wClahe}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.labLbl}: <strong data-role="lbl-lab">15%</strong></span>
+            <input type="range" min="0" max="100" step="5" data-role="sl-lab" value="${state.wLab}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.noiseLbl}: <strong data-role="lbl-noise">18%</strong></span>
+            <input type="range" min="0" max="40" step="2" data-role="sl-noise" value="${state.noiseFloor}" />
+          </div>
+        </div>
+        <div class="ix-live-stats" data-role="kpis"></div>
+        <div class="ix-readout" data-role="desc"></div>
+        <div class="fig-grid-2">
+          <div>
+            <div class="mini-lbl">${t.leftTitle}</div>
+            <div data-role="svg-naive"></div>
+          </div>
+          <div>
+            <div class="mini-lbl">${t.rightTitle}</div>
+            <div data-role="svg-weighted"></div>
+          </div>
+        </div>
+        <figcaption>${t.f1Cap}</figcaption>
+      </figure>
+    `;
+
+    host.querySelectorAll("[data-scen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.scenario = btn.dataset.scen;
+        updateAllFig1();
+      });
+    });
+    const bindSlider = (role, key) => {
+      const el = host.querySelector(`[data-role="${role}"]`);
+      el.addEventListener("input", () => {
+        state[key] = Number(el.value);
+        updateAllFig1();
+      });
+    };
+    bindSlider("sl-sobel", "wSobel");
+    bindSlider("sl-clahe", "wClahe");
+    bindSlider("sl-lab", "wLab");
+    bindSlider("sl-noise", "noiseFloor");
+
+    host.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      state.scenario = "cloud";
+      state.wSobel = 55;
+      state.wClahe = 30;
+      state.wLab = 15;
+      state.noiseFloor = 18;
+      updateAllFig1();
+    });
+
+    fig1Hosts.push(host);
+  }
+
+  function renderZoneGridSvg(vals, bgVal, floor, lang) {
+    const zNames =
+      lang === "en"
+        ? ["Zone A · West", "Zone B · East", "Zone C · SW Front", "Zone D · Core/Crane"]
+        : ["Zona A · Oeste", "Zona B · Este", "Zona C · Sudoeste", "Zona D · Núcleo"];
+    const rects = [
+      { x: 18, y: 26, w: 148, h: 66 },
+      { x: 174, y: 26, w: 148, h: 66 },
+      { x: 18, y: 100, w: 148, h: 66 },
+      { x: 174, y: 100, w: 148, h: 66 },
+    ];
+    const bgFill = heatColor(bgVal, floor);
+    const cells = rects
+      .map((r, i) => {
+        const v = vals[i];
+        const eff = v <= floor ? 0 : Math.round(((v - floor) / Math.max(1, 100 - floor)) * 100);
+        const fill = heatColor(v, floor);
+        const active = eff >= 28;
+        const txtCol = eff >= 58 ? "#ffffff" : "#0a0a0a";
+        return `
+          <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+          <rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${fill}" stroke="${active ? "#e13b47" : "#0a0a0a"}" stroke-width="${active ? 1.8 : 1}"/>
+          <text x="${r.x + 8}" y="${r.y + 18}" font-size="9.5" font-weight="800" fill="${txtCol}">${zNames[i]}</text>
+          <text x="${r.x + 8}" y="${r.y + 44}" font-size="18" font-weight="900" fill="${txtCol}">${eff}%</text>
+          <text x="${r.x + 8}" y="${r.y + 58}" font-size="8.5" font-weight="700" fill="${txtCol}" opacity="0.85">${lang === "en" ? "Signal" : "Sinal"} ${Math.round(v)}%</text>
+        `;
+      })
+      .join("");
+
+    return `
+      <svg viewBox="0 0 340 184" width="100%" style="display:block;border:1px solid #e4e6ea;background:#f7f7f8;">
+        <rect x="0" y="0" width="340" height="184" fill="${bgFill}"/>
+        <text x="18" y="16" font-size="8.5" font-weight="800" fill="#5b6472" letter-spacing="0.06em">${lang === "en" ? "BACKGROUND NOISE" : "RUÍDO FUNDO"}: ${Math.round(bgVal <= floor ? 0 : ((bgVal - floor) / Math.max(1, 100 - floor)) * 100)}%</text>
+        ${cells}
+      </svg>
+    `;
+  }
+
+  function updateAllFig1() {
+    const sc = SCENARIOS[state.scenario];
+    const sumW = Math.max(1, state.wSobel + state.wClahe + state.wLab);
+    const fS = state.wSobel / sumW;
+    const fL = state.wClahe / sumW;
+    const fC = state.wLab / sumW;
+
+    const naiveVals = sc.zones.map((z) => z.naive);
+    const weightVals = sc.zones.map((z) => z.edge * fS + z.luma * fL + z.chroma * fC);
+    const bgW = sc.bg.edge * fS + sc.bg.luma * fL + sc.bg.chroma * fC;
+
+    const floor = state.noiseFloor;
+    const effFn = (v) => (v <= floor ? 0 : ((v - floor) / Math.max(1, 100 - floor)) * 100);
+
+    // False positive average across non-active zones + background
+    const activeIdx = state.scenario === "slab" ? [1, 2] : state.scenario === "rain" ? [] : [1];
+    const nonActiveNaive = [sc.bg.naive];
+    const nonActiveWeight = [bgW];
+    sc.zones.forEach((z, idx) => {
+      if (!activeIdx.includes(idx)) {
+        nonActiveNaive.push(z.naive);
+        nonActiveWeight.push(weightVals[idx]);
+      }
+    });
+    const fpN = nonActiveNaive.reduce((a, b) => a + effFn(b), 0) / nonActiveNaive.length;
+    const fpW = nonActiveWeight.reduce((a, b) => a + effFn(b), 0) / nonActiveWeight.length;
+    const sigW =
+      activeIdx.length > 0
+        ? activeIdx.reduce((a, idx) => a + effFn(weightVals[idx]), 0) / activeIdx.length
+        : 0;
+    const snr = activeIdx.length === 0 ? (fpW < 8 ? "OK" : `${fmtDec(fpW, 0, "en")}%`) : `${fmtDec(sigW / Math.max(1, fpW), 1, "en")}x`;
+
+    fig1Hosts.forEach((host) => {
+      const lang = host.dataset.wlang || "pt";
+      const t = I18N[lang];
+      host.querySelectorAll("[data-scen]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.scen === state.scenario);
+      });
+      host.querySelector('[data-role="sl-sobel"]').value = state.wSobel;
+      host.querySelector('[data-role="sl-clahe"]').value = state.wClahe;
+      host.querySelector('[data-role="sl-lab"]').value = state.wLab;
+      host.querySelector('[data-role="sl-noise"]').value = state.noiseFloor;
+
+      host.querySelector('[data-role="lbl-sobel"]').textContent = `${Math.round(fS * 100)}%`;
+      host.querySelector('[data-role="lbl-clahe"]').textContent = `${Math.round(fL * 100)}%`;
+      host.querySelector('[data-role="lbl-lab"]').textContent = `${Math.round(fC * 100)}%`;
+      host.querySelector('[data-role="lbl-noise"]').textContent = `${state.noiseFloor}%`;
+
+      const snrDisp =
+        activeIdx.length === 0
+          ? fpW < 10
+            ? lang === "en"
+              ? "Clean (0 false alarms)"
+              : "Limpo (sem falsos alertas)"
+            : `${fmtDec(fpW, 0, lang)}% ${lang === "en" ? "leakage" : "fuga"}`
+          : `${fmtDec(sigW / Math.max(1, fpW), 1, lang)}×`;
+
+      host.querySelector('[data-role="kpis"]').innerHTML = `
+        <div class="ix-stat red"><span>${t.fpNaive}</span><strong>${fmtDec(fpN, 0, lang)}%</strong></div>
+        <div class="ix-stat"><span>${t.fpWeighted}</span><strong>${fmtDec(fpW, 0, lang)}%</strong></div>
+        <div class="ix-stat${fpW > 20 ? " red" : ""}"><span>${t.snrLbl}</span><strong>${snrDisp}</strong></div>
+      `;
+      host.querySelector('[data-role="desc"]').textContent = lang === "en" ? sc.descEn : sc.descPt;
+      host.querySelector('[data-role="svg-naive"]').innerHTML = renderZoneGridSvg(naiveVals, sc.bg.naive, floor, lang);
+      host.querySelector('[data-role="svg-weighted"]').innerHTML = renderZoneGridSvg(weightVals, bgW, floor, lang);
+    });
+  }
+
+  // ==================== WIDGET 2: 155-DAY CONTINUITY & ERA5 EXPLORER ====================
+  const fig2Hosts = [];
+
+  function computeContinuity() {
+    let prod = 0;
+    let drySlow = 0;
+    let wxImp = 0;
+    const wkMap = new Map();
+
+    // Map pour IDs by dayIdx
+    const pourByDay = Object.create(null);
+    DATA.pours.forEach((p) => {
+      pourByDay[p.dayIdx] = p.id;
+    });
+
+    DATA.days.forEach((d) => {
+      // [dayIdx, weekIdx, dow, chg, precip, phours, tmax, tmin, gust, peakW, hasVeh, isPour]
+      const [dayIdx, wk, dow, chg, precip, phours, , , gust, peakW, hasVeh, isPour] = d;
+      const isSev = precip >= state.rainThr || (precip >= state.rainThr * (2 / 3) && phours >= 6) || gust >= state.gustThr;
+      let cat = "prod";
+      if (isPour) {
+        prod += 1;
+        cat = "prod";
+      } else if (isSev) {
+        wxImp += 1;
+        cat = "wx";
+      } else if (dow < 5 && precip < 1.0 && chg > 0 && chg <= state.lowChgThr && peakW === 0 && !hasVeh) {
+        drySlow += 1;
+        cat = "dry";
+      } else {
+        prod += 1;
+        cat = "prod";
+      }
+
+      if (!wkMap.has(wk)) {
+        wkMap.set(wk, { wk, days: 0, rain: 0, chgSum: 0, chgN: 0, wxDays: 0, dryDays: 0, pours: [] });
+      }
+      const w = wkMap.get(wk);
+      w.days += 1;
+      w.rain += precip;
+      if (chg > 0) {
+        w.chgSum += chg;
+        w.chgN += 1;
+      }
+      if (cat === "wx") w.wxDays += 1;
+      if (cat === "dry") w.dryDays += 1;
+      if (pourByDay[dayIdx]) w.pours.push(pourByDay[dayIdx]);
+    });
+
+    const weeks = Array.from(wkMap.values())
+      .sort((a, b) => a.wk - b.wk)
+      .map((w) => ({
+        ...w,
+        rain: Math.round(w.rain * 10) / 10,
+        avgChg: w.chgN > 0 ? Math.round((w.chgSum / w.chgN) * 10) / 10 : 0,
+      }));
+
+    return { prod, drySlow, wxImp, total: DATA.days.length, weeks };
+  }
+
+  function mountFig2(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    host.innerHTML = `
+      <figure class="ix-panel">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${t.f2Kicker}</div>
+            <div class="fig-title">${t.f2Title}</div>
+          </div>
+          <button type="button" class="ix-reset" data-act="reset">${t.reset}</button>
+        </div>
+        <div class="ix-controls">
+          <div class="ix-ctrl">
+            <span>${t.rainThrLbl}: <strong data-role="lbl-rain">15 mm/d</strong></span>
+            <input type="range" min="5" max="30" step="1" data-role="sl-rain" value="${state.rainThr}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.gustThrLbl}: <strong data-role="lbl-gust">55 km/h</strong></span>
+            <input type="range" min="40" max="75" step="5" data-role="sl-gust" value="${state.gustThr}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.lowChgLbl}: <strong data-role="lbl-chg">9,3</strong></span>
+            <input type="range" min="4" max="15" step="0.3" data-role="sl-chg" value="${state.lowChgThr}" />
+          </div>
+        </div>
+        <div class="ix-live-stats" data-role="kpis"></div>
+        <div data-role="stack-bar" style="margin-bottom:10px"></div>
+        <div class="ix-toggles" style="margin-top:8px">
+          <button type="button" class="ix-tog active red" data-tog="showRain"><span class="dot-red"></span>${t.togRain}</button>
+          <button type="button" class="ix-tog active" data-tog="showChg"><span class="dot-ink"></span>${t.togChg}</button>
+          <button type="button" class="ix-tog active" data-tog="showPours">${t.togPours}</button>
+        </div>
+        <div class="ix-readout-sm" data-role="readout"></div>
+        <div data-role="chart-wrap"></div>
+        <figcaption>${t.f2Cap}</figcaption>
+      </figure>
+    `;
+
+    const bind = (role, key) => {
+      const el = host.querySelector(`[data-role="${role}"]`);
+      el.addEventListener("input", () => {
+        state[key] = Number(el.value);
+        updateAllFig2();
+      });
+    };
+    bind("sl-rain", "rainThr");
+    bind("sl-gust", "gustThr");
+    bind("sl-chg", "lowChgThr");
+
+    host.querySelectorAll("[data-tog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.tog;
+        state[k] = !state[k];
+        updateAllFig2();
+      });
+    });
+
+    host.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      state.rainThr = 15;
+      state.gustThr = 55;
+      state.lowChgThr = DATA.pilot.lowChgThresh;
+      state.showRain = true;
+      state.showChg = true;
+      state.showPours = true;
+      state.hoverWeekIdx = 22;
+      updateAllFig2();
+    });
+
+    fig2Hosts.push(host);
+  }
+
+  function updateAllFig2() {
+    const res = computeContinuity();
+    const pPct = (res.prod / res.total) * 100;
+    const dPct = (res.drySlow / res.total) * 100;
+    const wPct = (res.wxImp / res.total) * 100;
+
+    const maxRain = Math.max(40, ...res.weeks.map((w) => w.rain));
+    const maxChg = Math.max(20, ...res.weeks.map((w) => w.avgChg));
+
+    const W = 740;
+    const H = 240;
+    const padL = 42;
+    const padR = 38;
+    const padT = 32;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const stepX = plotW / res.weeks.length;
+    const barW = Math.max(8, stepX * 0.62);
+
+    fig2Hosts.forEach((host) => {
+      const lang = host.dataset.wlang || "pt";
+      const t = I18N[lang];
+
+      host.querySelector('[data-role="sl-rain"]').value = state.rainThr;
+      host.querySelector('[data-role="sl-gust"]').value = state.gustThr;
+      host.querySelector('[data-role="sl-chg"]').value = state.lowChgThr;
+      host.querySelector('[data-role="lbl-rain"]').textContent = `${state.rainThr} mm/d`;
+      host.querySelector('[data-role="lbl-gust"]').textContent = `${state.gustThr} km/h`;
+      host.querySelector('[data-role="lbl-chg"]').textContent = fmtDec(state.lowChgThr, 1, lang);
+
+      host.querySelectorAll("[data-tog]").forEach((btn) => {
+        btn.classList.toggle("active", Boolean(state[btn.dataset.tog]));
+      });
+
+      host.querySelector('[data-role="kpis"]').innerHTML = `
+        <div class="ix-stat"><span>${t.kpiProd}</span><strong>${fmtDec(pPct, 1, lang)}% (${res.prod}/${res.total})</strong></div>
+        <div class="ix-stat"><span>${t.kpiDry}</span><strong>${fmtDec(dPct, 1, lang)}% (${res.drySlow}/${res.total})</strong></div>
+        <div class="ix-stat red"><span>${t.kpiWx}</span><strong>${fmtDec(wPct, 1, lang)}% (${res.wxImp}/${res.total})</strong></div>
+      `;
+
+      host.querySelector('[data-role="stack-bar"]').innerHTML = `
+        <div style="display:flex;height:22px;width:100%;border:1px solid #0a0a0a;overflow:hidden;font-size:0.7rem;font-weight:900;font-variant-numeric:tabular-nums">
+          <div style="width:${pPct.toFixed(1)}%;background:#0a0a0a;color:#fff;display:flex;align-items:center;justify-content:center">${pPct >= 10 ? fmtDec(pPct, 1, lang) + "%" : ""}</div>
+          <div style="width:${dPct.toFixed(1)}%;background:#9ca3af;color:#0a0a0a;display:flex;align-items:center;justify-content:center">${dPct >= 8 ? fmtDec(dPct, 1, lang) + "%" : ""}</div>
+          <div style="width:${wPct.toFixed(1)}%;background:#e13b47;color:#fff;display:flex;align-items:center;justify-content:center">${wPct >= 8 ? fmtDec(wPct, 1, lang) + "%" : ""}</div>
+        </div>
+      `;
+
+      const activeW = res.weeks[Math.min(state.hoverWeekIdx, res.weeks.length - 1)];
+      host.querySelector('[data-role="readout"]').textContent = t.f2Readout(activeW);
+
+      // Build crisp SVG
+      const yRain = (v) => padT + plotH - (v / maxRain) * plotH;
+      const yChg = (v) => padT + plotH - (v / maxChg) * plotH;
+      const xCenter = (i) => padL + i * stepX + stepX / 2;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1]
+        .map((f) => {
+          const y = padT + plotH * (1 - f);
+          const rLbl = Math.round(maxRain * f);
+          const cLbl = Math.round(maxChg * f);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e4e6ea" stroke-width="1"/>
+            <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#5b6472">${rLbl}</text>
+            <text x="${W - padR + 6}" y="${y + 3}" text-anchor="start" font-size="9" fill="#0a0a0a">${cLbl}</text>
+          `;
+        })
+        .join("");
+
+      const bars = state.showRain
+        ? res.weeks
+            .map((w, i) => {
+              const cx = xCenter(i);
+              const bh = (w.rain / maxRain) * plotH;
+              const y = padT + plotH - bh;
+              const fill = w.wxDays > 0 ? "#e13b47" : "#cbd5e1";
+              return `<rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${Math.max(0, bh)}" fill="${fill}" opacity="${i === state.hoverWeekIdx ? 1 : 0.85}"/>`;
+            })
+            .join("")
+        : "";
+
+      let lineSvg = "";
+      if (state.showChg) {
+        const pts = res.weeks.map((w, i) => `${xCenter(i).toFixed(1)},${yChg(w.avgChg).toFixed(1)}`).join(" ");
+        const dots = res.weeks
+          .map(
+            (w, i) =>
+              `<circle cx="${xCenter(i).toFixed(1)}" cy="${yChg(w.avgChg).toFixed(1)}" r="${i === state.hoverWeekIdx ? 4.5 : 2.6}" fill="#0a0a0a" stroke="#ffffff" stroke-width="1"/>`
+          )
+          .join("");
+        lineSvg = `<polyline points="${pts}" fill="none" stroke="#0a0a0a" stroke-width="2"/>${dots}`;
+      }
+
+      const pourMarkers = state.showPours
+        ? res.weeks
+            .map((w, i) => {
+              if (!w.pours.length) return "";
+              const cx = xCenter(i);
+              const cy = padT + 6;
+              return `
+                <polygon points="${cx},${cy - 5} ${cx + 5},${cy} ${cx},${cy + 5} ${cx - 5},${cy}" fill="#e13b47" stroke="#0a0a0a" stroke-width="1"/>
+                <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="8.5" font-weight="900" fill="#e13b47">${w.pours.join("/")}</text>
+              `;
+            })
+            .join("")
+        : "";
+
+      const xLabels = res.weeks
+        .map((w, i) => {
+          if (i % 3 !== 0 && i !== res.weeks.length - 1) return "";
+          return `<text x="${xCenter(i)}" y="${H - 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#5b6472">${t.wkPrefix}${String(w.wk).padStart(2, "0")}</text>`;
+        })
+        .join("");
+
+      const hoverX = xCenter(state.hoverWeekIdx);
+      const hitZones = res.weeks
+        .map(
+          (_, i) =>
+            `<rect x="${padL + i * stepX}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" style="cursor:crosshair" data-widx="${i}"/>`
+        )
+        .join("");
+
+      const wrap = host.querySelector('[data-role="chart-wrap"]');
+      wrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;border:1px solid #e4e6ea;background:#ffffff">
+          <text x="${padL}" y="12" font-size="8.5" font-weight="800" fill="#e13b47">${lang === "en" ? "RAIN (mm)" : "CHUVA (mm)"}</text>
+          <text x="${W - padR}" y="12" text-anchor="end" font-size="8.5" font-weight="800" fill="#0a0a0a">${lang === "en" ? "VISUAL INDEX" : "ÍNDICE VISUAL"}</text>
+          ${gridLines}
+          <line x1="${hoverX}" y1="${padT}" x2="${hoverX}" y2="${padT + plotH}" stroke="#0a0a0a" stroke-dasharray="3,3" stroke-width="1" opacity="0.5"/>
+          ${bars}
+          ${lineSvg}
+          ${pourMarkers}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#0a0a0a" stroke-width="1.2"/>
+          ${xLabels}
+          ${hitZones}
+        </svg>
+      `;
+
+      wrap.querySelectorAll("[data-widx]").forEach((rect) => {
+        rect.addEventListener("mouseenter", () => {
+          const idx = Number(rect.dataset.widx);
+          if (idx !== state.hoverWeekIdx) {
+            state.hoverWeekIdx = idx;
+            updateAllFig2();
+          }
+        });
+        rect.addEventListener("click", () => {
+          state.hoverWeekIdx = Number(rect.dataset.widx);
+          updateAllFig2();
+        });
+      });
+    });
+  }
+
+  // ==================== WIDGET 3: 72H CONCRETE CURING AUDITOR ====================
+  const table1Hosts = [];
+
+  function evaluatePour(p, lang) {
+    const t = I18N[lang];
+    const critRain = state.cureRainCrit;
+    const warnRain = Math.max(5, Math.round(critRain * 0.3));
+    const warnHeat = state.cureHeatWarn;
+    const critHeat = warnHeat + 3;
+    const warnCold = state.cureColdWarn;
+    const critCold = warnCold - 2.5;
+
+    let sev = "ok"; // ok | warn | crit
+    let label = t.stOptimal;
+    const notes = [];
+
+    if (p.maxRain72 >= Math.round(critRain * 0.57) || p.rain72 >= critRain) {
+      sev = "crit";
+      label = t.stCritRain;
+      notes.push(t.assessRainCrit(p.rain72, p.maxRain72));
+    } else if (p.rain72 >= warnRain) {
+      sev = "warn";
+      label = t.stCautionRain;
+      notes.push(t.assessRainWarn(p.rain72));
+    }
+
+    if (p.tmax72 >= critHeat) {
+      sev = "crit";
+      label = t.stCritHeat;
+      notes.push(t.assessHeatCrit(p.tmax72));
+    } else if (p.tmax72 >= warnHeat) {
+      if (sev === "ok") {
+        sev = "warn";
+        label = t.stCautionHeat;
+      }
+      notes.push(t.assessHeatWarn(p.tmax72));
+    }
+
+    if (p.tmin72 <= critCold) {
+      sev = "crit";
+      label = t.stCritCold;
+      notes.push(t.assessColdCrit(p.tmin72));
+    } else if (p.tmin72 <= warnCold) {
+      if (sev === "ok") {
+        sev = "warn";
+        label = t.stCautionCold;
+      }
+      notes.push(t.assessColdWarn(p.tmin72));
+    }
+
+    if (p.gust72 >= 55) {
+      if (sev === "ok") {
+        sev = "warn";
+        label = t.stCautionWind;
+      }
+      notes.push(t.assessWind(p.gust72));
+    }
+
+    if (!notes.length) notes.push(t.assessOk);
+    return { sev, label, note: notes.join(" ") };
+  }
+
+  function mountTable1(host) {
+    const lang = host.dataset.wlang || "pt";
+    const t = I18N[lang];
+    host.innerHTML = `
+      <div class="ix-panel">
+        <div class="ix-head">
+          <div>
+            <div class="fig-kicker">${t.t1Kicker}</div>
+            <div class="fig-title">${t.t1Title}</div>
+          </div>
+          <button type="button" class="ix-reset" data-act="reset">${t.reset}</button>
+        </div>
+        <div class="ix-controls">
+          <div class="ix-ctrl">
+            <span>${t.critRainLbl}: <strong data-role="lbl-cr">35 mm</strong></span>
+            <input type="range" min="15" max="60" step="5" data-role="sl-cr" value="${state.cureRainCrit}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.warnHeatLbl}: <strong data-role="lbl-wh">32 °C</strong></span>
+            <input type="range" min="28" max="38" step="1" data-role="sl-wh" value="${state.cureHeatWarn}" />
+          </div>
+          <div class="ix-ctrl">
+            <span>${t.warnColdLbl}: <strong data-role="lbl-wc">5 °C</strong></span>
+            <input type="range" min="0" max="8" step="1" data-role="sl-wc" value="${state.cureColdWarn}" />
+          </div>
+        </div>
+        <div class="ix-controls" style="margin-top:8px;border-left:3px solid #e13b47">
+          <div style="flex:1 1 100%;font-size:0.68rem;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;color:#e13b47">${t.simHead}</div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.simRain}</span>
+            <input type="number" class="ix-num" min="0" max="150" step="1" data-role="in-sr" value="${state.simRain72}" />
+          </div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.simTmin}</span>
+            <input type="number" class="ix-num" min="-5" max="30" step="0.5" data-role="in-stn" value="${state.simTmin72}" />
+          </div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.simTmax}</span>
+            <input type="number" class="ix-num" min="0" max="45" step="0.5" data-role="in-stx" value="${state.simTmax72}" />
+          </div>
+          <div class="ix-ctrl ix-ctrl-sm">
+            <span>${t.simGust}</span>
+            <input type="number" class="ix-num" min="0" max="120" step="5" data-role="in-sg" value="${state.simGust72}" />
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:12px;margin-bottom:10px">
+          <table>
+            <thead><tr>${t.cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
+            <tbody data-role="tbody"></tbody>
+          </table>
+        </div>
+        <div class="ix-readout" data-role="assess"></div>
+        <p class="table-note" style="margin-bottom:0">${t.t1Note}</p>
+      </div>
+    `;
+
+    const bindNum = (role, key, selectB05) => {
+      const el = host.querySelector(`[data-role="${role}"]`);
+      el.addEventListener("input", () => {
+        const v = Number(el.value);
+        if (!Number.isNaN(v)) {
+          state[key] = v;
+          if (selectB05) state.selectedPourId = "B05";
+          updateAllTable1();
+        }
+      });
+    };
+    bindNum("sl-cr", "cureRainCrit", false);
+    bindNum("sl-wh", "cureHeatWarn", false);
+    bindNum("sl-wc", "cureColdWarn", false);
+    bindNum("in-sr", "simRain72", true);
+    bindNum("in-stn", "simTmin72", true);
+    bindNum("in-stx", "simTmax72", true);
+    bindNum("in-sg", "simGust72", true);
+
+    host.querySelector('[data-act="reset"]').addEventListener("click", () => {
+      state.cureRainCrit = 35;
+      state.cureHeatWarn = 32;
+      state.cureColdWarn = 5;
+      state.simRain72 = 18;
+      state.simTmin72 = 7.5;
+      state.simTmax72 = 26.0;
+      state.simGust72 = 42;
+      state.selectedPourId = "B03";
+      updateAllTable1();
+    });
+
+    table1Hosts.push(host);
+  }
+
+  function badgeStyle(sev) {
+    if (sev === "crit") return "background:#e13b47;color:#ffffff;padding:3px 7px;font-size:0.68rem;font-weight:900;text-transform:uppercase;display:inline-block";
+    if (sev === "warn") return "background:#fffbeb;color:#b45309;border:1px solid #fde68a;padding:2px 7px;font-size:0.68rem;font-weight:900;text-transform:uppercase;display:inline-block";
+    return "background:#ecfdf5;color:#15803d;border:1px solid #bbf7d0;padding:2px 7px;font-size:0.68rem;font-weight:900;text-transform:uppercase;display:inline-block";
+  }
+
+  function updateAllTable1() {
+    const allPours = DATA.pours.concat([
+      {
+        id: "B05",
+        weekIdx: null,
+        elPt: I18N.pt.simName,
+        elEn: I18N.en.simName,
+        rain72: state.simRain72,
+        maxRain72: Math.round(state.simRain72 * 0.65 * 10) / 10,
+        tmin72: state.simTmin72,
+        tmax72: state.simTmax72,
+        gust72: state.simGust72,
+        isCustom: true,
+      },
+    ]);
+
+    table1Hosts.forEach((host) => {
+      const lang = host.dataset.wlang || "pt";
+      const t = I18N[lang];
+      host.querySelector('[data-role="sl-cr"]').value = state.cureRainCrit;
+      host.querySelector('[data-role="sl-wh"]').value = state.cureHeatWarn;
+      host.querySelector('[data-role="sl-wc"]').value = state.cureColdWarn;
+      host.querySelector('[data-role="lbl-cr"]').textContent = `${state.cureRainCrit} mm`;
+      host.querySelector('[data-role="lbl-wh"]').textContent = `${state.cureHeatWarn} °C`;
+      host.querySelector('[data-role="lbl-wc"]').textContent = `${state.cureColdWarn} °C`;
+
+      // Sync custom inputs only if not focused
+      const syncIfNotFocused = (role, val) => {
+        const el = host.querySelector(`[data-role="${role}"]`);
+        if (document.activeElement !== el) el.value = val;
+      };
+      syncIfNotFocused("in-sr", state.simRain72);
+      syncIfNotFocused("in-stn", state.simTmin72);
+      syncIfNotFocused("in-stx", state.simTmax72);
+      syncIfNotFocused("in-sg", state.simGust72);
+
+      let activeAssess = "";
+      const rowsHtml = allPours
+        .map((p) => {
+          const ev = evaluatePour(p, lang);
+          const sel = p.id === state.selectedPourId;
+          if (sel) {
+            activeAssess = `<strong>${p.id} · ${lang === "en" ? p.elEn : p.elPt}:</strong> ${ev.note}`;
+          }
+          const wkTxt = p.weekIdx ? `${t.wkPrefix}${String(p.weekIdx).padStart(2, "0")}` : "Sim";
+          return `
+            <tr data-pid="${p.id}" class="${p.isCustom ? "custom-row" : ""}" style="cursor:pointer;${sel ? "outline:1px solid #0a0a0a;background:#fff5f5" : ""}">
+              <td>${p.id} · ${lang === "en" ? p.elEn : p.elPt}</td>
+              <td>${wkTxt}</td>
+              <td class="${ev.sev === "crit" && p.rain72 >= state.cureRainCrit ? "num-red" : ""}">${fmtDec(p.rain72, 1, lang)} mm</td>
+              <td>${fmtDec(p.maxRain72, 1, lang)} mm</td>
+              <td>${fmtDec(p.tmin72, 1, lang)} / ${fmtDec(p.tmax72, 1, lang)} °C</td>
+              <td>${fmtDec(p.gust72, 1, lang)} km/h</td>
+              <td><span style="${badgeStyle(ev.sev)}">${ev.label}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      const tbody = host.querySelector('[data-role="tbody"]');
+      tbody.innerHTML = rowsHtml;
+      tbody.querySelectorAll("tr[data-pid]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          state.selectedPourId = tr.dataset.pid;
+          updateAllTable1();
+        });
+      });
+      host.querySelector('[data-role="assess"]').innerHTML = activeAssess;
+    });
+  }
+
+  // Mount all hosts on DOM ready
+  document.querySelectorAll('.ix-host[data-widget="fig1"]').forEach(mountFig1);
+  document.querySelectorAll('.ix-host[data-widget="fig2"]').forEach(mountFig2);
+  document.querySelectorAll('.ix-host[data-widget="table1"]').forEach(mountTable1);
+
+  updateAllFig1();
+  updateAllFig2();
+  updateAllTable1();
+})();
+
+  </script>
+
+</body>
+</html>

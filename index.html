@@ -188,8 +188,9 @@
     .article-feature {
       display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: stretch;
       background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--crimson);
-      padding: 26px; margin-bottom: 52px; transition: border-color 0.15s, transform 0.15s;
+      padding: 26px; margin-bottom: 22px; transition: border-color 0.15s, transform 0.15s;
     }
+    .article-feature:last-of-type { margin-bottom: 52px; }
     .article-feature:hover { border-color: var(--ink); transform: translateY(-2px); }
     @media (max-width: 820px) { .article-feature { grid-template-columns: 1fr; } }
     .art-top {
@@ -564,12 +565,44 @@
         <h2 class="sec-title" data-pt="Artigos &amp; Notas Técnicas" data-en="Articles &amp; Field Notes">
           Artigos &amp; Notas Técnicas
         </h2>
-        <span class="sec-sub" data-pt="Ensaios aprofundados preparados para o LinkedIn · Dados verificados + demos vivas" data-en="In-depth essays paired with LinkedIn writing · Audited data + live tools">
-          Ensaios aprofundados preparados para o LinkedIn · Dados verificados + demos vivas
+        <span class="sec-sub" data-pt="Ensaios técnicos de engenharia, dados e IA · Dados verificados + demos vivas" data-en="Technical essays on engineering, data, and AI · Audited data + live tools">
+          Ensaios técnicos de engenharia, dados e IA · Dados verificados + demos vivas
         </span>
       </div>
 
       <!-- ARTICLES_START -->
+      <article class="article-feature">
+        <div>
+          <div class="art-top">
+            <span class="art-kicker" data-pt="Artigo #02 · Visão Computacional, VLMs &amp; Clima em Obra" data-en="Article #02 · Computer Vision, VLMs &amp; Jobsite Weather">Artigo #02 · Visão Computacional, VLMs &amp; Clima em Obra</span>
+            <span class="art-meta-txt" data-pt="Dez 2026 · 7 min · PT / EN" data-en="Dec 2026 · 7 min · PT / EN">Dez 2026 · 7 min · PT / EN</span>
+          </div>
+          <h3>
+            <a href="./artigos/visao-computacional-vlms-obra-real-155-dias.html" data-pt="Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias" data-en="Computer Vision and VLMs on a Live Jobsite: 5 lessons from a 155-day pilot">
+              Visão Computacional e VLMs em Obra Real: 5 lições de um piloto de 155 dias
+            </a>
+          </h3>
+          <p data-pt="Cinco lições de engenharia de um piloto contínuo de 155 dias com OpenCV (ORB/RANSAC e mapas CLAHE/Sobel/LAB), ensemble YOLO11m + YOLO-World em mosaico 2x2, privacidade local RGPD/LGPD, VLMs (Gemini/OpenAI/Ollama) e auditoria climática de betonagens (72h)." data-en="Five engineering lessons from a continuous 155-day field pilot combining OpenCV (ORB/RANSAC and CLAHE/Sobel/LAB maps), a 2x2 tiled YOLO11m + YOLO-World ensemble, 100% local GDPR/LGPD privacy masking, multimodal VLMs, and 72-hour concrete curing weather audits.">
+            Cinco lições de engenharia de um piloto contínuo de 155 dias com OpenCV (ORB/RANSAC e mapas CLAHE/Sobel/LAB), ensemble YOLO11m + YOLO-World em mosaico 2x2, privacidade local RGPD/LGPD, VLMs (Gemini/OpenAI/Ollama) e auditoria climática de betonagens (72h).
+          </p>
+          <div class="card-meta">
+            <span class="pill" data-pt="Obralapse CV" data-en="Obralapse CV">Obralapse CV</span>
+            <span class="pill" data-pt="YOLO11 · YOLO-World · OpenCV" data-en="YOLO11 · YOLO-World · OpenCV">YOLO11 · YOLO-World · OpenCV</span>
+            <span class="pill" data-pt="VLMs · RGPD/LGPD · ERA5" data-en="VLMs · GDPR/LGPD · ERA5">VLMs · RGPD/LGPD · ERA5</span>
+          </div>
+          <div class="card-links-row">
+            <a href="./artigos/visao-computacional-vlms-obra-real-155-dias.html" class="card-link primary" data-pt="Ler Artigo Completo →" data-en="Read Full Article →">Ler Artigo Completo →</a>
+            <a href="./artigos/index.html" class="card-link" data-pt="Ver Arquivo de Artigos →" data-en="Browse All Articles →">Ver Arquivo de Artigos →</a>
+            <a href="https://tiagojoaor.github.io/obralapse-cv/" target="_blank" rel="noopener" class="card-link" data-pt="Abrir Obralapse CV ↗" data-en="Launch Obralapse CV ↗">Abrir Obralapse CV ↗</a>
+          </div>
+        </div>
+        <aside class="art-kpis">
+          <div class="art-kpi"><div class="art-kpi-val" data-pt="3.584 fotos" data-en="3,584 photos">3.584 fotos</div><div class="art-kpi-lbl" data-pt="155 dias de obra real em 1080p (152 válidos após triagem IR/nevoeiro)" data-en="155 live jobsite days at 1080p (152 valid after IR/fog screening)">155 dias de obra real em 1080p (152 válidos após triagem IR/nevoeiro)</div></div>
+          <div class="art-kpi"><div class="art-kpi-val" data-pt="5,67 px" data-en="5.67 px">5,67 px</div><div class="art-kpi-lbl" data-pt="Desvio médio de câmara corrigido por ORB + RANSAC (máx. 15,65 px; 2 capítulos)" data-en="Mean camera drift corrected via ORB + RANSAC (max 15.65 px; 2 chapters)">Desvio médio de câmara corrigido por ORB + RANSAC (máx. 15,65 px; 2 capítulos)</div></div>
+          <div class="art-kpi red"><div class="art-kpi-val" data-pt="77,4%" data-en="77.4%">77,4%</div><div class="art-kpi-lbl" data-pt="Dias produtivos (120/155); alerta crítico de 58,9 mm nas 72h pós-betonagem (B03)" data-en="Productive days (120/155); critical 58.9 mm rainfall alert 72h post-pour (B03)">Dias produtivos (120/155); alerta crítico de 58,9 mm nas 72h pós-betonagem (B03)</div></div>
+        </aside>
+      </article>
+
       <article class="article-feature">
         <div>
           <div class="art-top">
